@@ -5,3 +5,6 @@
 
 ## 0.2.0
 SAF poskytuje trvalý grant na čítanie vybraného stromu. Skenovanie na pozadí ukladá lokálnu vyrovnávaciu pamäť na minútu. ID prehliadanej skladby nesie aj pôvodnú skupinu, služba vždy vyhľadá URI v aktuálnom katalógu. Výber výstupu je dostupný bez čítania Bluetooth adries. Rozlíšenie straty audio výstupu od ručnej pauzy používa dôvod Media3 a štvorsekundové okno pred odpojením projekcie. Overiť v aute podľa časov exportovaných udalostí.
+
+## 0.3.0
+Členstvo playlistov ostáva v pôvodných množinách SharedPreferences. Doplnkový JSON zoznam určuje poradie. Ak chýba, aplikácia zachová poradie dostupnej knižnice a doplní odpojené položky. Import kontroluje verziu, počty, jedinečnosť a ukončenie dát pred zmenou preferencií. Neznáme URI sa neotvárajú, až zhoda s lokálne získaným katalógom ich sprístupní na prehrávanie.

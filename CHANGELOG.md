@@ -1,3 +1,6 @@
+# 0.3.0
+Ručné poradie skladieb, zachovanie starších zoznamov, lokálna záloha a zlúčenie, kontrola poškodených dát, testy ChatGPT launcheru a hlasového intentu. Balík sk.cockpit, versionCode 3.
+
 # 0.2.0
 Pridané priečinky cez SAF, vlastné playlisty, výber radu podľa albumu alebo playlistu z auta, filter audio výstupu, lokálna diagnostika, prepínanie SK/CS a voliteľné čítanie predpovede. Zachovaný podpis a balík, versionCode 2.
 

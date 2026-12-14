@@ -7,3 +7,5 @@
 6. Pred vydaním vyššej verzie cez rovnaký podpis overiť zachovanie nastavení a playlistov. Zapísať výsledok každého bodu do TEST_RESULTS.
 
 Pre 0.2.0 otestovať na telefóne inštaláciu cez 0.1.0, jazyk systému a vlastnú voľbu jazyka, USB strom po reštarte, zmazanie playlistu bez zmazania súborov a lokálny hlas po otázke na počasie. Porovnať pri odpojení poradie udalostí NOISY, DISCONNECT a PAUSE. Ďalší vývoj bez auta môže doplniť zálohy playlistov, ručné poradie a meranie času prehľadávania veľkých knižníc.
+
+Pre verziu 0.3.0 vytvoriť playlist, presunúť poslednú skladbu na začiatok a po výbere v aute overiť poradie. Zálohovať, odpojiť USB, pridať ďalšiu skladbu a obnoviť. Overiť, že sa miestna skladba zachovala a odpojené položky po opätovnom pripojení fungujú. Pred testom v aute skontrolovať funkčnosť hlasov a povolení na telefóne. Automatizovaný test inštalácie je v scripts/emulator-smoke.sh.
