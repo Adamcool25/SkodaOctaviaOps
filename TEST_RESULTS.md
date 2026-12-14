@@ -11,3 +11,6 @@ Gradle 8.11.1, JDK 21, Linux. testDebugUnitTest, lintDebug a assembleRelease ús
 - Lint 0 chýb, 9 upozornení (7 texty v kóde, export mediálnej služby, pravidlá zálohy). Kompilátor upozorňuje na staršie API.
 - apksigner verify potvrdil v3, zipalign -c 4 prešiel, aapt potvrdil sk.cockpit, SDK 29–35 (min/target), versionCode 1 a Dashboard. SHA-256 APK 4ec9be123aeca3f9393491e50f79f2a731788db5e880f013ba9f39903c05f394. SHA-256 certifikátu dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c.
 - Živý dotaz Open-Meteo bol v cloude odmietnutý HTTP 403. Bez testu zariadenia, emulátora Android SDK (chýba KVM), DHU a GitHub Actions. Zostávajú scenáre v NEXT_STEPS.md.
+
+## Pokus na emulátore Android SDK pre 0.3.0
+Android 15 AOSP v softvérovom režime na tomto hostiteľovi ohlásil boot po 695 sekundách, ADB fungovalo. Pri inštalácii východiskovej 0.2.0 sa reštartoval system_server, následne PackageManager hlásil nedostupný StorageManager. Ani po predĺžení systémového limitu na dočasnom AVD sa neudržalo dostupné emulované úložisko. Test aktualizácie 0.3.0, prehrávanie a kontrola relácie na tomto AVD sa preto neuskutočnili. Emulátor bol zastavený. Workflow emulator.yml má overenú syntax YAML a skript kontrolu bash -n, na GitHub Actions zatiaľ nebežali. DHU, hardvér a živé služby zostávajú otvorené.

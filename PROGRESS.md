@@ -8,3 +8,5 @@ export PATH="$JAVA_HOME/bin:/tmp/g/gradle-8.11.1/bin:$PATH"
 gradle -I /tmp/robo.init.gradle --offline testDebugUnitTest lintDebug assembleRelease
 ```
 V novej inštancii postupovať podľa README alebo workflow. Dočasné cesty nepredpokladať.
+
+0.3.0 obsahuje ručné poradie, lokálne zálohy a zlúčenie playlistov. Výsledky 25 testov a neúspešný pokus na softvérovom AVD sú v TEST_RESULTS.md. Pre ďalšie testovanie inštalácie použiť KVM alebo fyzický telefón, neopakovať rovnaký pokus na TCG. Podpis a SHA-256 overené. GitHub Actions vyžadujú odoslanie zmien do repozitára, workflow bezpečného podpisovania potrebuje samostatné tajomstvá.
