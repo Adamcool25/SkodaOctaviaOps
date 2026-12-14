@@ -7,10 +7,11 @@
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
  <queries>
+  <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
   <package android:name="com.openai.chatgpt"/>
   <provider android:authorities="androidx.car.app.connection"/>
  </queries>
- <application android:allowBackup="false" android:label="Škoda AI Cockpit" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar">
+ <application android:allowBackup="false" android:dataExtractionRules="@xml/extraction" android:label="Škoda AI Cockpit" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar">
   <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/auto"/>
   <activity android:name=".Dashboard" android:exported="true">
    <intent-filter>

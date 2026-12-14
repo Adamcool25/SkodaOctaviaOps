@@ -14,22 +14,26 @@ final class Weather {
             return new JSONObject(input.useDelimiter("\\A").next());
         } finally { conn.disconnect(); }
     }
-    static String city(String city) throws Exception {
-        JSONObject place=get("https://geocoding-api.open-meteo.com/v1/search?count=1&language=sk&name="+URLEncoder.encode(city,"UTF-8"))
+    static String city(String city,boolean cs) throws Exception {
+        JSONObject place=get("https://geocoding-api.open-meteo.com/v1/search?count=1&language="+(cs?"cs":"sk")+"&name="+URLEncoder.encode(city,"UTF-8"))
             .getJSONArray("results").getJSONObject(0);
-        return forecast(place.getString("name")+", "+place.optString("country_code"),place.getDouble("latitude"),place.getDouble("longitude"));
+        return forecast(place.getString("name")+", "+place.optString("country_code"),place.getDouble("latitude"),place.getDouble("longitude"),cs);
     }
-    static String forecast(String label,double lat,double lon) throws Exception {
+    static String forecast(String label,double lat,double lon,boolean cs) throws Exception {
         JSONObject data=get("https://api.open-meteo.com/v1/forecast?timezone=auto&forecast_hours=5&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability&latitude="+lat+"&longitude="+lon);
-        return format(label,data);
+        return format(label,data,cs);
     }
     static String format(String label,JSONObject data) throws JSONException {
+        return format(label,data,false);
+    }
+    static String format(String label,JSONObject data,boolean cs) throws JSONException {
         JSONObject now=data.getJSONObject("current"), hours=data.getJSONObject("hourly");
         int code=now.getInt("weather_code");
         String sky=code==0?"Jasno":code<=2?"Polooblačno":code==3?"Zamračené":code<=48?"Hmla":code<60?"Mrholenie":code<70?"Dážď":code<80?"Sneženie":code<85?"Prehánky":code<90?"Snehové prehánky":"Búrka";
-        StringBuilder text=new StringBuilder(label+"   "+now.getString("temperature_2m")+" °C\n"+sky+" • pocitovo "+now.getString("apparent_temperature")+" °C");
+        if(cs) sky=code==0?"Jasno":code<=2?"Polojasno":code==3?"Zataženo":code<=48?"Mlha":code<60?"Mrholení":code<70?"Déšť":code<80?"Sněžení":code<85?"Přeháňky":code<90?"Sněhové přeháňky":"Bouřka";
+        StringBuilder text=new StringBuilder(label+"   "+now.getString("temperature_2m")+" °C\n"+sky+(cs?" • pocitově ":" • pocitovo ")+now.getString("apparent_temperature")+" °C");
         for(int i=1;i<=4;i++) text.append("\n").append(hours.getJSONArray("time").getString(i).substring(11))
-            .append("     ").append(hours.getJSONArray("temperature_2m").getString(i)).append(" °C     zrážky ")
+            .append("     ").append(hours.getJSONArray("temperature_2m").getString(i)).append(cs?" °C     srážky ":" °C     zrážky ")
             .append(hours.getJSONArray("precipitation_probability").getString(i)).append(" %");
         return text+"\nOpen-Meteo · CC BY 4.0";
     }

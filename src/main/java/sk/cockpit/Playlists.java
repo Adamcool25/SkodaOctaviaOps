@@ -7,8 +7,8 @@ import java.util.*;
 final class Playlists {
     static Map<String,String> names(Context c) {
         Map<String,String> result = new LinkedHashMap<>();
-        result.put("star","Obľúbené");
-        result.put("mix","Môj mix");
+        result.put("star",Language.context(c).getString(R.string.favorite));
+        result.put("mix",Language.context(c).getString(R.string.mix));
         for (String name : new TreeSet<>(Library.prefs(c).getStringSet("names",Collections.emptySet())))
             result.put("list/"+name,name);
         return result;

@@ -41,8 +41,8 @@ final class Library {
         return String.valueOf(type.equals("album") ? m.albumTitle : type.equals("artist") ? m.artist : m.description);
     }
     static List<MediaItem> children(Context c,List<MediaItem> tracks,String id) {
-        if(id.equals("root")) return Arrays.asList(folder("all","Skladby"),folder("star","Obľúbené"),
-            folder("album","Albumy"),folder("artist","Interpreti"),folder("dir","Priečinky"),folder("playlists","Playlisty"));
+        if(id.equals("root")) return Arrays.asList(folder("all","Skladby"),
+            folder("album","Albumy"),folder("artist",Language.context(c).getString(R.string.artists)),folder("dir",Language.context(c).getString(R.string.directories)),folder("playlists","Playlisty"));
         if(id.equals("playlists")){
             List<MediaItem> folders=new ArrayList<>();
             Playlists.names(c).forEach((key,name)->folders.add(folder(key,name)));

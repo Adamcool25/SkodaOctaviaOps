@@ -90,6 +90,7 @@ public class DashboardTest {
             .put("temperature_2m",new org.json.JSONArray(java.util.Arrays.asList(12,13,14,15,16)))
             .put("precipitation_probability",new org.json.JSONArray(java.util.Arrays.asList(0,20,30,40,50)));
         String result=Weather.format("Test",new org.json.JSONObject().put("current",current).put("hourly",hourly));
+        assertTrue(Weather.format("Test",new org.json.JSONObject().put("current",current).put("hourly",hourly),true).contains("Déšť • pocitově 9 °C"));
         assertTrue(result.contains("Dážď • pocitovo 9 °C"));
         assertTrue(result.contains("14:00     16 °C     zrážky 50 %"));
         assertFalse(result.contains("10:00"));
@@ -151,5 +152,19 @@ public class DashboardTest {
         assertEquals(1,tracks.size());
         assertEquals("Song.flac",tracks.get(0).mediaMetadata.title);
         Folders.invalidate();
+    }
+    @Test public void czechLanguage(){
+        var app=RuntimeEnvironment.getApplication();
+        Library.prefs(app).edit().putString("language","cs").commit();
+        assertEquals("Oblíbené",Playlists.names(app).get("star"));
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            assertEquals("Povolit hudbu",ShadowAlertDialog.getLatestAlertDialog()
+                .getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
+        }
+    }
+    @Test public void missingVehicleBlocksResume(){
+        assertTrue(Vehicle.accepts(service.get()));
+        Library.prefs(service.get()).edit().putString("vehicle","Octavia").commit();
+        assertFalse(Vehicle.accepts(service.get()));
     }
 }
