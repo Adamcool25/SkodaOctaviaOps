@@ -204,4 +204,48 @@ public class DashboardTest {
         assertThrows(java.io.IOException.class,()->PlaylistStore.decode(new java.io.ByteArrayInputStream(data,0,data.length-1)));
         assertThrows(java.io.IOException.class,()->PlaylistStore.decode(new java.io.ByteArrayInputStream(java.util.Arrays.copyOf(data,data.length+1))));
     }
+    private static void tap(Dashboard activity,int text){
+        java.util.ArrayList<View> matches=new java.util.ArrayList<>();
+        activity.getWindow().getDecorView().findViewsWithText(matches,activity.getString(text),View.FIND_VIEWS_WITH_TEXT);
+        assertEquals(1,matches.size());
+        assertTrue(matches.get(0).performClick());
+    }
+    @Test public void missingChatDoesNotLaunchBrowser(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard activity=controller.get();
+            tap(activity,R.string.talk);
+            assertTrue(Events.history(activity).contains("CHAT_MISSING"));
+            assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        }
+    }
+    @Test public void chatLaunchUsesOfficialPackage(){
+        var app=RuntimeEnvironment.getApplication();
+        Library.prefs(app).edit().putBoolean("intro",true).commit();
+        var pm=Shadows.shadowOf(app.getPackageManager());
+        var component=new android.content.ComponentName("com.openai.chatgpt","com.openai.chatgpt.TestLauncher");
+        pm.addActivityIfNotPresent(component);
+        var filter=new android.content.IntentFilter(android.content.Intent.ACTION_MAIN);
+        filter.addCategory(android.content.Intent.CATEGORY_LAUNCHER);
+        pm.addIntentFilterForActivity(component,filter);
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard activity=controller.get();
+            tap(activity,R.string.talk);
+            android.content.Intent launch=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertNotNull(launch);
+            assertEquals(component,launch.getComponent());
+            assertTrue(Events.history(activity).contains("CHAT_OPEN"));
+        }
+    }
+    @Test public void speechIntentPrefersOfflineCzech(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).putBoolean("cz",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard activity=controller.get();
+            tap(activity,R.string.voice);
+            android.content.Intent launch=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH,launch.getAction());
+            assertEquals("cs-CZ",launch.getStringExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE));
+            assertTrue(launch.getBooleanExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE,false));
+        }
+    }
 }
