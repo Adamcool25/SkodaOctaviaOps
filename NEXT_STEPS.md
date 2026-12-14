@@ -9,3 +9,5 @@
 Pre 0.2.0 otestovať na telefóne inštaláciu cez 0.1.0, jazyk systému a vlastnú voľbu jazyka, USB strom po reštarte, zmazanie playlistu bez zmazania súborov a lokálny hlas po otázke na počasie. Porovnať pri odpojení poradie udalostí NOISY, DISCONNECT a PAUSE. Ďalší vývoj bez auta môže doplniť zálohy playlistov, ručné poradie a meranie času prehľadávania veľkých knižníc.
 
 Pre verziu 0.3.0 vytvoriť playlist, presunúť poslednú skladbu na začiatok a po výbere v aute overiť poradie. Zálohovať, odpojiť USB, pridať ďalšiu skladbu a obnoviť. Overiť, že sa miestna skladba zachovala a odpojené položky po opätovnom pripojení fungujú. Pred testom v aute skontrolovať funkčnosť hlasov a povolení na telefóne. Automatizovaný test inštalácie je v scripts/emulator-smoke.sh.
+
+Pre 0.4.0 použiť iba schválený distribučný kanál na spravovanom zariadení. Overiť načítanie oficiálneho cenníka a dátum platnosti, porovnať aktuálne ceny v konkrétnej pobočke, vyskúšať vyhľadávanie s polohou aj bez nej a odovzdanie súradníc do máp. Ak sa zmenila URL cenníka, aktualizovať FuelActivity.PRICES až po potvrdení zdroja.

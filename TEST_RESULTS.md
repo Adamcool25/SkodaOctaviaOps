@@ -1,3 +1,6 @@
+# 0.4.0
+Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 32 testov, 0 preskočených, 0 zlyhaní. Sedem nových testov modulu TANK ONO vrátane vzorových bodov a plôch, poradia, deduplikácie, cache, chýb, obmedzenia domén, hlasových príkazov, náhradných máp a českého zobrazenia. Lint 0 chýb a 3 upozornenia. Podpis APK v3 zhodný s predchádzajúcimi verziami, zarovnanie overené. SHA-256 APK 3636e124b9cfd373f28e3bf469a0014ec3d25e38131a86ac6d3556738938696c. Web prevádzkovateľa a Overpass v cloude HTTP 403. Bez testu aktuálnych cien a súradníc živých staníc, S24 Ultra a auta.
+
 # 0.3.0
 Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 25 testov, 0 preskočených, 0 zlyhaní. Overené načítanie starých množín skladieb, nové poradie cez callbacky Media3, zlúčenie zálohy vrátane odpojených URI, odmietnutie neúplných a nadbytočných dát. Robolectric simuloval chýbajúci ChatGPT aj dostupný launcher v balíku com.openai.chatgpt a požiadavku na české rozpoznávanie s preferenciou offline. Živý ChatGPT ani rozpoznávanie reči sa nespúšťali. Lint 0 chýb, 3 upozornenia (skloňovanie, export mediálnej služby, kompatibilita pravidiel prenosu). Overený podpis v3 s pôvodným certifikátom, zipalign, aapt, versionCode 3. SHA-256 APK 7a76909f7a3612e67bc86bf7ae64e7e0aeeb05a57350b50a745c8a52f971525a.
 

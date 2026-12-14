@@ -1,8 +1,8 @@
-# Škoda AI Cockpit · 0.3.0
+# Škoda AI Cockpit · 0.4.0
 Osobná skúšobná verzia pre Android 10 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
 ## Inštalácia
-1. V zaparkovanom aute alebo doma stiahnite podpísaný súbor Cockpit-0.3.0.apk do telefónu. Otvorte ho cez Moje súbory. Ak Android požiada, povoľte inštaláciu z tohto zdroja len na čas inštalácie. Ak bezpečnostná politika inštaláciu zakáže, použite schválený distribučný kanál.
+1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.4.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
 2. Otvorte aplikáciu a povoľte prístup k hudbe. Do Music skopírujte aspoň dve lokálne nahrávky. Stiahnuté skladby chránené Spotify nie sú samostatné hudobné súbory. V knižnici vyberte album, interpreta, priečinok alebo skladbu. MP3, AAC a FLAC závisia aj od kodeku. Obal sa zobrazí pri dostupnej miniatúre.
 3. Počas prehrávania pridajte skladbu do Obľúbených alebo Môjho mixu. Nastavenia → Ďalšie umožňujú zvoliť playlist pri prvom stlačení ▶ v prázdnom prehrávači, vzhľad, adresu domova a zdieľať diagnostický súhrn.
 4. Pripojte telefón k Android Auto. Medzi médiami hľadajte Škoda AI Cockpit. Ak chýba, skontrolujte prispôsobenie spúšťača. Android Auto môže APK mimo Play skryť. Pre vývojársky test médií podľa dostupnosti otvorte nastavenia Android Auto, opakovane klepnite na verziu, potvrďte vývojársky režim a v jeho ponuke skontrolujte Neznáme zdroje. Povoľujte iba na kontrolovaný test dôveryhodného APK. Táto voľba je oddelená od inštalácie v telefóne. Bezpečnostné obmedzenia jazdy ponechajte aktívne.
@@ -39,5 +39,13 @@ Pred aktualizáciou od 0.3.0 je možné vybrať **Zálohovať playlisty**. Ulož
 Pre vývojárov je pripravený skript `scripts/emulator-smoke.sh`. Vyžaduje čistý testovací AVD Android 15 (API 35), adb, ffmpeg a Bash. Spúšťajte až po dokončení štartu. Vytvorí dve skúšobné MP3, udelí prístup k hudbe v AVD a ponechá testovacie dáta v emulátore. Uveďte skutočný identifikátor testovacieho emulátora. Druhé APK je voliteľná staršia verzia na kontrolu aktualizácie.
 
 ```sh
-ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.3.0.apk /workspace/Cockpit-0.2.0.apk
+ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.4.0.apk /workspace/Cockpit-0.3.0.apk
 ```
+
+## TANK ONO od verzie 0.4.0
+Na telefóne pri parkovaní otvorte **TANK ONO · ceny a stanice**. Použiť môžete aj hlasové povely „Ceník Tank ONO“ a „Kde je nejbližší Tank ONO?“. Modul nie je položkou v hudobnom katalógu Android Auto.
+
+- Cenník otvára [stránku prevádzkovateľa](https://www.tank-ono.cz/cz/index.php?page=cenik) cez zabudované webové zobrazenie bez JavaScriptu a bez lokálnej cache stránok. Aktuálnosť a platnosť pre konkrétnu pobočku overte na webe. Ak sa rozloženie alebo adresa zmení, otvorte oficiálny web a zvoľte Ceník. Modul nepriraďuje celoštátnu cenu najbližšej pobočke.
+- Tlačidlo pre najbližšiu stanicu používa približnú polohu. Z verejného Overpass API načíta body a stredy plôch z pevného obdĺžnika okolo Česka. Výpočet troch najbližších výsledkov podľa vzdušnej vzdialenosti prebieha v telefóne. Klepnutím na výsledok otvoríte cieľ trasy v Mapách Google. Pri zamietnutí polohy môžete otvoriť mapové vyhľadávanie.
+- Zoznam staníc sa ukladá na 24 hodín. Ak sa obnovenie nepodarí, staršie dáta sú označené časom stiahnutia. Mapa môže byť neúplná. Zdroj [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Snímka českého rozhrania](docs/fuel.png) pochádza z Robolectric. Prístup na živé zdroje v tomto cloude bol zablokovaný, preto treba overiť odkaz cenníka a skutočné výsledky priamo v telefóne.

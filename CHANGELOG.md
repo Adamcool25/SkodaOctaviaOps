@@ -1,3 +1,6 @@
+# 0.4.0
+Pridaný modul TANK ONO pre telefón, otvorenie stránky s cenami, lokálne výpočty vzdialenosti, uloženie zoznamu staníc a odovzdanie cieľa do máp. Hlasové povely SK a CS. VersionCode 4.
+
 # 0.3.0
 Ručné poradie skladieb, zachovanie starších zoznamov, lokálna záloha a zlúčenie, kontrola poškodených dát, testy ChatGPT launcheru a hlasového intentu. Balík sk.cockpit, versionCode 3.
 
