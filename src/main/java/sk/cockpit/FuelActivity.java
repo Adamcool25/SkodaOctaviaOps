@@ -1,0 +1,233 @@
+package sk.cockpit;
+
+import android.app.Activity;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
+import android.location.*;
+import android.net.Uri;
+import android.os.*;
+import android.view.*;
+import android.webkit.*;
+import android.widget.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.text.DateFormat;
+
+public final class FuelActivity extends Activity {
+    static final String SITE="https://www.tank-ono.cz/";
+    static final String PRICES=SITE+"cz/index.php?page=cenik";
+    static final String MAP="https://www.google.com/maps/search/?api=1&query=Tank%20ONO";
+    private final ExecutorService io=Executors.newSingleThreadExecutor();
+    private final Handler timer=new Handler(Looper.getMainLooper());
+    private CancellationSignal signal;
+    private LinearLayout results;
+    private TextView message;
+    private WebView web;
+    private android.app.Dialog priceDialog;
+    private int generation;
+
+    @Override protected void attachBaseContext(Context base){
+        super.attachBaseContext(Language.context(base));
+    }
+    private int dp(int px){return Math.round(px*getResources().getDisplayMetrics().density);}
+    private LinearLayout column(){
+        LinearLayout l=new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
+    }
+    private TextView label(LinearLayout parent,String text,int size){
+        TextView t=new TextView(this);
+        t.setText(text);
+        t.setTextSize(size);
+        t.setTextColor(0xffe6f4f0);
+        t.setPadding(dp(6),dp(10),dp(6),dp(10));
+        parent.addView(t,-1,-2);
+        return t;
+    }
+    private void action(LinearLayout parent,String text,boolean primary,Runnable task){
+        Button b=new Button(this);
+        b.setAllCaps(false);
+        b.setTextSize(17);
+        b.setText(text);
+        b.setTextColor(primary?0xff09291a:0xffe6f4f0);
+        b.setMinHeight(dp(54));
+        b.setPadding(dp(12),dp(10),dp(12),dp(10));
+        GradientDrawable bg=new GradientDrawable();
+        bg.setColor(primary?0xff75edac:0xff1d3534);
+        bg.setCornerRadius(dp(15));
+        b.setBackground(bg);
+        b.setOnClickListener(v->task.run());
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+        lp.bottomMargin=dp(8);
+        parent.addView(b,lp);
+    }
+
+    @Override public void onCreate(Bundle bundle){
+        super.onCreate(bundle);
+        ScrollView scroll=new ScrollView(this);
+        scroll.setBackgroundColor(0xff091516);
+        scroll.setOnApplyWindowInsetsListener((v,i)->{
+            v.setPadding(dp(16)+i.getSystemWindowInsetLeft(),dp(12)+i.getSystemWindowInsetTop(),
+                dp(16)+i.getSystemWindowInsetRight(),dp(12)+i.getSystemWindowInsetBottom());
+            return i;
+        });
+        LinearLayout content=column();
+        scroll.addView(content);
+        label(content,"TANK ONO",28).setTextColor(0xff75edac);
+        action(content,getString(R.string.prices),true,this::prices);
+        action(content,getString(R.string.find_station),false,this::locate);
+        message=label(content,getString(R.string.station_info),16);
+        results=column();
+        content.addView(results,-1,-2);
+        action(content,getString(R.string.fuel_map),false,()->open(MAP));
+        action(content,getString(R.string.official),false,()->open(SITE));
+        action(content,getString(R.string.back_music),false,this::finish);
+        TextView credit=label(content,"© OpenStreetMap contributors · ODbL 1.0 ↗",15);
+        credit.setOnClickListener(v->open("https://www.openstreetmap.org/copyright"));
+        setContentView(scroll);
+        if(getIntent().getBooleanExtra("prices",false)) prices();
+        else if(getIntent().getBooleanExtra("nearest",false)) locate();
+    }
+
+    private void open(String url){
+        try {startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}
+        catch(ActivityNotFoundException|SecurityException ex){
+            Toast.makeText(this,R.string.nav,Toast.LENGTH_LONG).show();
+        }
+    }
+
+    static boolean official(Uri uri){
+        return "https".equalsIgnoreCase(uri.getScheme()) && uri.getUserInfo()==null &&
+            (uri.getPort()==-1 || uri.getPort()==443) &&
+            ("www.tank-ono.cz".equalsIgnoreCase(uri.getHost()) || "tank-ono.cz".equalsIgnoreCase(uri.getHost()));
+    }
+
+    private void prices(){
+        if(web!=null) return;
+        try {web=new WebView(this);} catch(RuntimeException e){open(PRICES);return;}
+        WebSettings settings=web.getSettings();
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setJavaScriptEnabled(false);
+        settings.setGeolocationEnabled(false);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        android.app.Dialog dialog=new android.app.Dialog(this,android.R.style.Theme_Material_NoActionBar);
+        priceDialog=dialog;
+        LinearLayout frame=column();
+        frame.setBackgroundColor(0xff091516);
+        frame.setOnApplyWindowInsetsListener((v,i)->{
+            v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),
+                i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
+            return i;
+        });
+        TextView state=label(frame,getString(R.string.prices_loading),16);
+        frame.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+        action(frame,getString(R.string.official),false,()->open(SITE));
+        action(frame,getString(R.string.back_fuel),true,dialog::dismiss);
+        dialog.setContentView(frame);
+        dialog.setOnDismissListener(d->{
+            priceDialog=null;
+            if(web!=null){web.stopLoading();frame.removeView(web);web.destroy();web=null;}
+        });
+        web.setWebViewClient(new WebViewClient(){
+            private boolean failed;
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
+                return !official(r.getUrl());
+            }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
+                return official(r.getUrl())?null:new WebResourceResponse("text/plain","utf-8",null);
+            }
+            @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){
+                if(r.isForMainFrame()) fail(v);
+            }
+            @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse e){
+                if(r.isForMainFrame()) fail(v);
+            }
+            private void fail(WebView v){
+                failed=true;
+                v.setVisibility(View.INVISIBLE);
+                state.setText(R.string.price_failed);
+            }
+            @Override public void onPageFinished(WebView v,String url){
+                if(!official(Uri.parse(url))) fail(v);
+                if(!failed) state.setText(R.string.price_notice);
+            }
+        });
+        dialog.show();
+        web.loadUrl(PRICES);
+    }
+
+    private void locate(){
+        if(checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{android.Manifest.permission.ACCESS_COARSE_LOCATION},9);
+            return;
+        }
+        cancel();
+        int request=generation;
+        results.removeAllViews();
+        LocationManager manager=getSystemService(LocationManager.class);
+        message.setText(R.string.locating);
+        try {
+            if(Build.VERSION.SDK_INT>=30 && manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){
+                signal=new CancellationSignal();
+                timer.postDelayed(()->{cancel();message.setText(R.string.fuel_location_failed);},20000);
+                manager.getCurrentLocation(LocationManager.NETWORK_PROVIDER,signal,getMainExecutor(),loc->{
+                    if(request!=generation) return;
+                    timer.removeCallbacksAndMessages(null);
+                    if(loc==null) message.setText(R.string.fuel_location_failed);
+                    else lookup(loc,request);
+                });
+            } else {
+                Location last=manager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+                if(last!=null && SystemClock.elapsedRealtimeNanos()-last.getElapsedRealtimeNanos()<TimeUnit.MINUTES.toNanos(2))
+                    lookup(last,request);
+                else message.setText(R.string.fuel_location_failed);
+            }
+        } catch(SecurityException|IllegalArgumentException ex){cancel();message.setText(R.string.fuel_location_failed);}
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){
+        super.onRequestPermissionsResult(code,permissions,grants);
+        if(code!=9) return;
+        if(grants.length>0 && grants[0]==PackageManager.PERMISSION_GRANTED) locate();
+        else message.setText(R.string.fuel_location_failed);
+    }
+
+    private void lookup(Location location,int request){
+        message.setText(R.string.fuel_loading);
+        double lat=location.getLatitude(),lon=location.getLongitude();
+        io.execute(()->{
+            try {
+                Station.Result data=Station.nearest(getApplicationContext(),lat,lon,System.currentTimeMillis(),Station::download);
+                runOnUiThread(()->{
+                    if(request!=generation) return;
+                    String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
+                    message.setText(getString(data.stale?R.string.station_stale:R.string.station_stamp,time));
+                    for(int i=0;i<Math.min(3,data.stations.size());i++){
+                        Station s=data.stations.get(i);
+                        String text=getString(R.string.station_distance,s.name,s.km(lat,lon));
+                        action(results,text,i==0,()->open("https://www.google.com/maps/dir/?api=1&destination="+s.coordinates()));
+                    }
+                });
+            } catch(Exception e){
+                runOnUiThread(()->{if(request==generation) message.setText(R.string.station_error);});
+            }
+        });
+    }
+    private void cancel(){
+        generation++;
+        timer.removeCallbacksAndMessages(null);
+        if(signal!=null){signal.cancel();signal=null;}
+    }
+    @Override protected void onDestroy(){
+        cancel();
+        io.shutdownNow();
+        if(priceDialog!=null) priceDialog.dismiss();
+        if(web!=null){web.stopLoading();web.destroy();web=null;}
+        super.onDestroy();
+    }
+}

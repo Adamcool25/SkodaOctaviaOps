@@ -100,4 +100,21 @@
     <string name="backup_error">Přenos se nezdařil. Zkontrolujte soubor a úložiště.</string>
     <string name="export_ok">Záloha uložena</string>
     <string name="import_ok">Playlisty sloučeny</string>
+    <string name="fuel">TANK ONO · ceny a stanice</string>
+    <string name="prices">Otevřít ceník TANK ONO</string>
+    <string name="find_station">Najít nejbližší stanici</string>
+    <string name="station_info">Při parkování vyhledejte stanice podle přibližné polohy. Vzdálenost se počítá v telefonu. Údaje z mapy nemusí být úplné.</string>
+    <string name="fuel_map">Vyhledat TANK ONO v Mapách</string>
+    <string name="official">Oficiální web TANK ONO ↗</string>
+    <string name="back_music">Zpět k hudbě</string>
+    <string name="back_fuel">Zpět na stanice</string>
+    <string name="prices_loading">Načítám web TANK ONO…</string>
+    <string name="price_failed">Ceník se nepodařilo načíst. Otevřete oficiální web a vyberte Ceník.</string>
+    <string name="price_notice">Zdroj TANK ONO · Ověřte datum platnosti a cenu konkrétní stanice.</string>
+    <string name="fuel_location_failed">Poloha není dostupná. Zkuste vyhledávání v Mapách.</string>
+    <string name="fuel_loading">Vyhledávám stanice v Česku…</string>
+    <string name="station_stamp">Nejbližší podle vzdušné vzdálenosti. Data stažena %1$s. Klepnutím otevřete trasu.</string>
+    <string name="station_stale">Aktualizace selhala. Starší data z %1$s. Vzdálenost vzdušnou čarou.</string>
+    <string name="station_error">Stanice se nepodařilo načíst. Zkuste Mapy nebo oficiální web.</string>
+    <string name="station_distance">%1$s · %2$.1f km ↗</string>
 </resources>
