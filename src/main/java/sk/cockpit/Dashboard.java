@@ -218,9 +218,9 @@ public final class Dashboard extends ComponentActivity {
         boolean[] state=new boolean[keys.length];
         for(int i=0;i<keys.length;i++) state[i]=prefs.getStringSet(keys[i],Collections.emptySet()).contains(t.mediaId);
         new AlertDialog.Builder(this).setTitle(t.mediaMetadata.title).setMultiChoiceItems(names.values().toArray(new String[0]),state,(d,i,on)->{
-            Set<String> set=new HashSet<>(prefs.getStringSet(keys[i],Collections.emptySet()));
+            List<String> set=PlaylistStore.ids(this,keys[i],tracks);
             if(on) set.add(t.mediaId); else set.remove(t.mediaId);
-            prefs.edit().putStringSet(keys[i],set).apply();
+            PlaylistStore.save(this,keys[i],set);
         }).setNeutralButton(getString(R.string.new_playlist),(d,i)->createList()).setPositiveButton("Hotovo",null).show();
     }
     private void createList(){
@@ -232,6 +232,77 @@ public final class Dashboard extends ComponentActivity {
         });
     }
     private void manageLists(){
+        new AlertDialog.Builder(this).setTitle(R.string.lists).setItems(new String[]{
+            getString(R.string.new_playlist),getString(R.string.order),getString(R.string.remove_list),
+            getString(R.string.export_lists),getString(R.string.import_lists)},(d,i)->{
+                if(i==0) createList();
+                if(i==1){
+                    Map<String,String> names=Playlists.names(this);
+                    new AlertDialog.Builder(this).setItems(names.values().toArray(new String[0]),
+                        (a,n)->reorder(names.keySet().toArray(new String[0])[n])).show();
+                }
+                if(i==2) removeList();
+                if(i>=3) new AlertDialog.Builder(this).setMessage(R.string.backup_info)
+                    .setPositiveButton("OK",(a,n)->chooseBackup(i==3)).setNegativeButton(R.string.cancel,null).show();
+            }).show();
+    }
+
+    private void reorder(String key){
+        List<String> ids=PlaylistStore.ids(this,key,tracks);
+        if(ids.isEmpty()){ notice(getString(R.string.no_match)); return; }
+        Map<String,String> titles=new HashMap<>();
+        for(MediaItem t:tracks) titles.put(t.mediaId,t.mediaMetadata.title+" · "+t.mediaMetadata.artist);
+        String[] labels=new String[ids.size()];
+        for(int i=0;i<ids.size();i++) labels[i]=(i+1)+". "+titles.getOrDefault(ids.get(i),getString(R.string.offline_track));
+        new AlertDialog.Builder(this).setTitle(R.string.order).setItems(labels,(d,from)->
+            new AlertDialog.Builder(this).setTitle(R.string.move_to).setItems(labels,(a,to)->{
+                ids.add(to,ids.remove(from));
+                PlaylistStore.save(this,key,ids);
+                reorder(key);
+            }).show()).show();
+    }
+
+    private void chooseBackup(boolean write){
+        Intent intent=new Intent(write?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE).setType(write?"application/octet-stream":"*/*")
+            .putExtra(Intent.EXTRA_LOCAL_ONLY,true);
+        if(write) intent.putExtra(Intent.EXTRA_TITLE,"Cockpit.playlists");
+        try {startActivityForResult(intent,write?5:6);}
+        catch(ActivityNotFoundException e){notice(getString(R.string.picker));}
+    }
+
+    private void transfer(Uri uri,boolean write){
+        if(!"content".equals(uri.getScheme())){notice(getString(R.string.backup_error));return;}
+        List<MediaItem> library=tracks;
+        io.execute(()->{
+            try {
+                if(write){
+                    byte[] data=PlaylistStore.backup(this,library);
+                    try(java.io.OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+                        out.write(data);
+                    }
+                    runOnUiThread(()->notice(getString(R.string.export_ok)));
+                } else {
+                    Map<String,List<String>> lists;
+                    try(java.io.InputStream in=getContentResolver().openInputStream(uri)){
+                        lists=PlaylistStore.decode(in);
+                    }
+                    runOnUiThread(()->{
+                        if(isFinishing() || isDestroyed()) return;
+                        new AlertDialog.Builder(this).setMessage(R.string.merge_info)
+                            .setPositiveButton(R.string.import_lists,(d,i)->{
+                                PlaylistStore.merge(this,tracks,lists);
+                                notice(getString(R.string.import_ok));
+                            }).setNegativeButton(R.string.cancel,null).show();
+                    });
+                }
+            } catch(java.io.IOException|RuntimeException e){
+                runOnUiThread(()->notice(getString(R.string.backup_error)));
+            }
+        });
+    }
+
+    private void removeList(){
         Map<String,String> names=Playlists.names(this);
         names.remove("star");
         names.remove("mix");
@@ -300,6 +371,10 @@ public final class Dashboard extends ComponentActivity {
     }
     @Override public void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if((request==5 || request==6) && result==RESULT_OK && data!=null && data.getData()!=null){
+            transfer(data.getData(),request==5);
+            return;
+        }
         if(request==4 && result==RESULT_OK && data!=null && data.getData()!=null){
             Uri uri=data.getData();
             if(!android.provider.DocumentsContract.isTreeUri(uri)) return;
@@ -406,7 +481,7 @@ public final class Dashboard extends ComponentActivity {
             if(i==0) new AlertDialog.Builder(this).setItems(new String[]{"Noc",getString(R.string.day),"Systém"},(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Cockpit 0.2.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
+                "Cockpit 0.3.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
             if(i==3) permission();
             if(i==9) new AlertDialog.Builder(this).setItems(new String[]{"Slovenčina","Čeština","Systém"},
                 (a,n)->{prefs.edit().putString("language",new String[]{"sk","cs","system"}[n]).apply(); recreate();}).show();

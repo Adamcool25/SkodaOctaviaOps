@@ -167,4 +167,41 @@ public class DashboardTest {
         Library.prefs(service.get()).edit().putString("vehicle","Octavia").commit();
         assertFalse(Vehicle.accepts(service.get()));
     }
+    @Test public void playlistMigrationAndCarOrder() throws Exception {
+        songs();
+        var c=service.get();
+        var library=Library.scan(c);
+        String a=library.get(0).mediaId,b=library.get(1).mediaId;
+        Library.prefs(c).edit().putStringSet("star",java.util.Set.of(a,b)).commit();
+        assertEquals(java.util.List.of(a,b),PlaylistStore.ids(c,"star",library));
+        PlaylistStore.save(c,"star",java.util.List.of(b,a));
+        songs();
+        var result=c.onGetChildren(null,null,"star",0,10,null).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals("B",result.value.get(0).mediaMetadata.title);
+        songs();
+        var q=c.onSetMediaItems(null,null,result.value,0,0).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(b,q.mediaItems.get(0).mediaId);
+        assertEquals(a,q.mediaItems.get(1).mediaId);
+    }
+    @Test public void backupMergePreservesOfflineAndNewItems() throws Exception {
+        var c=service.get();
+        Playlists.create(c,"Výlet");
+        String key="list/Výlet";
+        var library=java.util.Collections.<androidx.media3.common.MediaItem>emptyList();
+        PlaylistStore.save(c,key,java.util.List.of("content://usb/b","content://usb/a"));
+        byte[] source=PlaylistStore.backup(c,library);
+        Playlists.remove(c,key);
+        var decoded=PlaylistStore.decode(new java.io.ByteArrayInputStream(source));
+        PlaylistStore.merge(c,library,decoded);
+        assertEquals(java.util.List.of("content://usb/b","content://usb/a"),PlaylistStore.ids(c,key,library));
+        PlaylistStore.save(c,key,java.util.List.of("content://usb/c","content://usb/a"));
+        PlaylistStore.merge(c,library,decoded);
+        assertEquals(java.util.List.of("content://usb/c","content://usb/a","content://usb/b"),PlaylistStore.ids(c,key,library));
+        assertTrue(PlaylistStore.tracks(c,key,library).isEmpty());
+    }
+    @Test public void brokenBackupRejected() throws Exception {
+        byte[] data=PlaylistStore.backup(service.get(),java.util.Collections.emptyList());
+        assertThrows(java.io.IOException.class,()->PlaylistStore.decode(new java.io.ByteArrayInputStream(data,0,data.length-1)));
+        assertThrows(java.io.IOException.class,()->PlaylistStore.decode(new java.io.ByteArrayInputStream(java.util.Arrays.copyOf(data,data.length+1))));
+    }
 }

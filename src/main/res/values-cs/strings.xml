@@ -90,4 +90,14 @@
     <string name="read_weather">Přečíst počasí po hlasovém příkazu</string>
     <string name="missing_voice">Chybí místní hlas. Zkontrolujte nastavení syntézy řeči.</string>
     <string name="byline">%1$s  ·  %2$s</string>
+    <string name="order">Pořadí skladeb</string>
+    <string name="move_to">Přesunout na pozici</string>
+    <string name="offline_track">Nedostupná skladba</string>
+    <string name="export_lists">Zálohovat playlisty</string>
+    <string name="import_lists">Obnovit playlisty</string>
+    <string name="backup_info">Záloha obsahuje názvy seznamů a identifikátory skladeb, které mohou prozradit názvy souborů. Neobsahuje hudbu. Uchovávejte ji v soukromí.</string>
+    <string name="merge_info">Zachovat současné pořadí a přidat chybějící skladby ze zálohy na konec?</string>
+    <string name="backup_error">Přenos se nezdařil. Zkontrolujte soubor a úložiště.</string>
+    <string name="export_ok">Záloha uložena</string>
+    <string name="import_ok">Playlisty sloučeny</string>
 </resources>

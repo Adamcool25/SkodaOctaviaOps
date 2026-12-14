@@ -55,10 +55,9 @@ final class Library {
             for(String name:names) result.add(folder(id+":"+name,name));
         } else {
             String type=id.split(":",2)[0];
-            Set<String> ids=Playlists.names(c).containsKey(id)
-                ? prefs(c).getStringSet(id,Collections.emptySet()) : Collections.emptySet();
+            if(Playlists.names(c).containsKey(id)) return PlaylistStore.tracks(c,id,tracks);
             for(MediaItem t:tracks)
-                if(id.equals("all") || ids.contains(t.mediaId) || id.equals(type+":"+group(t,type))) result.add(t);
+                if(id.equals("all") || id.equals(type+":"+group(t,type))) result.add(t);
         }
         return result;
     }

@@ -29,7 +29,7 @@ final class Playlists {
         SharedPreferences p=Library.prefs(c);
         Set<String> set = new HashSet<>(p.getStringSet("names",Collections.emptySet()));
         set.remove(key.substring(5));
-        SharedPreferences.Editor change=p.edit().putStringSet("names",set).remove(key);
+        SharedPreferences.Editor change=p.edit().putStringSet("names",set).remove(key).remove("order:"+key);
         if (key.equals(p.getString("preferred",""))) change.remove("preferred");
         if (key.equals(p.getString("queue",""))) change.remove("queue");
         change.apply();
