@@ -101,7 +101,7 @@ final class Station {
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(25000);
         conn.setInstanceFollowRedirects(false);
-        conn.setRequestProperty("User-Agent","Cockpit/0.4.0 (Android; personal fuel station lookup)");
+        conn.setRequestProperty("User-Agent","Cockpit/0.5.0 (Android; personal fuel station lookup)");
         conn.setRequestProperty("Content-Type","application/x-www-form-urlencoded; charset=UTF-8");
         conn.setDoOutput(true);
         try {

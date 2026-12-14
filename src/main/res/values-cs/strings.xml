@@ -117,4 +117,8 @@
     <string name="station_stale">Aktualizace selhala. Starší data z %1$s. Vzdálenost vzdušnou čarou.</string>
     <string name="station_error">Stanice se nepodařilo načíst. Zkuste Mapy nebo oficiální web.</string>
     <string name="station_distance">%1$s · %2$.1f km ↗</string>
+    <string name="fetch_prices">Načíst ceny paliv</string>
+    <string name="prices_fetched">Staženo %1$s · přehled sítě</string>
+    <string name="prices_stale">Obnovení selhalo · starší údaje z %1$s</string>
+    <string name="no_summary">Ceny nelze spolehlivě přečíst. Zkuste otevřít ceník přímo.</string>
 </resources>

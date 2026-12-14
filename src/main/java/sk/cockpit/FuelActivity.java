@@ -15,8 +15,11 @@ import java.util.concurrent.*;
 import java.text.DateFormat;
 
 public final class FuelActivity extends Activity {
-    static final String SITE="https://www.tank-ono.cz/";
-    static final String PRICES=SITE+"cz/index.php?page=cenik";
+    static final String SITE=FuelPrices.SITE;
+    static final String PRICES=FuelPrices.DEFAULT_PAGE;
+    private String pricePage=PRICES;
+    private TextView priceSummary;
+    private Button fetch;
     static final String MAP="https://www.google.com/maps/search/?api=1&query=Tank%20ONO";
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Handler timer=new Handler(Looper.getMainLooper());
@@ -45,7 +48,7 @@ public final class FuelActivity extends Activity {
         parent.addView(t,-1,-2);
         return t;
     }
-    private void action(LinearLayout parent,String text,boolean primary,Runnable task){
+    private Button action(LinearLayout parent,String text,boolean primary,Runnable task){
         Button b=new Button(this);
         b.setAllCaps(false);
         b.setTextSize(17);
@@ -61,6 +64,7 @@ public final class FuelActivity extends Activity {
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
         lp.bottomMargin=dp(8);
         parent.addView(b,lp);
+        return b;
     }
 
     @Override public void onCreate(Bundle bundle){
@@ -75,7 +79,10 @@ public final class FuelActivity extends Activity {
         LinearLayout content=column();
         scroll.addView(content);
         label(content,"TANK ONO",28).setTextColor(0xff75edac);
-        action(content,getString(R.string.prices),true,this::prices);
+        fetch=action(content,getString(R.string.fetch_prices),true,this::fetchPrices);
+        priceSummary=label(content,"",17);
+        priceSummary.setVisibility(View.GONE);
+        action(content,getString(R.string.prices),false,this::prices);
         action(content,getString(R.string.find_station),false,this::locate);
         message=label(content,getString(R.string.station_info),16);
         results=column();
@@ -86,7 +93,7 @@ public final class FuelActivity extends Activity {
         TextView credit=label(content,"© OpenStreetMap contributors · ODbL 1.0 ↗",15);
         credit.setOnClickListener(v->open("https://www.openstreetmap.org/copyright"));
         setContentView(scroll);
-        if(getIntent().getBooleanExtra("prices",false)) prices();
+        if(getIntent().getBooleanExtra("prices",false)) fetchPrices();
         else if(getIntent().getBooleanExtra("nearest",false)) locate();
     }
 
@@ -103,9 +110,35 @@ public final class FuelActivity extends Activity {
             ("www.tank-ono.cz".equalsIgnoreCase(uri.getHost()) || "tank-ono.cz".equalsIgnoreCase(uri.getHost()));
     }
 
+    private void fetchPrices(){
+        fetch.setEnabled(false);
+        priceSummary.setVisibility(View.VISIBLE);
+        priceSummary.setText(R.string.prices_loading);
+        io.execute(()->{
+            try {
+                FuelPrices data=FuelPrices.load(getApplicationContext(),System.currentTimeMillis(),FuelPrices::download);
+                runOnUiThread(()->{
+                    if(isDestroyed() || isFinishing()) return;
+                    if(official(Uri.parse(data.page))) pricePage=data.page;
+                    String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
+                    StringBuilder summary=new StringBuilder(getString(data.stale?R.string.prices_stale:R.string.prices_fetched,time));
+                    data.rows.forEach((name,price)->summary.append("\n").append(name).append("    ").append(price).append(" Kč/l"));
+                    priceSummary.setText(summary.append("\n").append(getString(R.string.price_notice)).toString());
+                    fetch.setEnabled(true);
+                });
+            } catch(Exception error){
+                runOnUiThread(()->{
+                    if(isDestroyed() || isFinishing()) return;
+                    priceSummary.setText(R.string.no_summary);
+                    fetch.setEnabled(true);
+                });
+            }
+        });
+    }
+
     private void prices(){
         if(web!=null) return;
-        try {web=new WebView(this);} catch(RuntimeException e){open(PRICES);return;}
+        try {web=new WebView(this);} catch(RuntimeException e){open(pricePage);return;}
         WebSettings settings=web.getSettings();
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
@@ -159,7 +192,7 @@ public final class FuelActivity extends Activity {
             }
         });
         dialog.show();
-        web.loadUrl(PRICES);
+        web.loadUrl(pricePage);
     }
 
     private void locate(){
