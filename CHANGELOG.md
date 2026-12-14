@@ -1,2 +1,5 @@
+# 0.2.0
+Pridané priečinky cez SAF, vlastné playlisty, výber radu podľa albumu alebo playlistu z auta, filter audio výstupu, lokálna diagnostika, prepínanie SK/CS a voliteľné čítanie predpovede. Zachovaný podpis a balík, versionCode 2.
+
 # 0.1.0 · 14. 12. 2026
 Prvá osobná testovacia zostava. Media3, lokálna knižnica, mobilný dashboard, Android Auto media descriptor, obnovenie pozície, reakcie na projekciu, ChatGPT launcher, SK/CZ príkazy, predpoveď, nastavenia a export stavu. Gradle, workflow a automatizované testy.

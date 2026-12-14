@@ -2,3 +2,6 @@
 * Jedna mobilná aplikácia. Java 17 a platformové Views znižujú počet pluginov a na dve adaptívne karty postačujú. Media3 ExoPlayer spravuje audio focus, wake lock a reakciu na odpojenie výstupu. MediaLibraryService obsluhuje telefón a hostiteľa. AndroidX CarConnection sleduje projekciu počas života služby.
 * MediaStore pre indexované lokálne médiá. SharedPreferences pre malý stav a množiny URI. Pri vlastných zoradených playlistoch prejsť na Room. Library oddeľuje katalóg od Music. Prístup k súborom je odvodený z lokálneho katalógu, prehrávač neotvára ľubovoľné URI od ovládača.
 * Weather oddeľuje polohu, geokódovanie a formátovanie. Pre trasu pridať výber bodov s časom príchodu, cache a limity dotazov. Rules lokálne interpretuje rozpoznaný text. Dashboard spúšťa externé aplikácie iba z popredia. Samostatnú kategóriu počasia posúdiť pred rozšírením na auto.
+
+## 0.2.0
+SAF poskytuje trvalý grant na čítanie vybraného stromu. Skenovanie na pozadí ukladá lokálnu vyrovnávaciu pamäť na minútu. ID prehliadanej skladby nesie aj pôvodnú skupinu, služba vždy vyhľadá URI v aktuálnom katalógu. Výber výstupu je dostupný bez čítania Bluetooth adries. Rozlíšenie straty audio výstupu od ručnej pauzy používa dôvod Media3 a štvorsekundové okno pred odpojením projekcie. Overiť v aute podľa časov exportovaných udalostí.

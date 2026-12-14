@@ -5,3 +5,5 @@
 4. DHU na počítači s Android SDK a pripojeným telefónom. Po zapnutí servera hlavnej jednotky na telefóne použiť adb forward tcp:5277 tcp:5277 a desktop-head-unit. Overiť ikonu, katalóg, hlasový výber, ovládanie a zmenu mapy bez straty relácie.
 5. V Octavii zopakovať pri kábli aj bezdrôtovo podľa výbavy. Overiť hlasitosť a skladby na volante, mikrofón, odpojenie počas hry aj pauzy a návrat s aktívnou aj ukončenou službou. Zaznamenať zvlášť otvorenie aplikácie, spojenie služby a štart zvuku.
 6. Pred vydaním vyššej verzie cez rovnaký podpis overiť zachovanie nastavení a playlistov. Zapísať výsledok každého bodu do TEST_RESULTS.
+
+Pre 0.2.0 otestovať na telefóne inštaláciu cez 0.1.0, jazyk systému a vlastnú voľbu jazyka, USB strom po reštarte, zmazanie playlistu bez zmazania súborov a lokálny hlas po otázke na počasie. Porovnať pri odpojení poradie udalostí NOISY, DISCONNECT a PAUSE. Ďalší vývoj bez auta môže doplniť zálohy playlistov, ručné poradie a meranie času prehľadávania veľkých knižníc.

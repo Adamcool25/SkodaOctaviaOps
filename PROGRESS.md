@@ -1,5 +1,5 @@
 # Stav
-Prvé podpísané APK v /workspace/Cockpit-0.1.0.apk mimo Git. Zdroj a výsledky sú v lokálnej vetve work. Kľúč a heslo v privátnom adresári mimo projektu vyžadujú samostatnú zálohu pred zánikom prostredia. Nepublikovať snímku s tajomstvami. Automatické podpisovanie CI čaká na GitHub Environment secrets. Vydanie čaká na hardvérové overenie.
+Aktuálne podpísané APK v /workspace/Cockpit-0.2.0.apk mimo Git. Zdroj a výsledky sú v lokálnej vetve work. Kľúč a heslo v privátnom adresári mimo projektu vyžadujú samostatnú zálohu pred zánikom prostredia. Nepublikovať snímku s tajomstvami. Automatické podpisovanie CI čaká na GitHub Environment secrets. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
