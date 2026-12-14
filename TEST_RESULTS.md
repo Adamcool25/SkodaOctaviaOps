@@ -1,3 +1,6 @@
+# 0.5.0
+Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 38 testov, 0 preskočených, 0 zlyhaní. Šesť testov navyše overilo dve orientácie cenových tabuliek, odkazy, jednotky, konflikty, vek uložených údajov a chybné hodnoty. Iba vzorové dáta. Živé ceny neboli dostupné. Lint 0 chýb a 3 upozornenia. Podpis APK v3 overený, rovnaký certifikát, versionCode 5, zipalign prešiel. SHA-256 APK ba1737e62b71223479160af3f98d3843130dfe7063bf1a9ab1698f3ff7b8a927.
+
 # 0.4.0
 Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 32 testov, 0 preskočených, 0 zlyhaní. Sedem nových testov modulu TANK ONO vrátane vzorových bodov a plôch, poradia, deduplikácie, cache, chýb, obmedzenia domén, hlasových príkazov, náhradných máp a českého zobrazenia. Lint 0 chýb a 3 upozornenia. Podpis APK v3 zhodný s predchádzajúcimi verziami, zarovnanie overené. SHA-256 APK 3636e124b9cfd373f28e3bf469a0014ec3d25e38131a86ac6d3556738938696c. Web prevádzkovateľa a Overpass v cloude HTTP 403. Bez testu aktuálnych cien a súradníc živých staníc, S24 Ultra a auta.
 

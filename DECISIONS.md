@@ -8,3 +8,6 @@ SAF poskytuje trvalý grant na čítanie vybraného stromu. Skenovanie na pozad�
 
 ## 0.3.0
 Členstvo playlistov ostáva v pôvodných množinách SharedPreferences. Doplnkový JSON zoznam určuje poradie. Ak chýba, aplikácia zachová poradie dostupnej knižnice a doplní odpojené položky. Import kontroluje verziu, počty, jedinečnosť a ukončenie dát pred zmenou preferencií. Neznáme URI sa neotvárajú, až zhoda s lokálne získaným katalógom ich sprístupní na prehrávanie.
+
+### Cenník TANK ONO
+Jsoup 1.21.2 číta štruktúru verejného HTML bez spúšťania JavaScriptu. HTTP klient kontroluje cieľ presmerovania, veľkosť a typ dokumentu. Bez jednoznačných CZK za liter a minimálne dvoch palív sa nevytvorí nový prehľad. Pre prípad zmeny formátu zostáva dostupný pôvodný web. Lokálna záloha ukladá iba čas, odkaz a výsledné riadky.

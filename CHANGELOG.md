@@ -1,3 +1,6 @@
+# 0.5.0
+Prehľad cien v Kč/l priamo na karte TANK ONO. Rozpoznávanie odkazu, kontrola jednotiek a konfliktov a označené záložné hodnoty do 24 hodín. VersionCode 5.
+
 # 0.4.0
 Pridaný modul TANK ONO pre telefón, otvorenie stránky s cenami, lokálne výpočty vzdialenosti, uloženie zoznamu staníc a odovzdanie cieľa do máp. Hlasové povely SK a CS. VersionCode 4.
 
