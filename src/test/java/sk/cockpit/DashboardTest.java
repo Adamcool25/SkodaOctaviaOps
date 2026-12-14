@@ -110,4 +110,46 @@ public class DashboardTest {
         player.pause();
         assertFalse(player.getPlayWhenReady());
     }
+    @Test public void playlistLifecycle(){
+        var c=service.get();
+        assertTrue(Playlists.create(c," Cesta | 1 "));
+        assertFalse(Playlists.create(c,"cesta | 1"));
+        assertFalse(Playlists.create(c," "));
+        String key="list/Cesta | 1";
+        Library.prefs(c).edit().putString("preferred",key).putString("queue",key).commit();
+        assertTrue(Playlists.names(c).containsKey(key));
+        Playlists.remove(c,key);
+        assertFalse(Playlists.names(c).containsKey(key));
+        assertFalse(Library.prefs(c).contains("preferred"));
+        assertFalse(Library.prefs(c).contains("queue"));
+    }
+    @Test public void carSelectionPreservesAlbum() throws Exception {
+        songs();
+        var c=service.get();
+        var album=c.onGetChildren(null,null,"album:Red",0,10,null).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(1,album.value.size());
+        songs();
+        var q=c.onSetMediaItems(null,null,album.value,0,0).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(1,q.mediaItems.size());
+        assertEquals("B",q.mediaItems.get(0).mediaMetadata.title);
+        assertEquals("album:Red",Library.prefs(c).getString("queue",""));
+    }
+    @Test public void boundedEvents(){
+        for(int i=0;i<55;i++) Events.record(service.get(),Events.Event.PAUSE);
+        assertEquals(50,Events.history(service.get()).split("\n").length);
+    }
+    @Test public void externalFolder(){
+        var c=service.get();
+        var tree=android.net.Uri.parse("content://example.documents/tree/usb");
+        var children=android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(tree,"usb");
+        var cursor=new org.robolectric.fakes.RoboCursor();
+        cursor.setResults(new Object[][]{{"track","Song.flac","audio/flac"},{"note","Readme","text/plain"}});
+        Shadows.shadowOf(c.getContentResolver()).setCursor(children,cursor);
+        Library.prefs(c).edit().putStringSet("trees",java.util.Collections.singleton(tree.toString())).commit();
+        Folders.invalidate();
+        var tracks=Folders.read(c);
+        assertEquals(1,tracks.size());
+        assertEquals("Song.flac",tracks.get(0).mediaMetadata.title);
+        Folders.invalidate();
+    }
 }

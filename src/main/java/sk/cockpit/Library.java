@@ -25,7 +25,11 @@ final class Library {
                 tracks.add(new MediaItem.Builder().setUri(uri).setMediaId(uri).setMediaMetadata(info).build());
             }
         } catch (SecurityException ignored) { tracks.clear(); }
+        tracks.addAll(Folders.read(c));
         return tracks;
+    }
+    static MediaItem inGroup(MediaItem item,String group) {
+        return item.buildUpon().setMediaId("group|"+Uri.encode(group)+"|"+item.mediaId).build();
     }
     static MediaItem folder(String id,String title) {
         return new MediaItem.Builder().setMediaId(id).setMediaMetadata(new MediaMetadata.Builder()
@@ -38,7 +42,12 @@ final class Library {
     }
     static List<MediaItem> children(Context c,List<MediaItem> tracks,String id) {
         if(id.equals("root")) return Arrays.asList(folder("all","Skladby"),folder("star","Obľúbené"),
-            folder("album","Albumy"),folder("artist","Interpreti"),folder("dir","Priečinky"),folder("mix","Môj mix"));
+            folder("album","Albumy"),folder("artist","Interpreti"),folder("dir","Priečinky"),folder("playlists","Playlisty"));
+        if(id.equals("playlists")){
+            List<MediaItem> folders=new ArrayList<>();
+            Playlists.names(c).forEach((key,name)->folders.add(folder(key,name)));
+            return folders;
+        }
         List<MediaItem> result=new ArrayList<>();
         if(Arrays.asList("artist","album","dir").contains(id)) {
             Set<String> names=new TreeSet<>();
@@ -46,7 +55,8 @@ final class Library {
             for(String name:names) result.add(folder(id+":"+name,name));
         } else {
             String type=id.split(":",2)[0];
-            Set<String> ids=prefs(c).getStringSet(type,Collections.emptySet());
+            Set<String> ids=Playlists.names(c).containsKey(id)
+                ? prefs(c).getStringSet(id,Collections.emptySet()) : Collections.emptySet();
             for(MediaItem t:tracks)
                 if(id.equals("all") || ids.contains(t.mediaId) || id.equals(type+":"+group(t,type))) result.add(t);
         }

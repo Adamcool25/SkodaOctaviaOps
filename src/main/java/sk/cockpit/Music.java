@@ -22,6 +22,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     private final ListeningExecutorService io=MoreExecutors.listeningDecorator(java.util.concurrent.Executors.newSingleThreadExecutor());
     private CarConnection car;
     private boolean connected;
+    private long noisyAt=-1;
     private final Observer<Integer> connection=this::onConnection;
 
     @Override public void onCreate() {
@@ -32,6 +33,15 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         session=new MediaLibrarySession.Builder(this,player,this).build();
         addSession(session);
         player.addListener(new Player.Listener(){
+            @Override public void onPlayerError(PlaybackException error){
+                Events.record(Music.this,Events.Event.PLAYER_ERROR);
+            }
+            @Override public void onPlayWhenReadyChanged(boolean play,int reason){
+                boolean noisy=reason==Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY;
+                Events.record(Music.this,noisy?Events.Event.NOISY:play?Events.Event.PLAY:Events.Event.PAUSE);
+                if(noisy && connected) noisyAt=SystemClock.elapsedRealtime();
+                else noisyAt=-1;
+            }
             @Override public void onEvents(Player p,Player.Events events){ save(); }
         });
         timer.post(new Runnable(){
@@ -46,24 +56,28 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     }
     private void onConnection(int type){
         boolean now=type==CarConnection.CONNECTION_TYPE_PROJECTION;
+        if(now!=connected) Events.record(this,now?Events.Event.CONNECT:Events.Event.DISCONNECT);
         boolean resume=Rules.resume(prefs.getBoolean("auto",false),prefs.getBoolean("pending",false),connected,now);
         if(connected && !now && prefs.getBoolean("stop",true)){
-            prefs.edit().putBoolean("pending",player.getPlayWhenReady()).apply();
+            boolean noisy=noisyAt>=0 && SystemClock.elapsedRealtime()-noisyAt<4000;
+            noisyAt=-1;
+            prefs.edit().putBoolean("pending",prefs.getBoolean("auto",false) &&
+                (player.getPlayWhenReady() || noisy) && player.getPlaybackState()!=Player.STATE_ENDED).apply();
             player.pause();
             save();
         }
         connected=now;
-        if(resume && !player.getPlayWhenReady()){
+        if(resume && Vehicle.accepts(this) && !player.getPlayWhenReady()){
             if(player.getMediaItemCount()>0) player.play();
             else Futures.addCallback(io.submit(this::restore),new FutureCallback<MediaItemsWithStartPosition>(){
                 public void onSuccess(MediaItemsWithStartPosition q){
-                    if(connected && player.getMediaItemCount()==0 && prefs.getBoolean("auto",false)){
+                    if(connected && Vehicle.accepts(Music.this) && player.getMediaItemCount()==0 && prefs.getBoolean("auto",false)){
                         player.setMediaItems(q.mediaItems,q.startIndex,q.startPositionMs);
                         player.prepare();
                         player.play();
                     }
                 }
-                public void onFailure(Throwable e){ }
+                public void onFailure(Throwable e){ Events.record(Music.this,Events.Event.RESTORE_FAILED); }
             },getMainExecutor());
         }
         if(now) prefs.edit().putBoolean("pending",false).apply();
@@ -79,7 +93,11 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         return io.submit(()->{
             List<MediaItem> list=Library.children(this,id.equals("root")?Collections.emptyList():Library.scan(this),id);
             int start=(int)Math.min(list.size(),(long)page*size);
-            return LibraryResult.ofItemList(list.subList(start,(int)Math.min(list.size(),(long)start+size)),p);
+            List<MediaItem> pageItems=new ArrayList<>();
+            for(MediaItem item:list.subList(start,(int)Math.min(list.size(),(long)start+size))){
+                pageItems.add(Boolean.TRUE.equals(item.mediaMetadata.isPlayable)?Library.inGroup(item,id):item);
+            }
+            return LibraryResult.ofItemList(pageItems,p);
         });
     }
     private MediaItemsWithStartPosition restore(){
@@ -87,14 +105,24 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     }
     private MediaItemsWithStartPosition queue(String id,String query,long position){
         List<MediaItem> all=Library.scan(this);
-        List<MediaItem> songs=Library.children(this,all,prefs.getString("queue","all"));
+        String group=prefs.getString("queue","all");
+        if(id.startsWith("group|")){
+            String[] parts=id.split("[|]",3);
+            if(parts.length!=3) throw new IllegalArgumentException("Neplatná položka");
+            group=android.net.Uri.decode(parts[1]);
+            id=parts[2];
+        }
+        List<MediaItem> songs=Library.children(this,all,group);
+        if(!songs.isEmpty() && !Boolean.TRUE.equals(songs.get(0).mediaMetadata.isPlayable)) songs=all;
         if(songs.isEmpty() || query!=null) songs=all;
         for(int pass=0;pass<2;pass++){
             for(int i=0;i<songs.size();i++){
                 MediaItem t=songs.get(i);
                 if(query!=null ? Rules.clean(t.mediaMetadata.title+" "+t.mediaMetadata.artist).contains(Rules.clean(query)) :
-                        id.isEmpty() || id.equals(t.mediaId))
+                        id.isEmpty() || id.equals(t.mediaId)){
+                    prefs.edit().putString("queue",songs==all?"all":group).apply();
                     return new MediaItemsWithStartPosition(songs,i,position);
+                }
             }
             songs=all;
         }

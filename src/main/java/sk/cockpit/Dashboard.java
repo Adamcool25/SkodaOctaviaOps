@@ -157,7 +157,7 @@ public final class Dashboard extends ComponentActivity {
     private void scan(){
         io.execute(()->{
             List<MediaItem> list=Library.scan(this);
-            runOnUiThread(()->{if(!isDestroyed()){ tracks=list; update(); }});
+            runOnUiThread(()->{if(!isDestroyed()){ tracks=list; update(); if(prefs.getBoolean("offlineTree",false)) notice("Niektoré priečinky sú nedostupné"); }});
         });
     }
     private void update(){
@@ -179,7 +179,7 @@ public final class Dashboard extends ComponentActivity {
         }
     }
     private void browse(String group){
-        if(checkSelfPermission(audio)!=android.content.pm.PackageManager.PERMISSION_GRANTED){ permission(); return; }
+        if(checkSelfPermission(audio)!=android.content.pm.PackageManager.PERMISSION_GRANTED && Folders.selected(this).isEmpty()){ permission(); return; }
         List<MediaItem> list=Library.children(this,tracks,group);
         if(list.isEmpty()){ notice("Žiadne skladby. Skontrolujte súbory a povolenia."); return; }
         String[] names=new String[list.size()];
@@ -195,8 +195,7 @@ public final class Dashboard extends ComponentActivity {
     }
     private void play(MediaItem item,String group){
         if(player==null) return;
-        prefs.edit().putString("queue",group).apply();
-        player.setMediaItem(item); player.prepare(); player.play();
+        player.setMediaItem(Library.inGroup(item,group)); player.prepare(); player.play();
     }
     private void search(String q,boolean direct){
         List<MediaItem> matches=new ArrayList<>();
@@ -210,14 +209,62 @@ public final class Dashboard extends ComponentActivity {
     private void lists(){
         MediaItem t=player==null?null:player.getCurrentMediaItem();
         if(t==null){ notice("Najprv vyberte skladbu"); return; }
-        String[] keys={"star","mix"};
-        boolean[] state=new boolean[2];
-        for(int i=0;i<2;i++) state[i]=prefs.getStringSet(keys[i],Collections.emptySet()).contains(t.mediaId);
-        new AlertDialog.Builder(this).setTitle(t.mediaMetadata.title).setMultiChoiceItems(new String[]{"Obľúbené","Môj mix"},state,(d,i,on)->{
+        Map<String,String> names=Playlists.names(this);
+        String[] keys=names.keySet().toArray(new String[0]);
+        boolean[] state=new boolean[keys.length];
+        for(int i=0;i<keys.length;i++) state[i]=prefs.getStringSet(keys[i],Collections.emptySet()).contains(t.mediaId);
+        new AlertDialog.Builder(this).setTitle(t.mediaMetadata.title).setMultiChoiceItems(names.values().toArray(new String[0]),state,(d,i,on)->{
             Set<String> set=new HashSet<>(prefs.getStringSet(keys[i],Collections.emptySet()));
             if(on) set.add(t.mediaId); else set.remove(t.mediaId);
             prefs.edit().putStringSet(keys[i],set).apply();
-        }).setPositiveButton("Hotovo",null).show();
+        }).setNeutralButton("Nový playlist",(d,i)->createList()).setPositiveButton("Hotovo",null).show();
+    }
+    private void createList(){
+        input("Nový playlist","",value->{
+            if(Playlists.create(this,value)){
+                if(player!=null && player.getCurrentMediaItem()!=null) lists();
+                else notice("Playlist vytvorený");
+            } else notice("Použite jedinečný názov do 60 znakov bez dvojbodky");
+        });
+    }
+    private void manageLists(){
+        Map<String,String> names=Playlists.names(this);
+        names.remove("star");
+        names.remove("mix");
+        String[] keys=names.keySet().toArray(new String[0]);
+        new AlertDialog.Builder(this).setTitle("Odstrániť playlist")
+            .setItems(names.values().toArray(new String[0]),(d,i)->
+                new AlertDialog.Builder(this).setTitle("Odstrániť "+names.get(keys[i])+"?")
+                    .setMessage("Hudobné súbory zostanú zachované.")
+                    .setPositiveButton("Odstrániť",(a,n)->Playlists.remove(this,keys[i]))
+                    .setNegativeButton("Zrušiť",null).show())
+            .setPositiveButton("Nový playlist",(d,i)->createList()).show();
+    }
+    private void folders(){
+        List<String> trees=new ArrayList<>(Folders.selected(this));
+        String[] labels=new String[trees.size()];
+        for(int i=0;i<labels.length;i++) labels[i]=android.provider.DocumentsContract.getTreeDocumentId(Uri.parse(trees.get(i)));
+        new AlertDialog.Builder(this).setTitle("Priečinky navyše • klepnutím odobrať")
+            .setItems(labels,(d,i)->new AlertDialog.Builder(this).setTitle("Odobrať "+labels[i]+"?")
+                .setPositiveButton("Odobrať",(a,n)->{
+                    String value=trees.remove(i);
+                    try {getContentResolver().releasePersistableUriPermission(Uri.parse(value),Intent.FLAG_GRANT_READ_URI_PERMISSION);}
+                    catch(SecurityException ignored){}
+                    prefs.edit().putStringSet("trees",new HashSet<>(trees)).apply();
+                    rescan();
+                }).setNegativeButton("Zrušiť",null).show())
+            .setPositiveButton("Pridať",(d,i)->{
+                try {startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                    .putExtra(Intent.EXTRA_LOCAL_ONLY,true),4);}
+                catch(ActivityNotFoundException e){notice("Výber priečinka nedostupný");}
+            }).setNeutralButton("Obnoviť",(d,i)->rescan()).show();
+    }
+    private void rescan(){
+        io.execute(()->{
+            Folders.invalidate();
+            runOnUiThread(()->{if(!isDestroyed()) scan();});
+        });
     }
     private void mode(){
         if(player==null) return;
@@ -234,10 +281,10 @@ public final class Dashboard extends ComponentActivity {
     }
     private void chat(){
         Intent intent=getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt");
-        if(intent==null){ notice("Nainštalujte oficiálnu aplikáciu ChatGPT"); return; }
+        if(intent==null){ Events.record(this,Events.Event.CHAT_MISSING); notice("Nainštalujte oficiálnu aplikáciu ChatGPT"); return; }
         boolean was=player!=null && player.isPlaying();
         if(was) player.pause();
-        try { startActivity(intent); }
+        try { startActivity(intent); Events.record(this,Events.Event.CHAT_OPEN); }
         catch(ActivityNotFoundException|SecurityException e){ if(was) player.play(); notice("ChatGPT sa nedá otvoriť"); }
     }
     private void voice(){
@@ -249,6 +296,17 @@ public final class Dashboard extends ComponentActivity {
     }
     @Override public void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==4 && result==RESULT_OK && data!=null && data.getData()!=null){
+            Uri uri=data.getData();
+            if(!android.provider.DocumentsContract.isTreeUri(uri)) return;
+            try {
+                getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Set<String> selected=Folders.selected(this);
+                selected.add(uri.toString());
+                prefs.edit().putStringSet("trees",selected).apply();
+                rescan();
+            } catch(SecurityException e){notice("Priečinok neudelil trvalý prístup");}
+        }
         if(request==3 && result==RESULT_OK && data!=null){
             List<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if(words!=null&&!words.isEmpty()) command(Rules.command(words.get(0)));
@@ -315,7 +373,7 @@ public final class Dashboard extends ComponentActivity {
         weather.setText("Načítavam počasie…");
         io.execute(()->{
             String result;
-            try {result=task.call();} catch(Exception e){ result="Počasie nedostupné • overte sieť alebo mesto"; }
+            try {result=task.call();} catch(Exception e){ Events.record(this,Events.Event.WEATHER_FAILED); result="Počasie nedostupné • overte sieť alebo mesto"; }
             String text=result;
             runOnUiThread(()->{if(id==weatherId) weather.setText(text);});
         });
@@ -330,14 +388,28 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        new AlertDialog.Builder(this).setItems(new String[]{"Vzhľad","Adresa domova","Export diagnostiky","Prístup k hudbe","Playlist pri prvom ▶","ChatGPT a hlas"},(d,i)->{
+        new AlertDialog.Builder(this).setItems(new String[]{"Vzhľad","Adresa domova","Export diagnostiky","Prístup k hudbe","Playlist pri prvom ▶","ChatGPT a hlas","Priečinky a USB","Správa playlistov","Preferované vozidlo"},(d,i)->{
             if(i==0) new AlertDialog.Builder(this).setItems(themes,(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Cockpit 0.1.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)),"Diagnostika"));
+                "Cockpit 0.2.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
             if(i==3) permission();
-            if(i==4) new AlertDialog.Builder(this).setItems(new String[]{"Posledná pozícia","Obľúbené","Môj mix"},
-                (a,n)->prefs.edit().putString("preferred",new String[]{"last","star","mix"}[n]).apply()).show();
+            if(i==8){
+                List<String> routes=new ArrayList<>(Vehicle.outputs(this));
+                routes.add(0,"Všetky vozidlá");
+                new AlertDialog.Builder(this).setTitle("Obnoviť iba pri prítomnosti výstupu")
+                    .setSingleChoiceItems(routes.toArray(new String[0]),routes.indexOf(prefs.getString("vehicle",routes.get(0))),
+                        (a,n)->{prefs.edit().putString("vehicle",n==0?"":routes.get(n)).apply(); a.dismiss();}).show();
+            }
+            if(i==6) folders();
+            if(i==7) manageLists();
+            if(i==4){
+                Map<String,String> choices=new LinkedHashMap<>();
+                choices.put("last","Posledná pozícia");
+                choices.putAll(Playlists.names(this));
+                new AlertDialog.Builder(this).setItems(choices.values().toArray(new String[0]),
+                    (a,n)->prefs.edit().putString("preferred",choices.keySet().toArray(new String[0])[n]).apply()).show();
+            }
             if(i==5) new AlertDialog.Builder(this).setTitle("ChatGPT")
                 .setMessage((getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt")==null?"Aplikácia nenájdená.":"Aplikácia je dostupná.")+
                     " Po otvorení klepnite na ikonu hlasu. Pre návrat sa prepnite do Cockpitu a stlačte ▶. Používajte pri parkovaní.")
