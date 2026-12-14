@@ -16,12 +16,22 @@ import static org.junit.Assert.*;
 @Config(sdk=35)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
+    private org.robolectric.android.controller.ServiceController<Music> service;
+    @Before public void connect(){
+        Application app=RuntimeEnvironment.getApplication();
+        service=Robolectric.buildService(Music.class).create();
+        android.content.ComponentName name=new android.content.ComponentName(app,Music.class);
+        android.content.Intent intent=new android.content.Intent("androidx.media3.session.MediaLibraryService").setComponent(name);
+        Shadows.shadowOf(app).setComponentNameAndServiceForBindService(name,service.get().onBind(intent));
+    }
+    @After public void disconnect(){ service.destroy(); }
     @Test public void firstStart(){
         try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
             AlertDialog welcome=ShadowAlertDialog.getLatestAlertDialog();
             assertTrue(welcome.isShowing());
             assertEquals("Povoliť hudbu",welcome.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
             welcome.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
             assertFalse(welcome.isShowing());
         }
     }
@@ -45,5 +55,59 @@ public class DashboardTest {
                 assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,file));
             }
         }
+    }
+    private void songs(){
+        var cursor=new org.robolectric.fakes.RoboCursor();
+        cursor.setResults(new Object[][]{
+            {1L,"A","Band","Blue","Music/"},
+            {2L,"B","Band","Red","USB/"}
+        });
+        Shadows.shadowOf(service.get().getContentResolver()).setCursor(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,cursor);
+    }
+    @Test public void browse(){
+        songs();
+        var context=service.get();
+        var tracks=Library.scan(context);
+        assertEquals(2,tracks.size());
+        assertEquals(1,Library.children(context,tracks,"artist").size());
+        assertEquals(2,Library.children(context,tracks,"album").size());
+        assertEquals("B",Library.children(context,tracks,"dir:USB/").get(0).mediaMetadata.title);
+        Library.prefs(context).edit().putStringSet("star",java.util.Collections.singleton(tracks.get(0).mediaId)).commit();
+        assertEquals(1,Library.children(context,tracks,"star").size());
+    }
+    @Test public void restoreQueue() throws Exception {
+        songs();
+        Library.prefs(service.get()).edit().putString("last","content://media/external/audio/media/2").putLong("position",4250).commit();
+        var q=service.get().onPlaybackResumption(null,null).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(1,q.startIndex);
+        assertEquals(4250,q.startPositionMs);
+        assertEquals(2,q.mediaItems.size());
+    }
+    @Test public void forecast() throws Exception {
+        var current=new org.json.JSONObject().put("temperature_2m",12).put("apparent_temperature",9).put("weather_code",61);
+        var hourly=new org.json.JSONObject()
+            .put("time",new org.json.JSONArray(java.util.Arrays.asList("2026-01-03T10:00","2026-01-03T11:00","2026-01-03T12:00","2026-01-03T13:00","2026-01-03T14:00")))
+            .put("temperature_2m",new org.json.JSONArray(java.util.Arrays.asList(12,13,14,15,16)))
+            .put("precipitation_probability",new org.json.JSONArray(java.util.Arrays.asList(0,20,30,40,50)));
+        String result=Weather.format("Test",new org.json.JSONObject().put("current",current).put("hourly",hourly));
+        assertTrue(result.contains("Dážď • pocitovo 9 °C"));
+        assertTrue(result.contains("14:00     16 °C     zrážky 50 %"));
+        assertFalse(result.contains("10:00"));
+    }
+    @Test(expected=org.json.JSONException.class) public void invalidForecast() throws Exception {
+        Weather.format("Test",new org.json.JSONObject());
+    }
+    @Test public void mediaControls(){
+        songs();
+        var player=service.get().getSessions().get(0).getPlayer();
+        player.setMediaItems(Library.scan(service.get()));
+        player.seekToNextMediaItem();
+        assertEquals(1,player.getCurrentMediaItemIndex());
+        player.seekToPreviousMediaItem();
+        assertEquals(0,player.getCurrentMediaItemIndex());
+        player.play();
+        assertTrue(player.getPlayWhenReady());
+        player.pause();
+        assertFalse(player.getPlayWhenReady());
     }
 }

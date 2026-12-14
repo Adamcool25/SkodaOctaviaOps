@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: signing
     steps:
+      - run: sdkmanager "build-tools;35.0.0"
       - uses: actions/download-artifact@v4
         with:
           name: unsigned

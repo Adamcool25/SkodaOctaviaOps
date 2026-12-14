@@ -21,6 +21,9 @@ final class Weather {
     }
     static String forecast(String label,double lat,double lon) throws Exception {
         JSONObject data=get("https://api.open-meteo.com/v1/forecast?timezone=auto&forecast_hours=5&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability&latitude="+lat+"&longitude="+lon);
+        return format(label,data);
+    }
+    static String format(String label,JSONObject data) throws JSONException {
         JSONObject now=data.getJSONObject("current"), hours=data.getJSONObject("hourly");
         int code=now.getInt("weather_code");
         String sky=code==0?"Jasno":code<=2?"Polooblačno":code==3?"Zamračené":code<=48?"Hmla":code<60?"Mrholenie":code<70?"Dážď":code<80?"Sneženie":code<85?"Prehánky":code<90?"Snehové prehánky":"Búrka";

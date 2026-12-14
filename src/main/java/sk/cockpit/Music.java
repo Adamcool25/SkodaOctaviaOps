@@ -13,6 +13,7 @@ import com.google.common.util.concurrent.*;
 import java.util.*;
 import static com.google.common.util.concurrent.Futures.immediateFuture;
 
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public final class Music extends MediaLibraryService implements MediaLibraryService.MediaLibrarySession.Callback {
     private MediaLibrarySession session;
     private ExoPlayer player;
@@ -29,6 +30,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         player=new ExoPlayer.Builder(this).setAudioAttributes(AudioAttributes.DEFAULT,true)
             .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_LOCAL).build();
         session=new MediaLibrarySession.Builder(this,player,this).build();
+        addSession(session);
         player.addListener(new Player.Listener(){
             @Override public void onEvents(Player p,Player.Events events){ save(); }
         });
@@ -55,7 +57,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
             if(player.getMediaItemCount()>0) player.play();
             else Futures.addCallback(io.submit(this::restore),new FutureCallback<MediaItemsWithStartPosition>(){
                 public void onSuccess(MediaItemsWithStartPosition q){
-                    if(connected && player.getMediaItemCount()==0){
+                    if(connected && player.getMediaItemCount()==0 && prefs.getBoolean("auto",false)){
                         player.setMediaItems(q.mediaItems,q.startIndex,q.startPositionMs);
                         player.prepare();
                         player.play();

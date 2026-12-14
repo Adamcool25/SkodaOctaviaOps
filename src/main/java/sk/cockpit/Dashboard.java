@@ -125,7 +125,7 @@ public final class Dashboard extends ComponentActivity {
         button(right,"Moja poloha",this::locate);
         button(right,"Nastavenia",this::settings);
         setContentView(scroll);
-        new CarConnection(this).getType().observe(this,t->status.setText(t==2?"● Android Auto pripojené":"○ Bez projekcie"));
+        new CarConnection(this).getType().observe(this,t->status.setText(t==CarConnection.CONNECTION_TYPE_PROJECTION?"● Android Auto pripojené":"○ Bez projekcie"));
         future=new MediaController.Builder(this,new SessionToken(this,new ComponentName(this,Music.class))).buildAsync();
         future.addListener(()->{
             try {
@@ -162,7 +162,9 @@ public final class Dashboard extends ComponentActivity {
     }
     private void update(){
         MediaItem t=player==null?null:player.getCurrentMediaItem();
-        toggle.setText(player!=null&&player.isPlaying()?"Ⅱ":"▶");
+        boolean playing=player!=null&&player.isPlaying();
+        toggle.setText(playing?"Ⅱ":"▶");
+        toggle.setContentDescription(playing?"Pozastaviť":"Prehrať");
         if(t==null){ detail.setText(tracks.size()+" skladieb • vyberte z knižnice"); return; }
         title.setText(t.mediaMetadata.title); detail.setText(t.mediaMetadata.artist+"  ·  "+t.mediaMetadata.albumTitle);
         if(!art.equals(t.mediaId)){
@@ -177,7 +179,7 @@ public final class Dashboard extends ComponentActivity {
         }
     }
     private void browse(String group){
-        if(checkSelfPermission(audio)!=0){ permission(); return; }
+        if(checkSelfPermission(audio)!=android.content.pm.PackageManager.PERMISSION_GRANTED){ permission(); return; }
         List<MediaItem> list=Library.children(this,tracks,group);
         if(list.isEmpty()){ notice("Žiadne skladby. Skontrolujte súbory a povolenia."); return; }
         String[] names=new String[list.size()];
@@ -221,7 +223,7 @@ public final class Dashboard extends ComponentActivity {
         if(player==null) return;
         new AlertDialog.Builder(this).setItems(new String[]{"Postupne","Náhodne","Opakovať jednu","Opakovať všetky"},(d,i)->{
             player.setShuffleModeEnabled(i==1);
-            player.setRepeatMode(i<2?0:i-1);
+            player.setRepeatMode(i<2?Player.REPEAT_MODE_OFF:i==2?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_ALL);
         }).show();
     }
     private void input(String title,String value,java.util.function.Consumer<String> action){
@@ -256,7 +258,14 @@ public final class Dashboard extends ComponentActivity {
         if(player==null){ notice("Čakám na prehrávač"); return; }
         switch(cmd){
             case "play":
-                if(player.getMediaItemCount()==0 && prefs.getString("last","").isEmpty()){ browse("all"); return; }
+                if(player.getMediaItemCount()==0){
+                    String preferred=prefs.getString("preferred","last");
+                    if(!preferred.equals("last")){
+                        List<MediaItem> list=Library.children(this,tracks,preferred);
+                        if(!list.isEmpty()){ play(list.get(0),preferred); return; }
+                    }
+                    if(prefs.getString("last","").isEmpty()){ browse("all"); return; }
+                }
                 if(player.getPlaybackState()==Player.STATE_ENDED) player.seekToDefaultPosition(0);
                 player.play(); break;
             case "pause": player.pause(); break;
@@ -278,7 +287,7 @@ public final class Dashboard extends ComponentActivity {
         }
     }
     private void locate(){
-        if(checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)!=0){
+        if(checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{android.Manifest.permission.ACCESS_COARSE_LOCATION},2); return;
         }
         LocationManager manager=getSystemService(LocationManager.class);
@@ -321,12 +330,18 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        new AlertDialog.Builder(this).setItems(new String[]{"Vzhľad","Adresa domova","Export diagnostiky","Prístup k hudbe"},(d,i)->{
+        new AlertDialog.Builder(this).setItems(new String[]{"Vzhľad","Adresa domova","Export diagnostiky","Prístup k hudbe","Playlist pri prvom ▶","ChatGPT a hlas"},(d,i)->{
             if(i==0) new AlertDialog.Builder(this).setItems(themes,(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Cockpit 0.1.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==0)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)),"Diagnostika"));
+                "Cockpit 0.1.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)),"Diagnostika"));
             if(i==3) permission();
+            if(i==4) new AlertDialog.Builder(this).setItems(new String[]{"Posledná pozícia","Obľúbené","Môj mix"},
+                (a,n)->prefs.edit().putString("preferred",new String[]{"last","star","mix"}[n]).apply()).show();
+            if(i==5) new AlertDialog.Builder(this).setTitle("ChatGPT")
+                .setMessage((getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt")==null?"Aplikácia nenájdená.":"Aplikácia je dostupná.")+
+                    " Po otvorení klepnite na ikonu hlasu. Pre návrat sa prepnite do Cockpitu a stlačte ▶. Používajte pri parkovaní.")
+                .setPositiveButton("OK",null).show();
         }).show();
     }
 }
