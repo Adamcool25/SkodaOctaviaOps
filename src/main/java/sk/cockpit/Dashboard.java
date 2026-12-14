@@ -1,0 +1,332 @@
+package sk.cockpit;
+
+import android.app.*;
+import android.content.*;
+import android.graphics.drawable.GradientDrawable;
+import android.location.*;
+import android.net.Uri;
+import android.os.*;
+import android.speech.RecognizerIntent;
+import android.view.*;
+import android.widget.*;
+import androidx.activity.ComponentActivity;
+import androidx.car.app.connection.CarConnection;
+import androidx.media3.common.*;
+import androidx.media3.session.*;
+import androidx.media3.session.MediaController;
+import com.google.common.util.concurrent.ListenableFuture;
+import java.util.*;
+import java.util.concurrent.*;
+
+public final class Dashboard extends ComponentActivity {
+    private SharedPreferences prefs;
+    private LinearLayout left,right;
+    private TextView title,detail,status,weather;
+    private ImageView cover;
+    private Button toggle;
+    private MediaController player;
+    private ListenableFuture<MediaController> future;
+    private final ExecutorService io=Executors.newFixedThreadPool(2);
+    private final Handler timer=new Handler(Looper.getMainLooper());
+    private List<MediaItem> tracks=Collections.emptyList();
+    private int bg,panel,ink,accent,weatherId;
+    private String art="";
+    private final String audio=Build.VERSION.SDK_INT>=33?"android.permission.READ_MEDIA_AUDIO":"android.permission.READ_EXTERNAL_STORAGE";
+    private int dp(int value){ return Math.round(value*getResources().getDisplayMetrics().density); }
+    private void notice(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
+    private GradientDrawable shape(int color){
+        GradientDrawable g=new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(18));
+        return g;
+    }
+    private LinearLayout column(LinearLayout parent){
+        LinearLayout box=new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(14),dp(14),dp(14),dp(14));
+        box.setBackground(shape(panel));
+        LinearLayout.LayoutParams lp=parent.getOrientation()==LinearLayout.HORIZONTAL ?
+            new LinearLayout.LayoutParams(0,-2,1):new LinearLayout.LayoutParams(-1,-2);
+        lp.setMargins(dp(5),dp(5),dp(5),dp(5));
+        parent.addView(box,lp);
+        return box;
+    }
+    private TextView label(LinearLayout box,String text,int size){
+        TextView t=new TextView(this);
+        t.setText(text); t.setTextSize(size); t.setTextColor(ink);
+        t.setPadding(dp(6),dp(6),dp(6),dp(6));
+        box.addView(t);
+        return t;
+    }
+    private Button button(LinearLayout box,String text,Runnable action){
+        Button b=new Button(this);
+        b.setAllCaps(false); b.setTextSize(17); b.setText(text);
+        b.setTextColor(ink); b.setBackground(shape(0x3064bd96));
+        b.setMinHeight(dp(54));
+        b.setOnClickListener(v->action.run());
+        LinearLayout.LayoutParams lp=box.getOrientation()==LinearLayout.HORIZONTAL?
+            new LinearLayout.LayoutParams(0,-2,1):new LinearLayout.LayoutParams(-1,-2);
+        lp.setMargins(dp(3),dp(4),dp(3),dp(4));
+        box.addView(b,lp);
+        return b;
+    }
+    private LinearLayout row(LinearLayout box){
+        LinearLayout r=new LinearLayout(this);
+        box.addView(r,-1,-2);
+        return r;
+    }
+    @Override public void onCreate(Bundle state){
+        super.onCreate(state);
+        prefs=Library.prefs(this);
+        String theme=prefs.getString("theme","Noc");
+        boolean light=theme.equals("Deň") || (theme.equals("Systém") && (getResources().getConfiguration().uiMode&48)==16);
+        bg=light?0xffe8f1ed:0xff0a1214;
+        panel=light?0xffffffff:0xff172427;
+        ink=light?0xff102822:0xfff0fff9;
+        accent=light?0xff006945:0xff7af5b8;
+        ScrollView scroll=new ScrollView(this);
+        scroll.setBackgroundColor(bg);
+        scroll.setOnApplyWindowInsetsListener((v,i)->{
+            v.setPadding(12,i.getSystemWindowInsetTop()+12,12,i.getSystemWindowInsetBottom()+12);
+            return i;
+        });
+        LinearLayout body=new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(body);
+        TextClock clock=new TextClock(this);
+        clock.setFormat24Hour("'COCKPIT     /     'HH:mm");
+        clock.setFormat12Hour("'COCKPIT     /     'hh:mm a");
+        clock.setTextColor(accent); clock.setTextSize(22); clock.setPadding(24,16,24,16);
+        body.addView(clock);
+        LinearLayout cards=row(body);
+        if(getResources().getConfiguration().screenWidthDp<660) cards.setOrientation(LinearLayout.VERTICAL);
+        left=column(cards); right=column(cards);
+        cover=new ImageView(this);
+        cover.setImageResource(R.drawable.icon);
+        left.addView(cover,-1,dp(108));
+        title=label(left,"Vaša hudba",25);
+        detail=label(left,"Načítavam knižnicu…",16);
+        LinearLayout controls=row(left);
+        button(controls,"⏮",()->command("previous")).setContentDescription("Predchádzajúca");
+        toggle=button(controls,"▶",()->command(player!=null&&player.isPlaying()?"pause":"play"));
+        button(controls,"⏭",()->command("next")).setContentDescription("Ďalšia");
+        button(left,"Hudobná knižnica",()->browse("root"));
+        button(left,"Vyhľadať",()->input("Interpret alebo skladba","",q->search(q,false)));
+        button(left,"♡  Upraviť playlisty",this::lists);
+        button(left,"Režim prehrávania",this::mode);
+        status=label(right,"Android Auto",15); status.setTextColor(accent);
+        Button ai=button(right,"Hovoriť s ChatGPT",this::chat);
+        ai.setBackground(shape(0xff75edac)); ai.setTextColor(0xff09291a);
+        button(right,"Hlasový príkaz",this::voice);
+        weather=label(right,"Počasie • vyberte miesto",17);
+        button(right,"Mesto alebo cieľ",()->input("Mesto pre Open-Meteo",prefs.getString("city",""),s->{
+            prefs.edit().putString("city",s.trim()).apply(); refresh();
+        }));
+        button(right,"Moja poloha",this::locate);
+        button(right,"Nastavenia",this::settings);
+        setContentView(scroll);
+        new CarConnection(this).getType().observe(this,t->status.setText(t==2?"● Android Auto pripojené":"○ Bez projekcie"));
+        future=new MediaController.Builder(this,new SessionToken(this,new ComponentName(this,Music.class))).buildAsync();
+        future.addListener(()->{
+            try {
+                player=future.get();
+                player.addListener(new Player.Listener(){
+                    public void onEvents(Player p,Player.Events e){ update(); }
+                    public void onPlayerError(PlaybackException e){ notice("Chyba prehrávania: "+e.getErrorCodeName()); }
+                });
+                update();
+            } catch(Exception e){ notice("Prehrávač nedostupný"); }
+        },getMainExecutor());
+        if(!prefs.getBoolean("intro",false)) new AlertDialog.Builder(this).setTitle("Vitajte v Cockpite")
+            .setMessage("Pri parkovaní povoľte hudbu a vyberte skladbu. V aute otvorte Cockpit medzi médiami. Poloha je voliteľná. Mesto alebo približné súradnice odošleme Open-Meteo len pri použití počasia. Hlas spracuje systémová služba.")
+            .setPositiveButton("Povoliť hudbu",(d,i)->{prefs.edit().putBoolean("intro",true).apply(); permission();})
+            .setNegativeButton("Neskôr",null).show();
+    }
+    private void permission(){ requestPermissions(new String[]{audio},1); }
+    @Override public void onStart(){
+        super.onStart();
+        scan();
+        timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
+    }
+    @Override public void onStop(){ timer.removeCallbacksAndMessages(null); super.onStop(); }
+    @Override public void onDestroy(){
+        MediaController.releaseFuture(future);
+        io.shutdownNow();
+        super.onDestroy();
+    }
+    private void scan(){
+        io.execute(()->{
+            List<MediaItem> list=Library.scan(this);
+            runOnUiThread(()->{if(!isDestroyed()){ tracks=list; update(); }});
+        });
+    }
+    private void update(){
+        MediaItem t=player==null?null:player.getCurrentMediaItem();
+        toggle.setText(player!=null&&player.isPlaying()?"Ⅱ":"▶");
+        if(t==null){ detail.setText(tracks.size()+" skladieb • vyberte z knižnice"); return; }
+        title.setText(t.mediaMetadata.title); detail.setText(t.mediaMetadata.artist+"  ·  "+t.mediaMetadata.albumTitle);
+        if(!art.equals(t.mediaId)){
+            art=t.mediaId;
+            cover.setImageResource(R.drawable.icon);
+            io.execute(()->{
+                try {
+                    android.graphics.Bitmap image=getContentResolver().loadThumbnail(Uri.parse(t.mediaId),new android.util.Size(384,384),null);
+                    runOnUiThread(()->{if(art.equals(t.mediaId)) cover.setImageBitmap(image);});
+                } catch(Exception ignored){}
+            });
+        }
+    }
+    private void browse(String group){
+        if(checkSelfPermission(audio)!=0){ permission(); return; }
+        List<MediaItem> list=Library.children(this,tracks,group);
+        if(list.isEmpty()){ notice("Žiadne skladby. Skontrolujte súbory a povolenia."); return; }
+        String[] names=new String[list.size()];
+        for(int i=0;i<names.length;i++){
+            MediaMetadata m=list.get(i).mediaMetadata;
+            names[i]=m.title+(Boolean.TRUE.equals(m.isPlayable)?" • "+m.artist:"");
+        }
+        new AlertDialog.Builder(this).setTitle("Knižnica").setItems(names,(d,i)->{
+            MediaItem item=list.get(i);
+            if(Boolean.TRUE.equals(item.mediaMetadata.isBrowsable)) browse(item.mediaId);
+            else play(item,group);
+        }).show();
+    }
+    private void play(MediaItem item,String group){
+        if(player==null) return;
+        prefs.edit().putString("queue",group).apply();
+        player.setMediaItem(item); player.prepare(); player.play();
+    }
+    private void search(String q,boolean direct){
+        List<MediaItem> matches=new ArrayList<>();
+        for(MediaItem t:tracks) if(Rules.clean(t.mediaMetadata.title+" "+t.mediaMetadata.artist).contains(Rules.clean(q))) matches.add(t);
+        if(matches.isEmpty()){ notice("Nenašli sa skladby"); return; }
+        if(direct){ play(matches.get(0),"all"); return; }
+        String[] names=new String[matches.size()];
+        for(int i=0;i<names.length;i++) names[i]=matches.get(i).mediaMetadata.title+" • "+matches.get(i).mediaMetadata.artist;
+        new AlertDialog.Builder(this).setItems(names,(d,i)->play(matches.get(i),"all")).show();
+    }
+    private void lists(){
+        MediaItem t=player==null?null:player.getCurrentMediaItem();
+        if(t==null){ notice("Najprv vyberte skladbu"); return; }
+        String[] keys={"star","mix"};
+        boolean[] state=new boolean[2];
+        for(int i=0;i<2;i++) state[i]=prefs.getStringSet(keys[i],Collections.emptySet()).contains(t.mediaId);
+        new AlertDialog.Builder(this).setTitle(t.mediaMetadata.title).setMultiChoiceItems(new String[]{"Obľúbené","Môj mix"},state,(d,i,on)->{
+            Set<String> set=new HashSet<>(prefs.getStringSet(keys[i],Collections.emptySet()));
+            if(on) set.add(t.mediaId); else set.remove(t.mediaId);
+            prefs.edit().putStringSet(keys[i],set).apply();
+        }).setPositiveButton("Hotovo",null).show();
+    }
+    private void mode(){
+        if(player==null) return;
+        new AlertDialog.Builder(this).setItems(new String[]{"Postupne","Náhodne","Opakovať jednu","Opakovať všetky"},(d,i)->{
+            player.setShuffleModeEnabled(i==1);
+            player.setRepeatMode(i<2?0:i-1);
+        }).show();
+    }
+    private void input(String title,String value,java.util.function.Consumer<String> action){
+        EditText field=new EditText(this);
+        field.setText(value);
+        new AlertDialog.Builder(this).setTitle(title).setView(field)
+            .setPositiveButton("Uložiť",(d,i)->action.accept(field.getText().toString())).show();
+    }
+    private void chat(){
+        Intent intent=getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt");
+        if(intent==null){ notice("Nainštalujte oficiálnu aplikáciu ChatGPT"); return; }
+        boolean was=player!=null && player.isPlaying();
+        if(was) player.pause();
+        try { startActivity(intent); }
+        catch(ActivityNotFoundException|SecurityException e){ if(was) player.play(); notice("ChatGPT sa nedá otvoriť"); }
+    }
+    private void voice(){
+        Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE,prefs.getBoolean("cz",false)?"cs-CZ":"sk-SK")
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+        try {startActivityForResult(intent,3);} catch(ActivityNotFoundException e){notice("Rozpoznávanie nie je dostupné");}
+    }
+    @Override public void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(request==3 && result==RESULT_OK && data!=null){
+            List<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if(words!=null&&!words.isEmpty()) command(Rules.command(words.get(0)));
+        }
+    }
+    private void command(String cmd){
+        if(player==null){ notice("Čakám na prehrávač"); return; }
+        switch(cmd){
+            case "play":
+                if(player.getMediaItemCount()==0 && prefs.getString("last","").isEmpty()){ browse("all"); return; }
+                if(player.getPlaybackState()==Player.STATE_ENDED) player.seekToDefaultPosition(0);
+                player.play(); break;
+            case "pause": player.pause(); break;
+            case "next": player.seekToNextMediaItem(); break;
+            case "previous": player.seekToPreviousMediaItem(); break;
+            case "chat": chat(); break;
+            case "weather": refresh(); break;
+            case "star":
+                List<MediaItem> list=Library.children(this,tracks,"star");
+                if(!list.isEmpty()) play(list.get(0),"star"); else notice("Obľúbené sú prázdne");
+                break;
+            case "home":
+                String target=prefs.getString("home","");
+                if(target.isEmpty()){ notice("Nastavte adresu domova"); break; }
+                try{ startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("google.navigation:q="+Uri.encode(target)))); }
+                catch(ActivityNotFoundException e){ notice("Navigácia nie je dostupná"); }
+                break;
+            default: if(cmd.startsWith("find:")) search(cmd.substring(5),true); else notice("Neznámy príkaz");
+        }
+    }
+    private void locate(){
+        if(checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)!=0){
+            requestPermissions(new String[]{android.Manifest.permission.ACCESS_COARSE_LOCATION},2); return;
+        }
+        LocationManager manager=getSystemService(LocationManager.class);
+        if(Build.VERSION.SDK_INT>=30 && manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){
+            weather.setText("Hľadám polohu…");
+            manager.getCurrentLocation(LocationManager.NETWORK_PROVIDER,null,getMainExecutor(),loc->{
+                if(isDestroyed()) return;
+                if(loc==null) weather.setText("Poloha nedostupná • vyberte mesto");
+                else load(()->Weather.forecast("Moja poloha",loc.getLatitude(),loc.getLongitude()));
+            });
+        } else notice("Vyberte mesto alebo povoľte sieťovú polohu");
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){
+        super.onRequestPermissionsResult(code,permissions,grants);
+        if(grants.length==0 || grants[0]!=0){ notice("Povolenie zamietnuté"); return; }
+        if(code==1) scan(); else if(code==2) locate();
+    }
+    private void refresh(){
+        String city=prefs.getString("city","");
+        if(!city.isEmpty()) load(()->Weather.city(city));
+        else { weatherId++; weather.setText("Počasie • vyberte miesto"); }
+    }
+    private void load(Callable<String> task){
+        int id=++weatherId;
+        weather.setText("Načítavam počasie…");
+        io.execute(()->{
+            String result;
+            try {result=task.call();} catch(Exception e){ result="Počasie nedostupné • overte sieť alebo mesto"; }
+            String text=result;
+            runOnUiThread(()->{if(id==weatherId) weather.setText(text);});
+        });
+    }
+    private void settings(){
+        String[] flags={"auto","stop","cz"};
+        boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false)};
+        new AlertDialog.Builder(this).setTitle("Nastavenia")
+            .setMultiChoiceItems(new String[]{"Pokračovať pri návrate projekcie","Pauza po odpojení","Hlasové príkazy v češtine"},state,
+                (d,i,on)->prefs.edit().putBoolean(flags[i],on).apply())
+            .setNeutralButton("Ďalšie",(d,i)->more()).setPositiveButton("Hotovo",null).show();
+    }
+    private void more(){
+        String[] themes={"Noc","Deň","Systém"};
+        new AlertDialog.Builder(this).setItems(new String[]{"Vzhľad","Adresa domova","Export diagnostiky","Prístup k hudbe"},(d,i)->{
+            if(i==0) new AlertDialog.Builder(this).setItems(themes,(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
+            if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
+            if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
+                "Cockpit 0.1.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==0)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)),"Diagnostika"));
+            if(i==3) permission();
+        }).show();
+    }
+}

@@ -1,5 +1,7 @@
 plugins { id "com.android.application" version "8.9.1" }
 android {
+ testOptions { unitTests.includeAndroidResources = true }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  namespace "sk.cockpit"
  compileSdk 35
  defaultConfig {
@@ -14,4 +16,5 @@ dependencies {
  implementation "androidx.media3:media3-session:1.6.1"
  implementation "androidx.media3:media3-exoplayer:1.6.1"
  testImplementation "junit:junit:4.13.2"
+ testImplementation "org.robolectric:robolectric:4.14.1"
 }

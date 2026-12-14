@@ -1,0 +1,56 @@
+name: Cockpit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: gradle testDebugUnitTest lintDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            build/reports/
+            build/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: build/outputs/apk/release/*unsigned.apk
+          if-no-files-found: error
+  sign:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: signing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Sign personal APK
+        env:
+          STORE: ${{ secrets.COCKPIT_P12_BASE64 }}
+          PASS: ${{ secrets.COCKPIT_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$STORE" && test -n "$PASS" || { echo "Configure signing secrets first"; exit 1; }
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf %s "$STORE" | base64 -d > "$key"
+          tool="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$tool" sign --ks "$key" --ks-pass env:PASS --out Cockpit.apk *unsigned.apk
+          "$tool" verify --verbose --print-certs Cockpit.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cockpit
+          path: Cockpit.apk
