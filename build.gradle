@@ -1,0 +1,17 @@
+plugins { id "com.android.application" version "8.9.1" }
+android {
+ namespace "sk.cockpit"
+ compileSdk 35
+ defaultConfig {
+  minSdk 29
+  targetSdk 35
+  versionCode 1
+  versionName "0.1.0"
+ }
+}
+dependencies {
+ implementation "androidx.car.app:app:1.4.0"
+ implementation "androidx.media3:media3-session:1.6.1"
+ implementation "androidx.media3:media3-exoplayer:1.6.1"
+ testImplementation "junit:junit:4.13.2"
+}
