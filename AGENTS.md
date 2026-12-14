@@ -1,0 +1,2 @@
+# Pokračovanie
+Čítaj PROGRESS.md, NEXT_STEPS.md a KNOWN_ISSUES.md. Pracuj v existujúcom checkoute. Používaj oficiálne rozhrania Androidu a ChatGPT bez plateného API, rootu, automatizácie prihlasovania či obchádzania ochrany vodiča. Nepridávaj do médií zástupné nehudobné akcie. Chráň kľúče, polohu, adresy a hudobnú knižnicu. Pred odovzdaním spusti kontroly z README, zapíš presné výsledky, aktualizuj dokumentáciu a commitni zmeny. Rozlišuj testy JVM, DHU a skutočný hardvér. Bez súhlasu nezverejňuj APK ani kľúče.

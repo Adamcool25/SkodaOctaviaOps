@@ -1,6 +1,6 @@
 # Realizovateľnosť
 Overený zdroj [AndroidX session demo](https://github.com/androidx/media/tree/release/demos/session) deklaruje MediaLibraryService aj MediaBrowserService a prehrávanie na popredí. Auto prehliada katalóg a posiela príkazy relácii. Vzhľad, poradie aplikácií, hlasové tlačidlo a hlasitosť riadi hostiteľ. Samotné APK nezaručuje viditeľnosť. Pri súkromnom teste médií skontrolovať vývojárske nastavenia Auto a dostupnosť voľby neznámych zdrojov. Pre distribúciu preferovať interný test Play. DHU vyžaduje pripojený telefón s povoleným serverom hlavnej jednotky.
- 
+
 Nasledujúce odkazy sú na dodatočnú kontrolu, sieť blokovala živé overenie stránok. Stav konkrétnej One UI nepoznáme.
 * [Cars](https://developer.android.com/training/cars) – šablóny počasia vyžadujú samostatné posúdenie kategórie WEATHER a CarAppService. Do hudobného katalógu nepatria ani odkazy na chatbot. Zrkadlenie na pôvodnej jednotke nemá spoľahlivú podporu, vyžadovalo by ďalšie nastavenia a riziko rozptyľovania. Pri parkovaní použijeme telefón.
 * [Pozadie](https://developer.android.com/guide/components/activities/background-starts) – ani USB ani Bluetooth nedokazujú aktívnu projekciu. Pri káblovom aj bezdrôtovom spojení preferovať obnovenie posledného prehrávača hostiteľom. Pripojenie služby neznamená povel Play ani otvorenie obrazovky. Samsung Režimy a rutiny môžu ponúknuť podmienku Bluetooth konkrétnej Škody a akciu prehrávania, závisí od verzie. Neobchádzať zámok.

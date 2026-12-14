@@ -1,0 +1,7 @@
+# Akceptačný test pri parkovaní
+1. Zálohovať podpisový kľúč a heslo oddelene. Na S24 Ultra zaznamenať verziu Androidu, One UI, Auto a ChatGPT. Nainštalovať APK podľa README. Odmietnuť a potom povoliť hudbu. Otestovať MP3, AAC a FLAC, obal, vyhľadanie a oba playlisty.
+2. Zamknúť telefón počas prehrávania. Skúsiť systémové pauza, ďalej, späť, hovor a navigačný pokyn. Porovnať uloženú pozíciu po zatvorení, výpadku služby a systémovom Play. Porovnať spotrebu počas hodiny a v pokoji.
+3. Bez internetu overiť lokálnu hudbu a chybový stav počasia. S internetom overiť mesto aj zamietnutie polohy. Skúsiť obe reči, chýbajúci ChatGPT a potom otvorenie, Voice, smerovanie zvuku a ručný návrat.
+4. DHU na počítači s Android SDK a pripojeným telefónom. Po zapnutí servera hlavnej jednotky na telefóne použiť adb forward tcp:5277 tcp:5277 a desktop-head-unit. Overiť ikonu, katalóg, hlasový výber, ovládanie a zmenu mapy bez straty relácie.
+5. V Octavii zopakovať pri kábli aj bezdrôtovo podľa výbavy. Overiť hlasitosť a skladby na volante, mikrofón, odpojenie počas hry aj pauzy a návrat s aktívnou aj ukončenou službou. Zaznamenať zvlášť otvorenie aplikácie, spojenie služby a štart zvuku.
+6. Pred vydaním vyššej verzie cez rovnaký podpis overiť zachovanie nastavení a playlistov. Zapísať výsledok každého bodu do TEST_RESULTS.

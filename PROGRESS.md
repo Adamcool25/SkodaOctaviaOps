@@ -1,0 +1,10 @@
+# Stav
+Prvé podpísané APK v /workspace/Cockpit-0.1.0.apk mimo Git. Zdroj a výsledky sú v lokálnej vetve work. Kľúč a heslo v privátnom adresári mimo projektu vyžadujú samostatnú zálohu pred zánikom prostredia. Nepublikovať snímku s tajomstvami. Automatické podpisovanie CI čaká na GitHub Environment secrets. Vydanie čaká na hardvérové overenie.
+
+V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
+```sh
+export JAVA_HOME=/tmp/j/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/tmp/sdk ANDROID_USER_HOME=/tmp/androiduser GRADLE_USER_HOME=/tmp/gh
+export PATH="$JAVA_HOME/bin:/tmp/g/gradle-8.11.1/bin:$PATH"
+gradle -I /tmp/robo.init.gradle --offline testDebugUnitTest lintDebug assembleRelease
+```
+V novej inštancii postupovať podľa README alebo workflow. Dočasné cesty nepredpokladať.
