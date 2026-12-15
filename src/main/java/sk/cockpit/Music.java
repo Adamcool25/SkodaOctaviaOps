@@ -116,8 +116,23 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         },androidx.core.content.ContextCompat.getMainExecutor(this));
     }
     @Override public MediaLibrarySession onGetSession(ControllerInfo info){
-        return info.isTrusted() || info.getUid()==android.os.Process.myUid() ||
-            info.getPackageName().equals("com.google.android.projection.gearhead") ? session : null;
+        // Framework MediaBrowser binds before the caller identity is available.
+        // Media3 passes the actual browser to onConnect before exposing the root.
+        return session;
+    }
+
+    @Override public ConnectionResult onConnect(MediaSession s,ControllerInfo info){
+        if(info.isTrusted() || info.getUid()==android.os.Process.myUid() ||
+                "com.google.android.projection.gearhead".equals(info.getPackageName())){
+            return MediaLibrarySession.Callback.super.onConnect(s,info);
+        }
+        // Older system transport controls have no browser identity. They may use
+        // the platform session token but must not receive library commands.
+        if(info.getUid()<0 && ControllerInfo.LEGACY_CONTROLLER_PACKAGE_NAME.equals(info.getPackageName())){
+            return ConnectionResult.accept(ConnectionResult.DEFAULT_SESSION_COMMANDS,
+                ConnectionResult.DEFAULT_PLAYER_COMMANDS);
+        }
+        return ConnectionResult.reject();
     }
     @Override public ListenableFuture<LibraryResult<MediaItem>> onGetLibraryRoot(MediaLibrarySession s,ControllerInfo b,LibraryParams p){
         return immediateFuture(LibraryResult.ofItem(Library.folder("root","Cockpit"),p));

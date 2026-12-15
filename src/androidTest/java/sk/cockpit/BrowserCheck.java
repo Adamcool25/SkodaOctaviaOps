@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit;
 /** Android framework client. Runs under the debug application's UID on a clean emulator. */
 public final class BrowserCheck extends Instrumentation {
     private MediaBrowser browser;
+    private String step="connect";
 
     @Override public void onCreate(Bundle args){super.onCreate(args);start();}
 
@@ -32,6 +33,7 @@ public final class BrowserCheck extends Instrumentation {
     }
 
     private List<MediaItem> list(String id) throws Exception {
+        step="browse "+id;
         CompletableFuture<List<MediaItem>> response=new CompletableFuture<>();
         runOnMainSync(()->browser.subscribe(id,new MediaBrowser.SubscriptionCallback(){
             @Override public void onChildrenLoaded(String parent,List<MediaItem> children){response.complete(children);}
@@ -64,6 +66,8 @@ public final class BrowserCheck extends Instrumentation {
         Bundle result=new Bundle();
         int status=0;
         try{
+            startActivitySync(new android.content.Intent(getTargetContext(),Dashboard.class)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
             connect();
             var root=list("root");
             for(String section:List.of("all","album","artist","dir","playlists"))named(root,section,true);
@@ -89,7 +93,7 @@ public final class BrowserCheck extends Instrumentation {
             expect(client,"Cockpit 440",PlaybackState.STATE_PAUSED);
             result.putString("browser","BROWSER_OK");
             status=-1;
-        }catch(Throwable failure){result.putString("problem",failure.toString());}
+        }catch(Throwable failure){result.putString("problem",step+" "+failure);}
         finally{if(browser!=null)runOnMainSync(browser::disconnect);}
         finish(status,result);
     }
