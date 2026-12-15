@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.7.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.1. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -24,3 +24,5 @@ Podpísané APK 0.6.0 je vo vetve builds. Inštalácia cez 0.5.0 na API 35 preš
 0.7.0 je dostupná vo vetve builds. Inštalácia na emulovaných tabletoch API 26, 33 a 35 prešla. Hlásenie z fyzického tabletu s Androidom 13 nemá podrobný kód chyby. Zariadenie nie je pripojené k ADB v cloude. Nepublikovať snímky identifikátorov.
 
 Windows a USB pre T20S. Vetva builds obsahuje Cockpit-T20S-USB.zip s overenou 0.7.0 a českým návodom. Skript scripts/windows/Cockpit-USB.cmd kontroluje otisky aj model a vyžaduje potvrdenie pred inštaláciou. Pri zmene Platform Tools aktualizovať až po overení nového archívu od Googlu. Kód z fyzického zariadenia zatiaľ chýba.
+
+0.8.1 pridáva panel CockpitPanel s režimom Jazda na telefóne a tablete. Podpísané APK, zdroje a Cockpit-T20S-USB-0.8.1.zip sú vo vetve builds. Päť snímok rozloženia v docs vzniklo z testov Robolectric. Presné výsledky sú v TEST_RESULTS.md. Fyzický T20S, S24 Ultra, DHU a Octavia stále čakajú na overenie.

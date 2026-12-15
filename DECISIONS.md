@@ -14,3 +14,9 @@ Jsoup 1.21.2 číta štruktúru verejného HTML bez spúšťania JavaScriptu. HT
 
 ### Ceny jednotlivých pobočiek od 0.6.0
 Oficiálny web identifikuje palivá súbormi GIF. Čítame iba známe ikony v stĺpcoch označených CZK, pri cene bez hodnoty palivo vynecháme. Druhú tabuľku v EUR ignorujeme. Vzdialenosti sa počítajú nezávisle od cien. Automatické priradenie názvu OSM ku konkrétnej pobočke bez jednoznačného identifikátora by mohlo ukázať cenu inej pumpy.
+
+## 0.8.0
+CockpitPanel skladá ovládacie prvky podľa dostupnej šírky a od 660 dp používa dva stĺpce. Režim Jazda sa aktivuje pri projekcii alebo ručnej voľbe. Projekcia neprepisuje preferenciu používateľa. Tento režim vypína ilustráciu, obal, vyhľadávanie, posuvník, rozšírenú predpoveď a ponuky hlavného panelu. Nepribudol prístup k senzorom ani nové oprávnenia. Android Auto naďalej vykresľuje vlastnú mediálnu šablónu.
+
+## 0.8.1
+Služba a hlavný panel sú v rovnakom procese. Panel počas zobrazenia pozoruje aktívny Player služby na hlavnom vlákne. Zmeny skladby a obľúbené položky tak pracujú s rovnakým identifikátorom ako aktuálny zoznam služby. Výber novej skupiny a obnovenie prázdnej relácie naďalej sprostredkúva MediaController.
