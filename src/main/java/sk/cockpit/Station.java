@@ -97,7 +97,7 @@ final class Station {
     }
 
     static String download() throws IOException {
-        HttpURLConnection conn=(HttpURLConnection)new URL("https://overpass-api.de/api/interpreter").openConnection();
+        HttpURLConnection conn=(HttpURLConnection)new URL("https://overpass.private.coffee/api/interpreter").openConnection();
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(25000);
         conn.setInstanceFollowRedirects(false);

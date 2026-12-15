@@ -14,12 +14,14 @@ public class LiveFuelTest {
         var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),url->{
             var doc=FuelPrices.download(url);
             if(url.contains("cenik")){
-                var link=doc.select("a[href]").stream().filter(a->a.text().equals("Pumpy")).findFirst().get();
-                var pumps=FuelPrices.download(link.absUrl("href"));
-                System.out.println("FuelCheck stations "+pumps.location()+" "+pumps.body().text());
-                pumps.select("a[href]").stream().skip(4).limit(3).forEach(a->System.out.println("FuelCheck port "+a.outerHtml().replaceAll("\\s+"," ")));
-                pumps.select("script").stream().filter(a->a.data().length()>100).limit(2).forEach(a->System.out.println("FuelCheck js "+a.data().replaceAll("\\s+"," ")));
-                System.out.println("FuelCheck row "+doc.select("tr").stream().filter(r->r.text().startsWith("ČS")).findFirst().get().outerHtml().replaceAll("\\s+"," "));
+                System.out.println("FuelCheck links "+doc.select("a[href]").stream().limit(8).map(a->a.text()+" "+a.attr("href")).toList());
+                System.out.println("FuelCheck row "+doc.select("tr").stream().filter(r->r.text().startsWith("ČS")).findFirst().map(r->r.outerHtml().replaceAll("\\s+"," ")).orElse("no row"));
+                try{
+                    var pumps=FuelPrices.download(FuelPrices.SITE+"cz/index.php?page=pumpy");
+                    System.out.println("FuelCheck stations "+pumps.location()+" "+pumps.body().text());
+                    pumps.select("a[href]").stream().skip(4).limit(2).forEach(a->System.out.println("FuelCheck port "+a.outerHtml().replaceAll("\\s+"," ")));
+                    pumps.select("script").stream().filter(a->a.data().length()>100).limit(1).forEach(a->System.out.println("FuelCheck js "+a.data().replaceAll("\\s+"," ")));
+                } catch(Exception ignored){}
             }
             return doc;
         });
