@@ -2,14 +2,15 @@ plugins { id "com.android.application" version "8.9.1" }
 android {
  bundle { language { enableSplit = false } }
  testOptions { unitTests.includeAndroidResources = true }
+ if (System.getenv("COCKPIT_LIVE_FUEL") == "true") sourceSets.test.java.srcDir("src/live/java")
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  namespace "sk.cockpit"
  compileSdk 35
  defaultConfig {
   minSdk 29
   targetSdk 35
-  versionCode 5
-  versionName "0.5.0"
+  versionCode 6
+  versionName "0.6.0"
  }
 }
 dependencies {
@@ -19,4 +20,7 @@ dependencies {
  implementation "androidx.media3:media3-exoplayer:1.6.1"
  testImplementation "junit:junit:4.13.2"
  testImplementation "org.robolectric:robolectric:4.14.1"
+}
+tasks.withType(Test).configureEach {
+ systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
 }

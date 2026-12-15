@@ -19,9 +19,9 @@ public final class FuelActivity extends Activity {
     static final String PRICES=FuelPrices.DEFAULT_PAGE;
     private String pricePage=PRICES;
     private TextView priceSummary;
-    private Button fetch;
+    private Button fetch,find;
     static final String MAP="https://www.google.com/maps/search/?api=1&query=Tank%20ONO";
-    private final ExecutorService io=Executors.newSingleThreadExecutor();
+    private final ExecutorService io=Executors.newFixedThreadPool(2);
     private final Handler timer=new Handler(Looper.getMainLooper());
     private CancellationSignal signal;
     private LinearLayout results;
@@ -83,7 +83,7 @@ public final class FuelActivity extends Activity {
         priceSummary=label(content,"",17);
         priceSummary.setVisibility(View.GONE);
         action(content,getString(R.string.prices),false,this::prices);
-        action(content,getString(R.string.find_station),false,this::locate);
+        find=action(content,getString(R.string.find_station),false,this::locate);
         message=label(content,getString(R.string.station_info),16);
         results=column();
         content.addView(results,-1,-2);
@@ -231,6 +231,7 @@ public final class FuelActivity extends Activity {
     }
 
     private void lookup(Location location,int request){
+        find.setEnabled(false);
         message.setText(R.string.fuel_loading);
         double lat=location.getLatitude(),lon=location.getLongitude();
         io.execute(()->{
@@ -239,6 +240,7 @@ public final class FuelActivity extends Activity {
                 runOnUiThread(()->{
                     if(request!=generation) return;
                     String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
+                    find.setEnabled(true);
                     message.setText(getString(data.stale?R.string.station_stale:R.string.station_stamp,time));
                     for(int i=0;i<Math.min(3,data.stations.size());i++){
                         Station s=data.stations.get(i);
@@ -247,7 +249,11 @@ public final class FuelActivity extends Activity {
                     }
                 });
             } catch(Exception e){
-                runOnUiThread(()->{if(request==generation) message.setText(R.string.station_error);});
+                runOnUiThread(()->{
+                    if(request!=generation) return;
+                    find.setEnabled(true);
+                    message.setText(R.string.station_error);
+                });
             }
         });
     }

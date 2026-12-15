@@ -9,9 +9,6 @@ import static org.junit.Assert.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=35)
 public class LiveFuelTest {
-    @BeforeClass public static void liveOnly(){
-        Assume.assumeTrue("true".equals(System.getenv("COCKPIT_LIVE_FUEL")));
-    }
 
     @Test public void prices() throws Exception {
         var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),url->{
