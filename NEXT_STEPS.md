@@ -14,10 +14,12 @@ Pre 0.4.0 použiť iba schválený distribučný kanál na spravovanom zariaden�
 
 Pre verziu 0.6.0 skontrolovať na telefóne ceny dvoch pobočiek oproti originálu, výber stanice, označenú zálohu bez siete a otvorenie trasy do najbližšej pumpy. Porovnať po povolení aj zamietnutí polohy.
 
-0.8.1 na súkromnom tablete vyskúšať podpísané APK z builds. Ak sa opäť objaví všeobecné hlásenie, zistiť konkrétny kód podľa README. Nemažte pôvodnú inštaláciu. Overiť aj posuvník, návrat k hudbe po ChatGPT, uložené režimy a oneskorené pripojenie zvoleného výstupu v aute.
+0.8.2 na súkromnom tablete vyskúšať podpísané APK z builds. Ak sa opäť objaví všeobecné hlásenie, zistiť konkrétny kód podľa README. Nemažte pôvodnú inštaláciu. Overiť aj posuvník, návrat k hudbe po ChatGPT, uložené režimy a oneskorené pripojenie zvoleného výstupu v aute.
 
 Pre Windows najprv vyhodnotiť krátky kód zo skriptu Cockpit-USB.cmd. Pri USB_CHYBA preveriť kábel, ovládač a potvrdenie na tablete. Pred prípadnými ďalšími zmenami overiť, či vznikla chyba inštalácie APK alebo iba pripojenia. Nežiadať IMEI ani výpis všetkých zariadení.
 
-Pri parkovaní overiť 0.8.1 s reálnym obalom a dlhou skladbou v češtine aj slovenčine. Skontrolovať pridanie do obľúbených, výber ďalšej skladby z poradia, predpoveď, zväčšené písmo a otočenie. Pred pripojením Android Auto skúsiť obe ručné voľby režimu. Overiť vynútenú Jazdu po pripojení aj obnovenie voľby po odpojení. Skontrolovať aj prípad s otvorenou ponukou.
+Pri parkovaní overiť 0.8.2 s reálnym obalom a dlhou skladbou v češtine aj slovenčine. Skontrolovať pridanie do obľúbených, výber ďalšej skladby z poradia, predpoveď, zväčšené písmo a otočenie. Pred pripojením Android Auto skúsiť obe ručné voľby režimu. Overiť vynútenú Jazdu po pripojení aj obnovenie voľby po odpojení. Skontrolovať aj prípad s otvorenou ponukou.
 
-Po overení obľúbených na emulátore je ďalším krokom porovnanie s reálnym zariadením. Pri chybe inštalácie 0.8.1 na T20S stačí krátky kód zo skriptu, bez logov alebo snímok identifikátorov. Pre fyzický test hudby zaznamenať, či po prepnutí skladby na volante zodpovedá názov a stav srdca na paneli prehrávanej skladbe.
+Po overení obľúbených na emulátore je ďalším krokom porovnanie s reálnym zariadením. Pri chybe inštalácie 0.8.2 na T20S stačí krátky kód zo skriptu, bez logov alebo snímok identifikátorov. Pre fyzický test hudby zaznamenať, či po prepnutí skladby na volante zodpovedá názov a stav srdca na paneli prehrávanej skladbe.
+
+Pre DHU vo Windows možno použiť aj priame USB podľa scripts/dhu/CTI-ME.txt. Zaznamenať oddelene, či sa otvorí Android Auto, či je viditeľný Cockpit, či sa načítajú albumy, funguje výber a či zostane prehrávanie aktívne po prepnutí na mapu. Pri chýbajúcej ikone najprv skontrolovať ponuku hostiteľa. Nezamieňať s chybou inštalácie APK.

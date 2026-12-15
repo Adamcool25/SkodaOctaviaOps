@@ -20,3 +20,6 @@ CockpitPanel skladá ovládacie prvky podľa dostupnej šírky a od 660 dp použ
 
 ## 0.8.1
 Služba a hlavný panel sú v rovnakom procese. Panel počas zobrazenia pozoruje aktívny Player služby na hlavnom vlákne. Zmeny skladby a obľúbené položky tak pracujú s rovnakým identifikátorom ako aktuálny zoznam služby. Výber novej skupiny a obnovenie prázdnej relácie naďalej sprostredkúva MediaController.
+
+## 0.8.2
+Katalóg povoľuje vlastnú aplikáciu, dôveryhodné systémové ovládače a Android Auto v onConnect. Samotné naviazanie služby v onGetSession ešte nepozná identitu systémového prehliadača. Staršie ovládače bez identifikácie majú cez systémový token iba základné mediálne príkazy bez prístupu ku katalógu. Test BrowserCheck používa Android MediaBrowser a MediaController vo vývojovom variante. CatalogPrivacyTest je samostatná nepovolená aplikácia pre emulátor.

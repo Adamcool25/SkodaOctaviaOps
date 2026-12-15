@@ -1,4 +1,4 @@
-# Obmedzenia 0.8.1
+# Obmedzenia 0.8.2
 - Režim Jazda zjednodušuje hlavný panel. Nezisťuje pohyb vozidla a nemení obrazovku auta, samostatne otvorenú mapu, TANK ONO ani iné aplikácie. Bez projekcie ho pred cestou zapnite ručne. Na malých obrazovkách so zväčšeným písmom sa text môže skrátiť.
 - Všeobecnú chybu inštalácie verzií 0.6.0 a 0.7.0 na fyzickom tablete s Androidom 13 sa nepodarilo zopakovať na emulátore. Skutočná príčina zostáva neznáma. Na Androidoch 8 a 9 sa nepoužíva načítanie miniatúr albumov cez loadThumbnail.
 - Inštalácia, aktualizácia, zvuk, volant, spotreba aj viditeľnosť na Android Auto čakajú na hardvér. Službu a zobrazenú obrazovku vyberá hostiteľ. Panel sleduje projekciu počas zobrazenia, prehrávač počas života služby. Nezisťujeme zapaľovanie. Názov pripojeného audio výstupu nie je jednoznačné ID vozidla. Pri pripojení po viac než 12 sekundách sa obnova môže preskočiť. Systémové Play funguje nezávisle od prepínača.
