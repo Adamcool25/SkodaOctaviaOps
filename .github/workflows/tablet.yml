@@ -15,13 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - api: 26
-            image: android-26;google_apis;x86
-          - api: 33
-            image: android-33;default;x86_64
-          - api: 35
-            image: android-35;default;x86_64
+        include: ${{ fromJSON(inputs.file_manager && '[{"api":33,"image":"android-33;default;x86_64"}]' || '[{"api":26,"image":"android-26;google_apis;x86"},{"api":33,"image":"android-33;default;x86_64"},{"api":35,"image":"android-35;default;x86_64"}]') }}
     env:
       ANDROID_SERIAL: emulator-5554
       ANDROID_AVD_HOME: ${{ github.workspace }}/.android-test/avd

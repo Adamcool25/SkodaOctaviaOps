@@ -1,5 +1,10 @@
 """Install a verified APK through the system file browser on a fresh CI emulator."""
-import os, re, subprocess, time
+import os, re, subprocess, time, sys
+
+def on_error(kind,value,trace):
+    print("::error::"+kind.__name__+" "+str(value).replace("\n"," ")[:380])
+    sys.__excepthook__(kind,value,trace)
+sys.excepthook=on_error
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -10,9 +15,13 @@ if os.getenv("GITHUB_ACTIONS")!="true" or os.getenv("ANDROID_SERIAL")!="emulator
     raise RuntimeError("Requires the clean API 33 CI emulator")
 
 def tap(step,labels):
+    nodes=[]
     for _ in range(4):
         time.sleep(1)
-        shell("uiautomator","dump","/sdcard/cockpit.xml")
+        status=shell("uiautomator","dump","/sdcard/cockpit.xml")
+        if "dumped" not in status:
+            print("::notice::UI dump "+status)
+            continue
         xml=shell("cat","/sdcard/cockpit.xml")
         Path("build/tablet/"+step+".xml").write_text(xml)
         nodes=list(ElementTree.fromstring(xml).iter("node"))
@@ -28,7 +37,7 @@ apk="Cockpit-0.7.0.apk"
 target="/sdcard/Download/"+apk
 subprocess.run(["adb","push","signed-apks/"+apk,target],check=True)
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
-shell("am","start","-W","-a","android.intent.action.VIEW_DOWNLOADS")
+print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW_DOWNLOADS").replace("\n"," "))
 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
 tap("installer",["install"])
 tap("result",["open"])
