@@ -5,6 +5,8 @@ Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 42 testov, 0 pres
 
 # Android 15 na GitHub Actions
 
+[Aktualizácia 0.5.0 na 0.6.0](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49505985028) na API 35 prešla. Test potvrdil obe verzie, zachovanie READ_MEDIA_AUDIO, dve testovacie MP3 v MediaStore, aktívnu obrazovku a mediálnu reláciu. Bez overenia počuteľného zvuku a projekcie v aute.
+
 [Čistá inštalácia vývojovej zostavy](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49500151564) prešla na API 35 s KVM. MediaStore evidoval obe syntetické MP3 ako hudbu. Po reštarte aplikácie kontrola potvrdila aktívnu obrazovku a mediálnu reláciu sk.cockpit. Test neoveruje prehrávanie zvuku, playlisty, Android Auto ani fyzický telefón.
 
 [Aktualizácia podpísaných APK](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49500803154) prešla na API 35. Kontrolné súčty sedeli. Android hlásil pred aktualizáciou 0.4.0 a po nej 0.5.0. Oprávnenie READ_MEDIA_AUDIO zostalo udelené. Po spustení bola obrazovka aplikácie aktívna a systém evidoval mediálnu reláciu.

@@ -18,3 +18,5 @@ Verzia 0.4.0 pridáva TANK ONO. Spravovaný telefón nie je dostupný z izolovan
 Na GitHub Actions s KVM prešla čistá inštalácia vývojovej zostavy aj aktualizácia podpísaných APK 0.4.0 → 0.5.0. Rozsah kontrol a odkazy sú v TEST_RESULTS.md.
 
 0.6.0 používa vlastný zoznam 47 staníc z verejných mapových odkazov prevádzkovateľa a presné zhody s korunovým cenníkom. Testy a hash sú v TEST_RESULTS.md. Pri obnove spustiť Review station links, skontrolovať výstup a porovnať s assets/stations.csv. Vzdialenosti zodpovedajú približným polohám. Živý test je oddelený od bežných testov.
+
+Podpísané APK 0.6.0 je vo vetve builds. Inštalácia cez 0.5.0 na API 35 prešla. Výsledok je v TEST_RESULTS.md. Fyzický S24 Ultra a Octavia ostávajú neoverené.
