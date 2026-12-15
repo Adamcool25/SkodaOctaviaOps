@@ -23,3 +23,6 @@ Služba a hlavný panel sú v rovnakom procese. Panel počas zobrazenia pozoruje
 
 ## 0.8.2
 Katalóg povoľuje vlastnú aplikáciu, dôveryhodné systémové ovládače a Android Auto v onConnect. Samotné naviazanie služby v onGetSession ešte nepozná identitu systémového prehliadača. Staršie ovládače bez identifikácie majú cez systémový token iba základné mediálne príkazy bez prístupu ku katalógu. Test BrowserCheck používa Android MediaBrowser a MediaController vo vývojovom variante. CatalogPrivacyTest je samostatná nepovolená aplikácia pre emulátor.
+
+## 0.8.3
+Úspešné otvorenie oficiálnej aplikácie ChatGPT zruší čakajúcu obnovu aj vtedy, keď sa už hudba pozastavila pri odpojení. Príznak pending zostáva platný počas čakania na výstup a čítania knižnice. Zruší ho zahájenie prehrávania, odvolanie voľby, otvorenie ChatGPT, vypršanie času alebo chyba obnovy. Táto logika nesleduje rozhovor ani iné aplikácie. Priebežný zápis pozície sa plánuje iba počas prehrávania. Sekundová aktualizácia posuvníka sa plánuje iba pri prehrávaní v zobrazenom prehľade.

@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.2. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.3. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -30,3 +30,5 @@ Windows a USB pre T20S. Vetva builds obsahuje Cockpit-T20S-USB.zip s overenou 0.
 Dodatočné testy 0.8.1 potvrdili srdce aj pri nepretržitom prehrávaní na API 35, obe vetvy výberu zo zoznamu a rozbalenie vydaného USB balíka na Windows. 53 lokálnych testov prešlo. Kód aplikácie sa od vydania nezmenil. Neopakovať starú diagnostiku srdca pomocou zdieľaného XML. Použiť scripts/audio-focus/PanelTest.java cez emulator.yml.
 
 0.8.2 opravuje prístup cez Android MediaBrowser. Pôvodný test pred opravou vypršal. Po oprave prešiel v emulátore Android 15 na vývojovej zostave. Vo vetve builds je APK, ZIP zdrojov z 9d2e0b1, balík inštalácie T20S a samostatný Cockpit-DHU-Windows.zip. Nástroj DHU bez telefónu otestoval iba štart. Fyzické overenie je otvorené.
+
+0.8.3 zruší plánovanú obnovu po otvorení ChatGPT z Cockpitu a vypína časovače prehrávania v pauze. Prešlo 61 lokálnych testov, inštalácie, Windows aj skúška podpísanej aktualizácie a prehrávania. Archívy 0.8.3 sú na builds. Pri ďalšom overení uprednostniť fyzický test podľa NEXT_STEPS.md. Nevyvodzovať úsporu batérie bez merania na telefóne.

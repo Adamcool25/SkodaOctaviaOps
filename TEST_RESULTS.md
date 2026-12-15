@@ -1,3 +1,10 @@
+# 0.8.3
+
+- Pred opravou simulovaný návrat projekcie po otvorení ChatGPT znovu zapol prehrávanie napriek očakávanej pauze. Po oprave prešlo všetkých 61 lokálnych testov bez zlyhaní a vynechaní. Medzi novými testami sú návrat po odpojení, ručná pauza, vypnutá automatika, nedostupný výstup, otvorenie ChatGPT po odpojení a zrušenie obnovy počas čakania. Robolectric volá obsluhu pripojenia služby a simuluje cieľovú aplikáciu. Nejde o fyzické pripojenie ani hovor cez ChatGPT Voice.
+- Prešli assembleRelease a lintDebug s 0 chybami a 2 upozorneniami. Balík sk.cockpit, versionCode 11, 4 098 573 bajtov, SHA-256 `9fb60c8c33f139e9319a6b935fdf727563e8255d4469a65381af22ac90b601f3`. Overený zipalign, v2 a v3, pôvodný podpisový certifikát a zhoda APK a oboch archívov 0.8.3 s objektmi na GitHube. Zdrojový ZIP je zo zmeny 359f687.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49647011805) overil ZIP s návodom, kontrolný súčet APK, správanie pri poškodení, simulovaný model a kód chyby aj voľbu USB v nástroji DHU. [Tablety](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49647018213) na API 26, 33 a 35 prijali APK a spustili aplikáciu. [Systémový inštalátor API 33](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49647006232) prijal súbor v Download. Osobitne prešla aktualizácia z 0.8.2 cez adb.
+- [Podpísaná aktualizácia 0.8.2 na 0.8.3 na API 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49647001606) zachovala prístup k hudbe. Prešli obľúbené, Jazda, pozadie, obnovenie pozície po reštarte (9 448 ms pred a 9 456 ms po), krátke prerušenie a návrat zvuku, MP3, FLAC a AAC pri vypnutom displeji a odmietnutie cudzej aplikácie pri pripojení ku katalógu. Emulátor bežal bez reproduktorov. Výdrž batérie, skutočné pripojenie auta, T20S, S24 Ultra a Octavia IV zatiaľ neboli overené.
+
 # 0.8.2
 
 - 55 lokálnych testov bez zlyhaní, chýb a preskočených prípadov. Prešli testDebugUnitTest, lintDebug, assembleRelease, assembleDebug a assembleDebugAndroidTest. Lint hlási 0 chýb a 2 upozornenia. Testy rozlišujú povoleného klienta, cudziu aplikáciu a dočasnú identitu bez príkazov knižnice.
