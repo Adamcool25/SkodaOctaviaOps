@@ -129,7 +129,7 @@ final class Station {
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(25000);
         conn.setInstanceFollowRedirects(false);
-        conn.setRequestProperty("User-Agent","Cockpit/0.6.0 (Android; personal fuel station lookup)");
+        conn.setRequestProperty("User-Agent","Cockpit/"+BuildConfig.VERSION_NAME+" (Android; personal fuel station lookup)");
         try {
             if(conn.getResponseCode()!=200) throw new IOException("Overpass HTTP "+conn.getResponseCode());
             try(InputStream in=conn.getInputStream(); ByteArrayOutputStream body=new ByteArrayOutputStream()){

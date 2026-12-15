@@ -406,7 +406,10 @@ public final class Dashboard extends ComponentActivity {
                         List<MediaItem> list=Library.children(this,tracks,preferred);
                         if(!list.isEmpty()){ play(list.get(0),preferred); return; }
                     }
-                    if(prefs.getString("last","").isEmpty()){ browse("all"); return; }
+                    if(prefs.getString("last","").isEmpty()){
+                        if(tracks.isEmpty()) browse("all"); else play(tracks.get(0),"all");
+                        return;
+                    }
                 }
                 if(player.getPlaybackState()==Player.STATE_ENDED) player.seekToDefaultPosition(0);
                 player.play(); break;
@@ -486,7 +489,7 @@ public final class Dashboard extends ComponentActivity {
             if(i==0) new AlertDialog.Builder(this).setItems(new String[]{"Noc",getString(R.string.day),"Systém"},(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Cockpit 0.5.0 • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
+                "Cockpit "+BuildConfig.VERSION_NAME+" • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
             if(i==3) permission();
             if(i==9) new AlertDialog.Builder(this).setItems(new String[]{"Slovenčina","Čeština","Systém"},
                 (a,n)->{prefs.edit().putString("language",new String[]{"sk","cs","system"}[n]).apply(); recreate();}).show();

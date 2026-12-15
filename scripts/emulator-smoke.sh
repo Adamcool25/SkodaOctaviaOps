@@ -57,3 +57,4 @@ adb shell dumpsys activity activities >"$out/activity.txt"
 grep -E 'ResumedActivity.*sk.cockpit|topResumedActivity.*sk.cockpit' "$out/activity.txt"
 adb exec-out screencap -p >"$out/installed.png"
 echo "Cockpit activity and session detected."
+CHECK_OUTPUT="$out" python3 scripts/playback-check.py

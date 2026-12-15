@@ -10,6 +10,7 @@ on:
     paths:
       - "src/**"
       - "scripts/emulator-smoke.sh"
+      - "scripts/playback-check.py"
       - "build.gradle"
       - ".github/workflows/emulator.yml"
 permissions:
