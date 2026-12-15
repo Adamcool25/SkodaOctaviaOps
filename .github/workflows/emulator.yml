@@ -26,9 +26,10 @@ jobs:
       - name: Install Android 15 tools and MP3 generator
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg acl
+          sudo apt-get install -y ffmpeg acl libpulse0 libnss3 libx11-6 libxcomposite1 libxdamage1 libxtst6 libxkbcommon0
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;default;x86_64"
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -accel-check
           echo no | avdmanager create avd --name Cockpit --package "system-images;android-35;default;x86_64"
       - run: gradle assembleDebug
       - name: Install and verify media session
@@ -37,10 +38,25 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/avd
-          "$ANDROID_HOME/emulator/emulator" -avd Cockpit -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -accel on -port 5554 >build/avd/boot.log 2>&1 &
-          trap 'adb emu kill || true' EXIT
-          timeout 300 adb wait-for-device
-          timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -avd Cockpit -no-window -no-snapshot -no-boot-anim -no-audio -no-metrics -gpu swiftshader_indirect -accel on -port 5554 >build/avd/boot.log 2>&1 &
+          pid=$!
+          trap 'timeout 10 adb emu kill || true' EXIT
+          for attempt in {1..120}; do
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "::error::Emulator exited before Android booted"
+              grep -Ei 'error|panic|failed|fatal|not found|unsupported' build/avd/boot.log | tail -6 | while read -r line; do
+                echo "::error::${line:0:220}"
+              done
+              exit 1
+            fi
+            if timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | grep -q '^1'; then break; fi
+            sleep 3
+          done
+          if ! timeout 10 adb shell getprop sys.boot_completed | grep -q '^1'; then
+            echo "::error::Emulator running but Android boot did not complete"
+            exit 1
+          fi
           adb shell wm dismiss-keyguard
           scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
       - if: always()
