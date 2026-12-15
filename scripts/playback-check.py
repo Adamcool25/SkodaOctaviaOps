@@ -10,8 +10,13 @@ if not re.fullmatch(r"emulator-\d+",os.environ["ANDROID_SERIAL"]) or adb("getpro
     raise RuntimeError("Disposable emulator required")
 out=Path(os.environ["CHECK_OUTPUT"])
 def screen(name):
-    adb("uiautomator","dump","/sdcard/cockpit.xml")
-    xml=adb("cat","/sdcard/cockpit.xml")
+    # A busy accessibility tree can make uiautomator exit without writing XML.
+    # Never reuse a previous dump, even when the command returned success.
+    path=f"/sdcard/cockpit-{time.monotonic_ns()}.xml"
+    message=adb("uiautomator","dump",path)
+    if path not in message:
+        raise RuntimeError(f"No fresh UI dump for {name}: {message.strip()}")
+    xml=adb("cat",path)
     (out/(name+".xml")).write_text(xml)
     return list(ET.fromstring(xml).iter("node"))
 
@@ -47,24 +52,27 @@ try:
     state("next",3,"Cockpit 660")
     adb("input","keyevent","KEYCODE_MEDIA_PREVIOUS")
     state("previous",3,"Cockpit 440")
+    adb("cmd","media_session","dispatch","pause")
+    state("before-favorite",2,"Cockpit 440")
     tap("Pridať medzi obľúbené")
     tap("Odobrať z obľúbených")
     tap("Jazda")
     driving=screen("driving")
     labels={node.get(key,"") for node in driving for key in ["content-desc","text"]}
-    for label in ["Prehľad","Pozastaviť","Cockpit 440"]:
+    for label in ["Prehľad","Prehrať","Cockpit 440"]:
         if label not in labels:
             raise RuntimeError("Missing driving control "+label)
     for label in ["Nastavenia","Hlasový príkaz","ChatGPT","Pridať medzi obľúbené","TANK ONO"]:
         if label in labels:
             raise RuntimeError("Parked action visible while driving "+label)
     subprocess.run(["adb","exec-out","screencap","-p"],stdout=(out/"driving.png").open("wb"),check=True)
-    tap("Pozastaviť")
-    state("driving-paused",2,"Cockpit 440")
     tap("Prehrať")
     state("driving-playing",3,"Cockpit 440")
+    tap("Pozastaviť")
+    state("driving-paused",2,"Cockpit 440")
     tap("Prehľad")
     tap("Pridať medzi obľúbené")
+    adb("cmd","media_session","dispatch","play")
     adb("input","keyevent","KEYCODE_HOME")
     time.sleep(6)
     state("background",3,"Cockpit 440")
