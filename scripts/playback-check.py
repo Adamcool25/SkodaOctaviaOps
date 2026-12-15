@@ -56,20 +56,28 @@ try:
     restored=state("restored",3,"Cockpit 440")
     if paused<4000 or abs(restored-paused)>2000:
         raise RuntimeError(f"Unexpected resume position {paused} -> {restored}")
+    if os.getenv("GITHUB_ACTIONS")=="true":
+        subprocess.run(["adb","install","--no-incremental","build/focus/probe.apk"],check=True)
+        adb("am","start","-W","-n","test.cockpit.focus/.FocusActivity")
+        state("transient-interruption",2,"Cockpit 440")
+        state("focus-returned",3,"Cockpit 440")
+        focus=adb("logcat","-d","-s","CockpitFixture:I")
+        if "request=1" not in focus or "release=1" not in focus:
+            raise RuntimeError("Could not verify transient audio focus")
     adb("input","keyevent","KEYCODE_SLEEP")
     time.sleep(2)
     for title,codec in [("Cockpit 660","mp3"),("Cockpit 770","flac"),("Cockpit 880","aac")]:
         if "mWakefulness=Asleep" not in adb("dumpsys","power"):
             raise RuntimeError("Display did not stay asleep")
-        adb("input","keyevent","KEYCODE_MEDIA_NEXT")
+        adb("cmd","media_session","dispatch","next")
         state(codec,3,title)
         time.sleep(4)
-        adb("input","keyevent","KEYCODE_MEDIA_PAUSE")
+        adb("cmd","media_session","dispatch","pause")
         if state(codec+"-pause",2,title)<2500:
             raise RuntimeError(codec+" playback did not advance")
-        adb("input","keyevent","KEYCODE_MEDIA_PLAY")
+        adb("cmd","media_session","dispatch","play")
         state(codec+"-resume",3,title)
-    adb("input","keyevent","KEYCODE_MEDIA_PAUSE")
+    adb("cmd","media_session","dispatch","pause")
     adb("input","keyevent","KEYCODE_WAKEUP")
 except Exception as error:
     print("::error::Playback "+str(error).replace("\n"," ")[:380])

@@ -11,6 +11,7 @@ on:
       - "src/**"
       - "scripts/emulator-smoke.sh"
       - "scripts/playback-check.py"
+      - "scripts/audio-focus/**"
       - "build.gradle"
       - ".github/workflows/emulator.yml"
 permissions:
@@ -57,6 +58,7 @@ jobs:
       - if: inputs.signed_upgrade
         working-directory: signed-apks
         run: sha256sum --check SHA256SUMS
+      - run: bash scripts/audio-focus/build.sh
       - name: Install and verify media session
         env:
           ANDROID_SERIAL: emulator-5554
