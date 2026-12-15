@@ -125,4 +125,6 @@
     <string name="valid_from">Platnost od %1$s</string>
     <string name="station_directory">Oficiální seznam stanic</string>
     <string name="station_snapshot">Seznam v aplikaci z %1$s · vzdušnou čarou. Klepnutím otevřete trasu.</string>
+    <string name="seek">Pozice ve skladbě</string>
+    <string name="resume_music">Pokračovat v hudbě</string>
 </resources>

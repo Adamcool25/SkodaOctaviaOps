@@ -25,7 +25,7 @@ final class ForecastVoice {
         String locale=context.getResources().getConfiguration().getLocales().get(0).getLanguage();
         String[] lines=forecast.split("\n");
         String text=lines.length>=3 ? lines[0]+". "+lines[1]+". "+lines[2] : forecast;
-        engine=new TextToSpeech(context,status->context.getMainExecutor().execute(()->{
+        engine=new TextToSpeech(context,status->androidx.core.content.ContextCompat.getMainExecutor(context).execute(()->{
             if(request!=generation || engine==null) return;
             Set<Voice> voices=status==TextToSpeech.SUCCESS?engine.getVoices():null;
             if(voices!=null) for(Voice candidate:voices){

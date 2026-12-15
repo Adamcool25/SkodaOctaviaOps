@@ -16,6 +16,25 @@ import static org.junit.Assert.*;
 @Config(sdk=35)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
+    @Test public void timelineFormatting(){
+        assertEquals("0:00",Timeline.time(-1));
+        assertEquals("4:09",Timeline.time(249999));
+        assertEquals("1:00:01",Timeline.time(3601000));
+    }
+    @Test public void persistentModesAndClearingPause(){
+        var c=service.get();
+        var player=c.getSessions().get(0).getPlayer();
+        Library.prefs(c).edit().putBoolean("pending",true).putBoolean("chatPaused",true).commit();
+        player.setShuffleModeEnabled(true);
+        player.setRepeatMode(androidx.media3.common.Player.REPEAT_MODE_ALL);
+        player.play();
+        assertTrue(Library.prefs(c).getBoolean("shuffle",false));
+        assertEquals(androidx.media3.common.Player.REPEAT_MODE_ALL,Library.prefs(c).getInt("repeat",-1));
+        assertFalse(Library.prefs(c).getBoolean("pending",false));
+        assertFalse(Library.prefs(c).getBoolean("chatPaused",false));
+    }
+    @Test @Config(qualifiers="w1280dp-h800dp-land-mdpi")
+    public void tabletFirstLaunch() throws IOException {render("tablet");}
     private org.robolectric.android.controller.ServiceController<Music> service;
     @Before public void connect(){
         Application app=RuntimeEnvironment.getApplication();

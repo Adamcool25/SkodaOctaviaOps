@@ -5,7 +5,7 @@ import java.time.Instant;
 
 /** Local, bounded diagnostics. Never include URIs, addresses, searches or track names. */
 final class Events {
-    enum Event { CONNECT, DISCONNECT, PAUSE, PLAY, NOISY, PLAYER_ERROR, RESTORE_FAILED, CHAT_OPEN, CHAT_MISSING, WEATHER_FAILED }
+    enum Event { CONNECT, DISCONNECT, PAUSE, PLAY, NOISY, PLAYER_ERROR, RESTORE_FAILED, ROUTE_TIMEOUT, CHAT_OPEN, CHAT_MISSING, WEATHER_FAILED }
     static synchronized void record(Context context, Event event) {
         String history = history(context);
         String[] lines = history.split("\n");

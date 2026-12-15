@@ -14,13 +14,16 @@ final class Library {
     static List<MediaItem> scan(Context c) {
         List<MediaItem> tracks = new ArrayList<>();
         Uri source = Media.getContentUri("external");
-        String[] projection = {Media._ID, Media.TITLE, Media.ARTIST, Media.ALBUM, Media.RELATIVE_PATH};
+        boolean modern=android.os.Build.VERSION.SDK_INT>=29;
+        String[] projection = {Media._ID, Media.TITLE, Media.ARTIST, Media.ALBUM, modern?Media.RELATIVE_PATH:Media.DATA};
         try (Cursor rows = c.getContentResolver().query(source,projection,Media.IS_MUSIC+"!=0",null,Media.TITLE+" COLLATE NOCASE")) {
             while (rows != null && rows.moveToNext()) {
                 String uri = ContentUris.withAppendedId(source,rows.getLong(0)).toString();
+                String folder=rows.getString(4);
+                if(!modern && folder!=null) folder=new java.io.File(folder).getParent();
                 MediaMetadata info = new MediaMetadata.Builder()
                     .setTitle(rows.getString(1)).setArtist(rows.getString(2))
-                    .setAlbumTitle(rows.getString(3)).setDescription(rows.getString(4))
+                    .setAlbumTitle(rows.getString(3)).setDescription(folder)
                     .setIsBrowsable(false).setIsPlayable(true).setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC).build();
                 tracks.add(new MediaItem.Builder().setUri(uri).setMediaId(uri).setMediaMetadata(info).build());
             }

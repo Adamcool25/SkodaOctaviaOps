@@ -1,0 +1,97 @@
+name: Signed tablet installation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tablet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 26
+            image: android-26;google_apis;x86
+          - api: 33
+            image: android-33;default;x86_64
+          - api: 35
+            image: android-35;default;x86_64
+    env:
+      ANDROID_SERIAL: emulator-5554
+      ANDROID_AVD_HOME: ${{ github.workspace }}/.android-test/avd
+      ANDROID_USER_HOME: ${{ github.workspace }}/.android-test
+      IMAGE: system-images;${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: builds
+          path: signed-apks
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: scripts/android-tools.sh
+      - run: |
+          cd signed-apks
+          sha256sum --check SHA256SUMS
+          sudo apt-get update
+          sudo apt-get install -y acl libpulse0 libnss3 libx11-6 libxcomposite1 libxdamage1 libxtst6 libxkbcommon0
+          sdkmanager "platform-tools" "emulator" "$IMAGE"
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --name Tablet --device "Nexus 10" --path "$ANDROID_AVD_HOME/Tablet.avd" --package "$IMAGE"
+          if [[ ! -s "$ANDROID_AVD_HOME/Tablet.ini" ]]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s/Tablet.avd\ntarget=android-%s\n' "$ANDROID_AVD_HOME" "${{ matrix.api }}" > "$ANDROID_AVD_HOME/Tablet.ini"
+          fi
+      - name: Install, start without permissions and check the package
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::Tablet check failed at line $LINENO"' ERR
+          mkdir -p build/tablet
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -avd Tablet -no-window -no-snapshot -no-boot-anim -no-audio -no-metrics -gpu swiftshader_indirect -accel on -port 5554 >build/tablet/boot.log 2>&1 &
+          pid=$!
+          trap 'timeout 10 adb emu kill || true' EXIT
+          for i in {1..120}; do
+            kill -0 "$pid"
+            if timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | grep -q '^1'; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "${{ matrix.api }}"
+          adb shell wm dismiss-keyguard || true
+          adb shell wm size 1920x1200
+          adb shell wm density 240
+          apk=signed-apks/Cockpit-0.7.0.apk
+          adb install --no-incremental "$apk" 2>&1 | tee build/tablet/install.log || {
+            echo "::error::$(tail -1 build/tablet/install.log)"
+            exit 1
+          }
+          adb shell dumpsys package sk.cockpit >build/tablet/package.txt
+          grep -F 'versionName=0.7.0' build/tablet/package.txt
+          adb shell am start -W -n sk.cockpit/.Dashboard
+          sleep 5
+          adb exec-out screencap -p >build/tablet/first.png
+          adb shell dumpsys activity activities >build/tablet/activity.txt
+          adb logcat -b crash -d >build/tablet/crash.txt
+          grep -Ei 'ResumedActivity.*sk.cockpit|topResumedActivity.*sk.cockpit' build/tablet/activity.txt || {
+            grep -E 'Exception|Error' build/tablet/crash.txt | head -4 | while read -r line; do echo "::error::$line"; done
+            exit 1
+          }
+          echo "::notice::Signed APK installed and launched on tablet API ${{ matrix.api }}"
+          if [[ "${{ matrix.api }}" == 33 ]]; then
+            adb uninstall sk.cockpit
+            if adb install --no-incremental signed-apks/Cockpit-0.6.0.apk >build/tablet/old.log 2>&1; then
+              echo "::notice::0.6.0 clean install also succeeded"
+              adb install --no-incremental -r "$apk"
+            else
+              echo "::warning::0.6.0 clean install failed $(tail -1 build/tablet/old.log)"
+            fi
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tablet-${{ matrix.api }}
+          path: build/tablet/

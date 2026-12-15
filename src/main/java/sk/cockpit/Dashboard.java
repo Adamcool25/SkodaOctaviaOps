@@ -23,7 +23,8 @@ public final class Dashboard extends ComponentActivity {
     private LinearLayout left,right;
     private TextView title,detail,status,weather;
     private ImageView cover;
-    private Button toggle;
+    private Button toggle,returnMusic;
+    private Timeline timeline;
     private MediaController player;
     private ListenableFuture<MediaController> future;
     private final ExecutorService io=Executors.newFixedThreadPool(2);
@@ -110,9 +111,10 @@ public final class Dashboard extends ComponentActivity {
         left.addView(cover,-1,dp(108));
         title=label(left,getString(R.string.music),25);
         detail=label(left,getString(R.string.loading),16);
+        timeline=new Timeline(left,accent,()->player);
         LinearLayout controls=row(left);
         button(controls,"⏮",()->command("previous")).setContentDescription(getString(R.string.prev));
-        toggle=button(controls,"▶",()->command(player!=null&&player.isPlaying()?"pause":"play"));
+        toggle=button(controls,"▶",()->command(wantsPlayback()?"pause":"play"));
         button(controls,"⏭",()->command("next")).setContentDescription(getString(R.string.next));
         button(left,getString(R.string.library),()->browse("root"));
         button(left,getString(R.string.search),()->input(getString(R.string.query),"",q->search(q,false)));
@@ -121,6 +123,8 @@ public final class Dashboard extends ComponentActivity {
         status=label(right,"Android Auto",15); status.setTextColor(accent);
         Button ai=button(right,getString(R.string.talk),this::chat);
         ai.setBackground(shape(0xff75edac)); ai.setTextColor(0xff09291a);
+        returnMusic=button(right,getString(R.string.resume_music),()->command("play"));
+        returnMusic.setVisibility(prefs.getBoolean("chatPaused",false)?View.VISIBLE:View.GONE);
         button(right,getString(R.string.voice),this::voice);
         button(right,getString(R.string.fuel),()->startActivity(new Intent(this,FuelActivity.class)));
         weather=label(right,getString(R.string.location_prompt),17);
@@ -141,7 +145,7 @@ public final class Dashboard extends ComponentActivity {
                 });
                 update();
             } catch(Exception e){ notice(getString(R.string.unavailable)); }
-        },getMainExecutor());
+        },androidx.core.content.ContextCompat.getMainExecutor(this));
         if(!prefs.getBoolean("intro",false)) new AlertDialog.Builder(this).setTitle(getString(R.string.welcome))
             .setMessage(getString(R.string.intro))
             .setPositiveButton(getString(R.string.allow),(d,i)->{prefs.edit().putBoolean("intro",true).apply(); permission();})
@@ -151,6 +155,12 @@ public final class Dashboard extends ComponentActivity {
     @Override public void onStart(){
         super.onStart();
         scan();
+        timer.post(new Runnable(){
+            public void run(){
+                timeline.update(player);
+                timer.postDelayed(this,1000);
+            }
+        });
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
     @Override public void onStop(){ weatherId++; forecastVoice.stop(); timer.removeCallbacksAndMessages(null); super.onStop(); }
@@ -165,14 +175,23 @@ public final class Dashboard extends ComponentActivity {
             runOnUiThread(()->{if(!isDestroyed()){ tracks=list; update(); if(prefs.getBoolean("offlineTree",false)) notice(getString(R.string.folders_offline)); }});
         });
     }
+    private boolean wantsPlayback(){
+        return player!=null && player.getPlayWhenReady() && player.getPlaybackState()!=Player.STATE_ENDED
+            && player.getPlayerError()==null;
+    }
     private void update(){
+        timeline.update(player);
+        if(player!=null && player.isPlaying() && returnMusic.getVisibility()==View.VISIBLE){
+            prefs.edit().remove("chatPaused").apply();
+            returnMusic.setVisibility(View.GONE);
+        }
         MediaItem t=player==null?null:player.getCurrentMediaItem();
-        boolean playing=player!=null&&player.isPlaying();
+        boolean playing=wantsPlayback();
         toggle.setText(playing?"Ⅱ":"▶");
         toggle.setContentDescription(playing?getString(R.string.pause):getString(R.string.play));
         if(t==null){ detail.setText(getString(R.string.count,tracks.size())); return; }
         title.setText(t.mediaMetadata.title); detail.setText(getString(R.string.byline,t.mediaMetadata.artist,t.mediaMetadata.albumTitle));
-        if(!art.equals(t.mediaId)){
+        if(Build.VERSION.SDK_INT>=29 && !art.equals(t.mediaId)){
             art=t.mediaId;
             cover.setImageResource(R.drawable.icon);
             io.execute(()->{
@@ -358,9 +377,16 @@ public final class Dashboard extends ComponentActivity {
     private void chat(){
         Intent intent=getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt");
         if(intent==null){ Events.record(this,Events.Event.CHAT_MISSING); notice(getString(R.string.install)); return; }
-        boolean was=player!=null && player.isPlaying();
+        boolean was=wantsPlayback();
         if(was) player.pause();
-        try { startActivity(intent); Events.record(this,Events.Event.CHAT_OPEN); }
+        try {
+            startActivity(intent);
+            Events.record(this,Events.Event.CHAT_OPEN);
+            if(was){
+                prefs.edit().putBoolean("chatPaused",true).apply();
+                returnMusic.setVisibility(View.VISIBLE);
+            }
+        }
         catch(ActivityNotFoundException|SecurityException e){ if(was) player.play(); notice(getString(R.string.open_failed)); }
     }
     private void voice(){
@@ -397,6 +423,7 @@ public final class Dashboard extends ComponentActivity {
             startActivity(new Intent(this,FuelActivity.class).putExtra("nearest",cmd.equals("fuel")).putExtra("prices",cmd.equals("prices")));
             return;
         }
+        if(cmd.equals("chat")){chat();return;}
         if(player==null){ notice(getString(R.string.waiting)); return; }
         switch(cmd){
             case "play":
@@ -416,7 +443,7 @@ public final class Dashboard extends ComponentActivity {
             case "pause": player.pause(); break;
             case "next": player.seekToNextMediaItem(); break;
             case "previous": player.seekToPreviousMediaItem(); break;
-            case "chat": chat(); break;
+
             case "weather":
                 String city=prefs.getString("city","");
                 if(city.isEmpty()) notice(getString(R.string.location_prompt));
@@ -480,7 +507,11 @@ public final class Dashboard extends ComponentActivity {
         boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false),prefs.getBoolean("readWeather",false)};
         new AlertDialog.Builder(this).setTitle(getString(R.string.settings))
             .setMultiChoiceItems(new String[]{getString(R.string.resume),getString(R.string.stop),getString(R.string.voice_cs),getString(R.string.read_weather)},state,
-                (d,i,on)->prefs.edit().putBoolean(flags[i],on).apply())
+                (d,i,on)->{
+                    var change=prefs.edit().putBoolean(flags[i],on);
+                    if(!on && (i==0 || i==1)) change.remove("pending");
+                    change.apply();
+                })
             .setNeutralButton(getString(R.string.more),(d,i)->more()).setPositiveButton("Hotovo",null).show();
     }
     private void more(){

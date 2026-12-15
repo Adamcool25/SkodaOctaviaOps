@@ -113,9 +113,18 @@ final class FuelPrices {
     }
 
     // The operator identifies fuel columns with icons, including non-litre products.
-    private static final Map<String,String> ICONS=Map.of(
-        "n95_c.gif","Natural 95","n95p_c.gif","Natural 95 Plus","n98_c.gif","Natural 98",
-        "d_c.gif","Nafta","d_plus.gif","Nafta Plus","ab_c.gif","AdBlue","lpg_c.gif","LPG");
+    private static String iconName(String file){
+        return switch(file){
+            case "n95_c.gif" -> "Natural 95";
+            case "n95p_c.gif" -> "Natural 95 Plus";
+            case "n98_c.gif" -> "Natural 98";
+            case "d_c.gif" -> "Nafta";
+            case "d_plus.gif" -> "Nafta Plus";
+            case "ab_c.gif" -> "AdBlue";
+            case "lpg_c.gif" -> "LPG";
+            default -> null;
+        };
+    }
 
     static String parseStations(Document doc,Map<String,Map<String,String>> stations) throws IOException {
         Matcher date=Pattern.compile("aktualni cenik\\s*-\\s*platnost od:\\s*(\\d{1,2}\\.\\d{1,2}\\.\\d{4})")
@@ -135,7 +144,7 @@ final class FuelPrices {
                 Element icon=cell.selectFirst("img[src]");
                 if(icon==null || !cell.text().equals("(CZK)")) continue;
                 String src=icon.attr("src");
-                String name=ICONS.get(src.substring(src.lastIndexOf('/')+1));
+                String name=iconName(src.substring(src.lastIndexOf('/')+1));
                 if(name==null) continue;
                 if(columns.containsValue(name)) throw new IOException("Duplicate product");
                 columns.put(i,name);
