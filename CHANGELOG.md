@@ -1,3 +1,6 @@
+# 0.8.3
+Otvorenie ChatGPT z Cockpitu zruší aj čakajúce obnovenie hudby po odpojení. Časovače prehrávania sa počas pauzy zastavia.
+
 # 0.8.2
 Opravené pripojenie systémového prehliadača médií ku katalógu. Služba overuje oprávnenia po identifikácii klienta pri pripojení.
 
