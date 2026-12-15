@@ -1,0 +1,32 @@
+Cockpit 0.7.0 pro vlastní tablet T20S s Androidem 13
+===================================================
+
+1. Ve Windows 10/11 rozbal celý ZIP volbou Extrahovat vše.
+2. V tabletu v Nastavení > Informace o tabletu sedmkrát klepni na Číslo
+   sestavení. Pak v části Systém > Možnosti pro vývojáře zapni Ladění USB.
+   Pokud tuto možnost omezuje správce, kontaktuj ho.
+3. Připoj jediný odemčený tablet k vlastnímu důvěryhodnému PC datovým USB
+   kabelem. Otevři Cockpit-USB.cmd. Není zapotřebí správce Windows.
+4. Potvrď ladění USB na tabletu. V okně na PC stiskni klávesu. Při dotazu
+   na instalaci stiskni A pro ano nebo N pro konec.
+5. Při potížích sdílej jen kód chyby, bez IMEI a bez výpisu zařízení.
+   Po zkoušce vypni Ladění USB a odpoj kabel.
+
+Skript kontroluje otisk přiloženého APK. Do dočasné složky stáhne
+oficiální Android SDK Platform Tools pro Windows z dl.google.com a ověří
+jejich SHA-256. Vyžaduje internet na PC. Používá adb -d install -r pro
+instalaci nebo aktualizaci. Neodinstalovává aplikace ani nemaže jejich
+data. Při změně verze nástrojů Google se kontrola zastaví.
+Informace a licenční podmínky nástrojů Google
+https://developer.android.com/tools/releases/platform-tools
+
+Výsledky
+HOTOVO — otevři Cockpit v seznamu aplikací.
+USB_CHYBA — zkontroluj odemčení, potvrzení USB, datový kabel a ovladač.
+JINY_MODEL — zařízení nemá očekávaný název T20S.
+APK_CHYBA — chybí správný soubor, rozbal celý archiv.
+NASTROJE_CHYBA — nelze ověřit nebo rozbalit oficiální nástroje.
+INSTALL_FAILED_UPDATE_INCOMPATIBLE — konflikt podpisu, nic nemaž.
+INSTALL_FAILED_INSUFFICIENT_STORAGE — uvolni místo v interním úložišti.
+INSTALL_FAILED_USER_RESTRICTED — zkontroluj pravidla zařízení se správcem.
+BEZ_KODU — instalátor nevrátil rozpoznatelný kód.

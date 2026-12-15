@@ -19,7 +19,8 @@ jobs:
           New-Item -ItemType Directory -Path "Test USB"
           Copy-Item scripts/windows/Cockpit-USB.cmd "Test USB"
           Copy-Item signed-apks/Cockpit-0.7.0.apk "Test USB"
-          & ".\Test USB\Cockpit-USB.cmd" --self-check | ForEach-Object { Write-Host "::notice::$_" }
+          Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.7.0.apk' | Select-Object -ExpandProperty Hash)"
+          & ".\Test USB\Cockpit-USB.cmd" --self-check 2>&1 | ForEach-Object { Write-Host "::notice::$_" }
           if ($LASTEXITCODE -ne 0) { throw 'Self-check failed' }
           Add-Content "Test USB/Cockpit-0.7.0.apk" "corrupt"
           & ".\Test USB\Cockpit-USB.cmd" --self-check
