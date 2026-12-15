@@ -28,9 +28,11 @@ def state(action, expected, title):
         data=adb("dumpsys","media_session")
         (out/(action+".txt")).write_text(data)
         lines=[s.strip() for s in data.splitlines() if "state=PlaybackState" in s or "description=" in s]
-        if title in data and any(re.search(r"state=(?:[A-Z_]+\()?"+str(expected)+r"\b",s) for s in lines):
-            print("::notice::"+action+" "+title+" "+str(lines)[:230])
-            return
+        active=next((s for s in lines if re.search(r"state=(?:[A-Z_]+\()?"+str(expected)+r"\b",s)),None)
+        if active and any("description="+title+"," in s for s in lines):
+            position=int(re.search(r"position=(\d+)",active).group(1))
+            print(f"::notice::{action} {title} state={expected} position={position} ms")
+            return position
         time.sleep(.6)
     raise RuntimeError(action+" "+str(lines)[:350])
 
@@ -46,12 +48,29 @@ try:
     time.sleep(6)
     state("background",3,"Cockpit 440")
     adb("input","keyevent","KEYCODE_MEDIA_PAUSE")
-    state("paused",2,"Cockpit 440")
+    paused=state("paused",2,"Cockpit 440")
     time.sleep(1)
     adb("am","start","-W","-S","-n","sk.cockpit/.Dashboard")
     time.sleep(2)
     tap("Prehrať")
-    state("restored",3,"Cockpit 440")
+    restored=state("restored",3,"Cockpit 440")
+    if paused<4000 or abs(restored-paused)>2000:
+        raise RuntimeError(f"Unexpected resume position {paused} -> {restored}")
+    adb("input","keyevent","KEYCODE_SLEEP")
+    time.sleep(2)
+    for title,codec in [("Cockpit 660","mp3"),("Cockpit 770","flac"),("Cockpit 880","aac")]:
+        if "mWakefulness=Asleep" not in adb("dumpsys","power"):
+            raise RuntimeError("Display did not stay asleep")
+        adb("input","keyevent","KEYCODE_MEDIA_NEXT")
+        state(codec,3,title)
+        time.sleep(4)
+        adb("input","keyevent","KEYCODE_MEDIA_PAUSE")
+        if state(codec+"-pause",2,title)<2500:
+            raise RuntimeError(codec+" playback did not advance")
+        adb("input","keyevent","KEYCODE_MEDIA_PLAY")
+        state(codec+"-resume",3,title)
+    adb("input","keyevent","KEYCODE_MEDIA_PAUSE")
+    adb("input","keyevent","KEYCODE_WAKEUP")
 except Exception as error:
     print("::error::Playback "+str(error).replace("\n"," ")[:380])
     raise

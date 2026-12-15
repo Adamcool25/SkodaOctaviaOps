@@ -25,20 +25,26 @@ fi
 adb shell am start -W -n "$package/.Dashboard"
 adb exec-out screencap -p >"$out/first.png"
 adb shell pm grant "$package" android.permission.READ_MEDIA_AUDIO
-for note in 440 660; do
-    file="Cockpit-$note.mp3"
+for sample in 440.mp3 660.mp3 770.flac 880.m4a; do
+    note=${sample%.*}
+    file="Cockpit-$sample"
     ffmpeg -loglevel error -f lavfi -i "sine=frequency=$note:duration=90" -filter:a volume=0.15 \
         -metadata title="Cockpit $note" -metadata album="Cockpit demo" -metadata artist="Test" "$out/$file"
+    ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$out/$file" | grep -Fx "$(case "$sample" in
+        *.m4a) echo aac ;;
+        *) echo "${sample##*.}" ;;
+    esac)"
     adb push "$out/$file" "/sdcard/Music/$file"
     adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Music/$file"
 done
 for attempt in {1..30}; do
     songs=$(adb shell content query --uri content://media/external/audio/media --projection title:is_music)
-    if grep -q 'Cockpit 440.*is_music=1' <<<"$songs" && grep -q 'Cockpit 660.*is_music=1' <<<"$songs"; then break; fi
+    if [[ $(grep -Ec 'Cockpit (440|660|770|880).*is_music=1' <<<"$songs") == 4 ]]; then break; fi
     sleep 2
 done
-grep 'Cockpit 440.*is_music=1' <<<"$songs"
-grep 'Cockpit 660.*is_music=1' <<<"$songs"
+for note in 440 660 770 880; do
+    grep "Cockpit $note.*is_music=1" <<<"$songs"
+done
 if [[ -n "$previous" ]]; then
     adb install --no-incremental -r "$apk"
     adb shell dumpsys package "$package" >"$out/package.txt"
