@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       signed_upgrade:
-        description: Test signed upgrade from 0.8.1 to 0.8.2
+        description: Test signed upgrade from 0.8.2 to 0.8.3
         type: boolean
         default: false
   pull_request:
@@ -52,7 +52,7 @@ jobs:
       - if: inputs.signed_upgrade
         uses: actions/checkout@v5
         with:
-          ref: 16ca4f1c9756302a1b52376510ecdc7e8bcc1726
+          ref: f1eab7da96c72ac830e3092124b52e2bc96d99da
           path: signed-apks
           persist-credentials: false
       - if: inputs.signed_upgrade
@@ -86,9 +86,9 @@ jobs:
           fi
           adb shell wm dismiss-keyguard
           if [[ "${{ inputs.signed_upgrade }}" == true ]]; then
-            scripts/emulator-smoke.sh signed-apks/Cockpit-0.8.2.apk signed-apks/Cockpit-0.8.1.apk
-            grep -Fx 'versionName=0.8.1' <(awk '/versionName=/{print $1}' build/avd/before.txt)
-            grep -Fx 'versionName=0.8.2' <(awk '/versionName=/{print $1}' build/avd/version.txt)
+            scripts/emulator-smoke.sh signed-apks/Cockpit-0.8.3.apk signed-apks/Cockpit-0.8.2.apk
+            grep -Fx 'versionName=0.8.2' <(awk '/versionName=/{print $1}' build/avd/before.txt)
+            grep -Fx 'versionName=0.8.3' <(awk '/versionName=/{print $1}' build/avd/version.txt)
           else
             scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
             adb install -t --no-incremental build/outputs/apk/androidTest/debug/*.apk
