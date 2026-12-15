@@ -2,7 +2,7 @@ plugins { id "com.android.application" version "8.9.1" }
 android {
  bundle { language { enableSplit = false } }
  testOptions { unitTests.includeAndroidResources = true }
- if (System.getenv("COCKPIT_LIVE_FUEL") == "true") sourceSets.test.java.srcDir("src/live/java")
+ if (System.getenv("COCKPIT_LIVE_FUEL") == "true" || System.getenv("COCKPIT_LIVE_WEATHER") == "true") sourceSets.test.java.srcDir("src/live/java")
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  namespace "sk.cockpit"
  buildFeatures { buildConfig true }
