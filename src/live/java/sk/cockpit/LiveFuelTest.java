@@ -24,8 +24,8 @@ public class LiveFuelTest {
             return doc;
         });
         assertFalse(result.stale);
-        assertTrue(result.rows.size()>=2);
-        System.out.println("FuelCheck prices "+result.rows);
+        assertTrue(result.stations.size()>10);
+        System.out.println("FuelCheck stations with prices "+result.stations.size()+" valid "+result.validFrom);
     }
 
     @Test public void stations() throws Exception {

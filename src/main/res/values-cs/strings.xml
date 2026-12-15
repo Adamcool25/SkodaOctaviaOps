@@ -121,4 +121,6 @@
     <string name="prices_fetched">Staženo %1$s · přehled sítě</string>
     <string name="prices_stale">Obnovení selhalo · starší údaje z %1$s</string>
     <string name="no_summary">Ceny nelze spolehlivě přečíst. Zkuste otevřít ceník přímo.</string>
+    <string name="choose_station">Vybrat stanici</string>
+    <string name="valid_from">Platnost od %1$s</string>
 </resources>

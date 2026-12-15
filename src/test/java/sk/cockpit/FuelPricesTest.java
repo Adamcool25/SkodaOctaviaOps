@@ -62,4 +62,30 @@ public class FuelPricesTest {
         assertThrows(IOException.class,()->FuelPrices.parse(Jsoup.parse(TABLE.replace("39,9","00,00"))));
         assertThrows(IOException.class,()->FuelPrices.parse(Jsoup.parse(TABLE.replace("37.50","37.50</td><td>36.00"))));
     }
+    private static final String PUMPS="""
+        <h1>Aktuální ceník - platnost od: 14.12.2026</h1>
+        <table><tr><th><img src="../images/ono_logo_cenik.gif"></th>
+        <th><img src="../images/d_c.gif"> (CZK)</th><th><img src="../images/n95_c.gif"> (CZK)</th>
+        <th><img src="../images/unknown.gif"> (CZK)</th></tr>
+        <tr><td>ČS A</td><td>34,50</td><td>35,90</td><td>649,00</td></tr>
+        <tr><td>ČS B</td><td>35,00</td><td>---</td><td>99,00</td></tr></table>""";
+
+    @Test public void stationPricesSurviveOfflineWithoutMixingBranches() throws Exception {
+        var app=RuntimeEnvironment.getApplication();
+        var data=FuelPrices.load(app,5000,url->Jsoup.parse(PUMPS));
+        assertEquals("14.12.2026",data.validFrom);
+        assertEquals(java.util.Map.of("Nafta","34,50","Natural 95","35,90"),data.stations.get("ČS A"));
+        assertEquals(java.util.Map.of("Nafta","35,00"),data.stations.get("ČS B"));
+        assertTrue(data.rows.isEmpty());
+        var cached=FuelPrices.load(app,6000,url->{throw new IOException();});
+        assertTrue(cached.stale);
+        assertEquals(data.validFrom,cached.validFrom);
+        assertEquals(data.stations,cached.stations);
+    }
+
+    @Test public void stationTableRejectsAmbiguousValues(){
+        for(String invalid:new String[]{PUMPS.replace("ČS B","ČS A"),PUMPS.replace("14.12","31.11"),
+                PUMPS.replace("<td>---</td>",""),PUMPS.replace("35,90","35,90 EUR"),PUMPS.replace("(CZK)","(EUR)")})
+            assertThrows(IOException.class,()->FuelPrices.load(RuntimeEnvironment.getApplication(),5000,url->Jsoup.parse(invalid)));
+    }
 }

@@ -19,7 +19,7 @@ public final class FuelActivity extends Activity {
     static final String PRICES=FuelPrices.DEFAULT_PAGE;
     private String pricePage=PRICES;
     private TextView priceSummary;
-    private Button fetch,find;
+    private Button fetch,find,choose;
     static final String MAP="https://www.google.com/maps/search/?api=1&query=Tank%20ONO";
     private final ExecutorService io=Executors.newFixedThreadPool(2);
     private final Handler timer=new Handler(Looper.getMainLooper());
@@ -80,6 +80,8 @@ public final class FuelActivity extends Activity {
         scroll.addView(content);
         label(content,"TANK ONO",28).setTextColor(0xff75edac);
         fetch=action(content,getString(R.string.fetch_prices),true,this::fetchPrices);
+        choose=action(content,getString(R.string.choose_station),false,()->{});
+        choose.setVisibility(View.GONE);
         priceSummary=label(content,"",17);
         priceSummary.setVisibility(View.GONE);
         action(content,getString(R.string.prices),false,this::prices);
@@ -112,6 +114,7 @@ public final class FuelActivity extends Activity {
 
     private void fetchPrices(){
         fetch.setEnabled(false);
+        choose.setVisibility(View.GONE);
         priceSummary.setVisibility(View.VISIBLE);
         priceSummary.setText(R.string.prices_loading);
         io.execute(()->{
@@ -121,9 +124,17 @@ public final class FuelActivity extends Activity {
                     if(isDestroyed() || isFinishing()) return;
                     if(official(Uri.parse(data.page))) pricePage=data.page;
                     String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
-                    StringBuilder summary=new StringBuilder(getString(data.stale?R.string.prices_stale:R.string.prices_fetched,time));
-                    data.rows.forEach((name,price)->summary.append("\n").append(name).append("    ").append(price).append(" Kč/l"));
-                    priceSummary.setText(summary.append("\n").append(getString(R.string.price_notice)).toString());
+                    String stamp=getString(data.stale?R.string.prices_stale:R.string.prices_fetched,time);
+                    if(data.stations.isEmpty()) showPrices(stamp,"",data.rows);
+                    else {
+                        String[] names=data.stations.keySet().toArray(new String[0]);
+                        String title=getString(R.string.valid_from,data.validFrom)+" · "+stamp;
+                        priceSummary.setText(title);
+                        choose.setVisibility(View.VISIBLE);
+                        choose.setOnClickListener(v->new android.app.AlertDialog.Builder(this)
+                            .setTitle(R.string.choose_station).setItems(names,(dialog,i)->
+                                showPrices(title,names[i],data.stations.get(names[i]))).show());
+                    }
                     fetch.setEnabled(true);
                 });
             } catch(Exception error){
@@ -134,6 +145,13 @@ public final class FuelActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void showPrices(String stamp,String station,Map<String,String> rows){
+        StringBuilder summary=new StringBuilder(stamp);
+        if(!station.isEmpty()) summary.append("\n\n").append(station);
+        rows.forEach((name,price)->summary.append("\n").append(name).append("    ").append(price).append(" Kč/l"));
+        priceSummary.setText(summary.append("\n").append(getString(R.string.price_notice)).toString());
     }
 
     private void prices(){

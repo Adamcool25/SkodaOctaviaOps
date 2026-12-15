@@ -13,7 +13,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.*;
 
-/** Parse only unambiguous per-litre CZK retail tables. Never associate prices with a station. */
+/** Keep the operator’s individual station prices separate from generic retail tables. */
 final class FuelPrices {
     static final String SITE="https://www.tank-ono.cz/";
     static final String DEFAULT_PAGE=SITE+"cz/index.php?page=cenik";
@@ -35,11 +35,16 @@ final class FuelPrices {
     }
 
     final Map<String,String> rows;
+    final Map<String,Map<String,String>> stations;
+    final String validFrom;
     final long fetched;
     final boolean stale;
     final String page;
 
-    private FuelPrices(Map<String,String> rows,long fetched,boolean stale,String page){
+    private FuelPrices(Map<String,String> rows,long fetched,boolean stale,String page,
+            Map<String,Map<String,String>> stations,String validFrom){
+        this.stations=stations;
+        this.validFrom=validFrom;
         this.rows=Collections.unmodifiableMap(rows);
         this.fetched=fetched;
         this.stale=stale;
@@ -107,6 +112,54 @@ final class FuelPrices {
         return result;
     }
 
+    // The operator identifies fuel columns with icons, including non-litre products.
+    private static final Map<String,String> ICONS=Map.of(
+        "n95_c.gif","Natural 95","n95p_c.gif","Natural 95 Plus","n98_c.gif","Natural 98",
+        "d_c.gif","Nafta","d_plus.gif","Nafta Plus","ab_c.gif","AdBlue","lpg_c.gif","LPG");
+
+    static String parseStations(Document doc,Map<String,Map<String,String>> stations) throws IOException {
+        Matcher date=Pattern.compile("aktualni cenik\\s*-\\s*platnost od:\\s*(\\d{1,2}\\.\\d{1,2}\\.\\d{4})")
+            .matcher(normalize(doc.body().text()));
+        if(!date.find()) return "";
+        String valid=date.group(1);
+        try {
+            java.time.LocalDate.parse(valid,java.time.format.DateTimeFormatter.ofPattern("d.M.uuuu")
+                .withResolverStyle(java.time.format.ResolverStyle.STRICT));
+        } catch(java.time.DateTimeException e){throw new IOException("Invalid validity date",e);}
+        if(EXCLUDED.matcher(normalize(doc.title())).find()) throw new IOException("Unsupported price type");
+        for(Element header:doc.select("tr")){
+            if(header.select("th img[src$=ono_logo_cenik.gif]").isEmpty() || header.select("table").size()>0) continue;
+            Map<Integer,String> columns=new LinkedHashMap<>();
+            for(int i=1;i<header.childrenSize();i++){
+                Element cell=header.child(i);
+                Element icon=cell.selectFirst("img[src]");
+                if(icon==null || !cell.text().equals("(CZK)")) continue;
+                String src=icon.attr("src");
+                String name=ICONS.get(src.substring(src.lastIndexOf('/')+1));
+                if(name==null) continue;
+                if(columns.containsValue(name)) throw new IOException("Duplicate product");
+                columns.put(i,name);
+            }
+            if(columns.size()<2) throw new IOException("Unknown header");
+            for(Element row:header.closest("table").select("tr")){
+                if(row.childrenSize()==0 || !row.child(0).text().startsWith("ČS ")) continue;
+                if(row.childrenSize()!=header.childrenSize()) throw new IOException("Shifted columns");
+                String station=row.child(0).text();
+                Map<String,String> prices=new LinkedHashMap<>();
+                for(var entry:columns.entrySet()){
+                    String value=row.child(entry.getKey()).text();
+                    if(value.equals("---") || value.isEmpty()) continue;
+                    if(!value.matches("[1-9][0-9]?,[0-9]{2}")) throw new IOException("Invalid station price");
+                    prices.put(entry.getValue(),value);
+                }
+                if(prices.isEmpty()) continue;
+                var old=stations.putIfAbsent(station,prices);
+                if(old!=null && !old.equals(prices)) throw new IOException("Conflicting station data");
+            }
+        }
+        return valid;
+    }
+
     interface Source { Document fetch(String url) throws IOException; }
 
     static Document download(String page) throws IOException {
@@ -148,10 +201,13 @@ final class FuelPrices {
         try {
             try {page=discover(source.fetch(SITE));} catch(IOException ignored){}
             Document doc=source.fetch(page);
-            Map<String,String> rows=parse(doc);
+            Map<String,Map<String,String>> stations=new TreeMap<>();
+            String date=parseStations(doc,stations);
+            Map<String,String> rows=stations.isEmpty()?parse(doc):Collections.emptyMap();
             store.edit().putLong("time",now).putString("page",page)
+                .putString("stations",new JSONObject(stations).toString()).putString("date",date)
                 .putString("prices",new JSONObject(rows).toString()).apply();
-            return new FuelPrices(rows,now,false,page);
+            return new FuelPrices(rows,now,false,page,stations,date);
         } catch(IOException|IllegalArgumentException ex){
             if(saved<=0 || saved>now || now-saved>TimeUnit.DAYS.toMillis(1)) throw ex;
             JSONObject json=new JSONObject(store.getString("prices","{}"));
@@ -160,8 +216,20 @@ final class FuelPrices {
                 String key=it.next();
                 rows.put(key,json.getString(key));
             }
-            if(rows.isEmpty()) throw ex;
-            return new FuelPrices(rows,saved,true,store.getString("page",DEFAULT_PAGE));
+            Map<String,Map<String,String>> stations=new TreeMap<>();
+            JSONObject data=new JSONObject(store.getString("stations","{}"));
+            for(Iterator<String> it=data.keys();it.hasNext();){
+                String station=it.next();
+                JSONObject values=data.getJSONObject(station);
+                Map<String,String> products=new LinkedHashMap<>();
+                for(Iterator<String> keys=values.keys();keys.hasNext();){
+                    String key=keys.next();
+                    products.put(key,values.getString(key));
+                }
+                stations.put(station,products);
+            }
+            if(rows.isEmpty() && stations.isEmpty()) throw ex;
+            return new FuelPrices(rows,saved,true,store.getString("page",DEFAULT_PAGE),stations,store.getString("date",""));
         }
     }
 }
