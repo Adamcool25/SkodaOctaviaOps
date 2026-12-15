@@ -48,7 +48,7 @@ jobs:
           fi
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx Cockpit
       - if: ${{ !inputs.signed_upgrade }}
-        run: gradle assembleDebug
+        run: gradle assembleDebug assembleDebugAndroidTest
       - if: inputs.signed_upgrade
         uses: actions/checkout@v5
         with:
@@ -91,6 +91,13 @@ jobs:
             grep -Fx 'versionName=0.8.1' <(awk '/versionName=/{print $1}' build/avd/version.txt)
           else
             scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
+            adb install -t --no-incremental build/outputs/apk/androidTest/debug/*.apk
+            timeout 100 adb shell am instrument -w sk.cockpit.test/sk.cockpit.BrowserCheck | tee build/avd/browser.txt
+            if ! grep -q 'browser=BROWSER_OK' build/avd/browser.txt; then
+              echo "::error::Browser check $(head -c 360 build/avd/browser.txt | tr '\n' ' ')"
+              exit 1
+            fi
+            echo "::notice::Android MediaBrowser $(grep 'catalog=' build/avd/browser.txt)"
           fi
       - if: always()
         uses: actions/upload-artifact@v4
