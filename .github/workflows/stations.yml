@@ -1,0 +1,24 @@
+name: Refresh offline stations
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y osmium-tool
+      - name: Extract fuel stations from the Czech OpenStreetMap snapshot
+        run: |
+          curl -fLSs --retry 2 https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf -o cz.osm.pbf
+          osmium fileinfo -g header.option.osmosis_replication_timestamp cz.osm.pbf | tee snapshot.txt
+          osmium tags-filter cz.osm.pbf nwr/amenity=fuel -o fuel.osm.pbf
+          osmium export fuel.osm.pbf -f geojson -o fuel.json
+          python3 scripts/station-snapshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stations
+          path: stations.csv
