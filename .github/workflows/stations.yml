@@ -10,10 +10,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Fetch public OSM file
+        run: |
+          curl --retry-all-errors --retry 3 -fLSs --max-time 300 -w "::notice::%{response_code} %{url_effective} %{errormsg}\n" https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf -o cz.osm.pbf
       - run: sudo apt-get update && sudo apt-get install -y osmium-tool
       - name: Extract fuel stations from the Czech OpenStreetMap snapshot
         run: |
-          curl -fLSs --retry 2 https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf -o cz.osm.pbf
           osmium fileinfo -g header.option.osmosis_replication_timestamp cz.osm.pbf | tee snapshot.txt
           osmium tags-filter cz.osm.pbf nwr/amenity=fuel -o fuel.osm.pbf
           osmium export fuel.osm.pbf -f geojson -o fuel.json
