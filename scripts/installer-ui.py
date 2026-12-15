@@ -27,19 +27,23 @@ def tap(step,labels):
         tree=ElementTree.fromstring(xml)
         nodes=list(tree.iter("node"))
         parents={c:p for p in nodes for c in p}
-        if step=="installer" and any(n.get("text","").lower()==apk.lower() for n in nodes):
+        if step=="notice" and any(n.get("text","").lower()=="install" for n in nodes):
+            return
+        if step in ("installer","notice") and any(n.get("text","").lower()==apk.lower() for n in nodes):
             if _==3: break
             if _==1:
                 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
             continue
         for n in nodes:
             if n.get("text","").lower() in labels and n.get("enabled")=="true":
+                if step in ("notice","installer","result") and n.get("package")!="com.android.packageinstaller":
+                    raise RuntimeError("Expected the system package installer")
                 while n.get("clickable")!="true" and n in parents:
                     n=parents[n]
                 print("::notice::Click "+step+" "+str((n.get("resource-id"),n.get("bounds"))))
                 x,y,r,b=map(int,re.findall(r"\d+",n.get("bounds")))
                 shell("input","tap",str((x+r)//2),str((y+b)//2))
-                return
+                return step
     print("::notice::"+str([l for l in shell("dumpsys","window").splitlines() if "mCurrentFocus" in l])[:300])
     print("::notice::"+str([l for l in shell("logcat","-d","-t","500").splitlines() if "install" in l.lower() and "ActivityTaskManager" not in l])[-420:])
     print("::error::"+step+" "+str([(n.get("text"),n.get("content-desc")) for n in nodes if n.get("text") or n.get("content-desc")])[:450])
@@ -60,6 +64,9 @@ shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d"
 print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW","-d","content://com.android.externalstorage.documents/document/primary%3ADownload","-t","vnd.android.document/directory").replace("\n"," "))
 time.sleep(3)
 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
+if shell("sha256sum",target).split()[0]!="daea1f6fd26b89124cb173b9f02d4791c8818713fa577241780ef02032ef16fa":
+    raise RuntimeError("Unexpected APK digest")
+tap("notice",["continue"])
 tap("installer",["install"])
 tap("result",["open"])
 print("::notice::System package installer accepted the APK from Downloads")
