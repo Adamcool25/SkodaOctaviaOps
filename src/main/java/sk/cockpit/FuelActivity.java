@@ -90,6 +90,7 @@ public final class FuelActivity extends Activity {
         results=column();
         content.addView(results,-1,-2);
         action(content,getString(R.string.fuel_map),false,()->open(MAP));
+        action(content,getString(R.string.station_directory),false,()->open(SITE+"cz/index.php?page=pumpy"));
         action(content,getString(R.string.official),false,()->open(SITE));
         action(content,getString(R.string.back_music),false,this::finish);
         TextView credit=label(content,"© OpenStreetMap contributors · ODbL 1.0 ↗",15);

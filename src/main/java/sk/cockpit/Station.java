@@ -11,9 +11,9 @@ import java.util.concurrent.TimeUnit;
 
 final class Station {
     // Fixed bounding box, independent of the phone location.
-    static final String QUERY="[out:json][timeout:20];nwr[amenity=fuel]"
-        +"[~\"^(name|brand|operator)$\"~\"(^|[^a-z])((tank[ -]*)?ono)([^a-z]|$)\",i]"
-        +"(48.45,12.05,51.10,18.90);out center;";
+    static final String QUERY="[out:json][timeout:20][bbox:48.45,12.05,51.10,18.90];"
+        +"(nwr[brand~\"ono\",i][amenity=fuel];nwr[name~\"ono\",i][amenity=fuel];"
+        +"nwr[operator~\"ono\",i][amenity=fuel];);out center;";
     final double lat,lon;
     final String name;
 
@@ -100,7 +100,8 @@ final class Station {
         try {
             return download("https://overpass.private.coffee/api/interpreter");
         } catch(IOException unavailable){
-            return download("https://overpass-api.de/api/interpreter");
+            try { return download("https://overpass-api.de/api/interpreter"); }
+            catch(IOException second){throw new IOException(unavailable.getMessage()+" / "+second.getMessage(),second);}
         }
     }
 

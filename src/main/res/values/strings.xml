@@ -123,4 +123,5 @@
     <string name="no_summary">Ceny sa nedajú spoľahlivo prečítať. Skúste otvoriť cenník priamo.</string>
     <string name="choose_station">Vybrať stanicu</string>
     <string name="valid_from">Platnosť od %1$s</string>
+    <string name="station_directory">Oficiálny zoznam staníc</string>
 </resources>
