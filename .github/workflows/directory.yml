@@ -1,0 +1,17 @@
+name: Review station links
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  directory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/directory.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: station-links
+          path: directory.txt
