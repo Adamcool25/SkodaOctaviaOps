@@ -63,6 +63,25 @@ final class Station {
         return result;
     }
 
+    static Result bundled(Context context,double lat,double lon) throws IOException {
+        List<Station> points=new ArrayList<>();
+        try(BufferedReader reader=new BufferedReader(new InputStreamReader(
+                context.getAssets().open("stations.csv"),StandardCharsets.UTF_8))){
+            long time=java.time.Instant.parse(reader.readLine()).toEpochMilli();
+            for(String line;(line=reader.readLine())!=null;){
+                String[] fields=line.split(",",3);
+                if(fields.length!=3) throw new IOException("Station columns");
+                double y=Double.parseDouble(fields[0]),x=Double.parseDouble(fields[1]);
+                if(!(y>=48.45 && y<=51.10 && x>=12.05 && x<=18.90)) throw new IOException("Station coordinates");
+                String address=fields[2].isEmpty()?fields[0]+", "+fields[1]:fields[2];
+                if(points.stream().noneMatch(s->s.km(y,x)<0.08))
+                    points.add(new Station(y,x,address));
+            }
+            if(points.isEmpty()) throw new IOException("Empty station list");
+            return new Result(points,time,false,lat,lon);
+        }
+    }
+
     static final class Result {
         final List<Station> stations;
         final long fetched;
@@ -120,10 +139,7 @@ final class Station {
                     body.write(buffer,0,n);
                 }
                 String response=body.toString("UTF-8");
-                if(!response.trim().startsWith("{")){
-                    String message=org.jsoup.Jsoup.parse(response).text();
-                    throw new IOException("Overpass "+message.substring(Math.max(0,message.length()-220)));
-                }
+                if(!response.trim().startsWith("{")) throw new IOException("Unexpected Overpass format");
                 try { parse(response); }
                 catch(JSONException e){throw new IOException("Incomplete station data",e);}
                 return response;

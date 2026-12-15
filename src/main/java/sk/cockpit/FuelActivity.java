@@ -19,6 +19,8 @@ public final class FuelActivity extends Activity {
     static final String PRICES=FuelPrices.DEFAULT_PAGE;
     private String pricePage=PRICES;
     private TextView priceSummary;
+    private String nearestName,priceTitle;
+    private FuelPrices currentPrices;
     private Button fetch,find,choose;
     static final String MAP="https://www.google.com/maps/search/?api=1&query=Tank%20ONO";
     private final ExecutorService io=Executors.newFixedThreadPool(2);
@@ -115,6 +117,7 @@ public final class FuelActivity extends Activity {
 
     private void fetchPrices(){
         fetch.setEnabled(false);
+        currentPrices=null;
         choose.setVisibility(View.GONE);
         priceSummary.setVisibility(View.VISIBLE);
         priceSummary.setText(R.string.prices_loading);
@@ -131,6 +134,9 @@ public final class FuelActivity extends Activity {
                         String[] names=data.stations.keySet().toArray(new String[0]);
                         String title=getString(R.string.valid_from,data.validFrom)+" · "+stamp;
                         priceSummary.setText(title);
+                        currentPrices=data;
+                        priceTitle=title;
+                        showNearestPrice();
                         choose.setVisibility(View.VISIBLE);
                         choose.setOnClickListener(v->new android.app.AlertDialog.Builder(this)
                             .setTitle(R.string.choose_station).setItems(names,(dialog,i)->
@@ -146,6 +152,11 @@ public final class FuelActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void showNearestPrice(){
+        if(currentPrices!=null && nearestName!=null && currentPrices.stations.containsKey(nearestName))
+            showPrices(priceTitle,nearestName,currentPrices.stations.get(nearestName));
     }
 
     private void showPrices(String stamp,String station,Map<String,String> rows){
@@ -221,6 +232,7 @@ public final class FuelActivity extends Activity {
         }
         cancel();
         int request=generation;
+        nearestName=null;
         results.removeAllViews();
         LocationManager manager=getSystemService(LocationManager.class);
         message.setText(R.string.locating);
@@ -255,24 +267,37 @@ public final class FuelActivity extends Activity {
         double lat=location.getLatitude(),lon=location.getLongitude();
         io.execute(()->{
             try {
-                Station.Result data=Station.nearest(getApplicationContext(),lat,lon,System.currentTimeMillis(),Station::download);
-                runOnUiThread(()->{
-                    if(request!=generation) return;
-                    String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
-                    find.setEnabled(true);
-                    message.setText(getString(data.stale?R.string.station_stale:R.string.station_stamp,time));
-                    for(int i=0;i<Math.min(3,data.stations.size());i++){
-                        Station s=data.stations.get(i);
-                        String text=getString(R.string.station_distance,s.name,s.km(lat,lon));
-                        action(results,text,i==0,()->open("https://www.google.com/maps/dir/?api=1&destination="+s.coordinates()));
-                    }
-                });
-            } catch(Exception e){
-                runOnUiThread(()->{
-                    if(request!=generation) return;
-                    find.setEnabled(true);
-                    message.setText(R.string.station_error);
-                });
+                display(Station.bundled(getApplicationContext(),lat,lon),request,lat,lon,true);
+            } catch(Exception missingAsset){
+                try {
+                    display(Station.nearest(getApplicationContext(),lat,lon,System.currentTimeMillis(),Station::download),
+                        request,lat,lon,false);
+                } catch(Exception e){
+                    runOnUiThread(()->{
+                        if(request==generation) message.setText(R.string.station_error);
+                    });
+                }
+            } finally {
+                runOnUiThread(()->{if(request==generation) find.setEnabled(true);});
+            }
+        });
+    }
+
+    private void display(Station.Result data,int request,double lat,double lon,boolean bundled){
+        runOnUiThread(()->{
+            if(request!=generation) return;
+            results.removeAllViews();
+            String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
+            if(bundled){
+                nearestName=data.stations.get(0).name;
+                showNearestPrice();
+            }
+            int status=bundled?R.string.station_snapshot:data.stale?R.string.station_stale:R.string.station_stamp;
+            message.setText(getString(status,time));
+            for(int i=0;i<Math.min(3,data.stations.size());i++){
+                Station s=data.stations.get(i);
+                String text=getString(R.string.station_distance,s.name,s.km(lat,lon));
+                action(results,text,i==0,()->open("https://www.google.com/maps/dir/?api=1&destination="+s.coordinates()));
             }
         });
     }

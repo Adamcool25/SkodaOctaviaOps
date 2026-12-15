@@ -37,7 +37,6 @@ if len(links)<47:
     print("::notice::Other "+str(re.findall(r'.{0,95}Podolí.{0,55}',directory)))
 print("::notice::Directory "+str(len(links)))
 for number,name in links:
-    if int(number)<=24: continue
     time.sleep(1)
     pos="?,?"
     try:
@@ -49,5 +48,5 @@ for number,name in links:
     records.append(number+";"+pos+";"+name.strip())
 for i in range(0,len(records),8):
     print("::notice::List "+str(i)+" "+"|".join(records[i:i+8]))
-assert len(records)>=23
+assert len(records)>=47 and all("?,?" not in r for r in records)
 Path("directory.txt").write_text("\n".join(records)+"\n")

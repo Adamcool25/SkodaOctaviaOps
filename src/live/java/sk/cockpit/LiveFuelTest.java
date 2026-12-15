@@ -18,9 +18,12 @@ public class LiveFuelTest {
     }
 
     @Test public void stations() throws Exception {
-        var result=Station.nearest(RuntimeEnvironment.getApplication(),50.08,14.43,
-            System.currentTimeMillis(),Station::download);
-        assertFalse(result.stale);
+        var app=RuntimeEnvironment.getApplication();
+        var result=Station.bundled(app,50.08,14.43);
+        var prices=FuelPrices.load(app,System.currentTimeMillis(),FuelPrices::download);
+        var missing=result.stations.stream().map(s->s.name).filter(n->!prices.stations.containsKey(n)).toList();
+        System.out.println("FuelCheck unmatched "+missing);
+        assertTrue(missing.isEmpty());
         Station first=result.stations.get(0);
         System.out.println("FuelCheck stations "+result.stations.size()+" nearest Prague "+first.name);
         assertTrue(first.km(50.08,14.43)<50);

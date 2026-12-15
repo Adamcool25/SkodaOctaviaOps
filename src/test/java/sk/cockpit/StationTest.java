@@ -11,6 +11,23 @@ import static org.junit.Assert.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=35)
 public class StationTest {
+    @Test public void offlineDirectoryIsUsableWithoutNetwork() throws Exception {
+        var app=RuntimeEnvironment.getApplication();
+        var prague=Station.bundled(app,50.08,14.43);
+        var brno=Station.bundled(app,49.19,16.61);
+        assertTrue(prague.stations.size()>=35);
+        assertTrue(prague.stations.get(0).km(50.08,14.43)<25);
+        assertTrue(brno.stations.get(0).km(49.19,16.61)<25);
+        assertNotEquals(prague.stations.get(0).coordinates(),brno.stations.get(0).coordinates());
+        assertTrue(prague.fetched>0);
+        double previous=0;
+        for(var station:prague.stations){
+            double km=station.km(50.08,14.43);
+            assertTrue(km>=previous);
+            previous=km;
+        }
+    }
+
     private static final String DATA="""
         {"elements":[
           {"lat":50.1,"lon":14.4,"tags":{"amenity":"fuel","name":"Tank ONO","addr:city":"Test Praha"}},

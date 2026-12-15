@@ -124,4 +124,5 @@
     <string name="choose_station">Vybrat stanici</string>
     <string name="valid_from">Platnost od %1$s</string>
     <string name="station_directory">Oficiální seznam stanic</string>
+    <string name="station_snapshot">Seznam v aplikaci z %1$s · vzdušnou čarou. Klepnutím otevřete trasu.</string>
 </resources>
