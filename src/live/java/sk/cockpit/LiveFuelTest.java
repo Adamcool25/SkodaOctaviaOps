@@ -12,17 +12,14 @@ public class LiveFuelTest {
 
     @Test public void prices() throws Exception {
         var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),url->{
-            System.out.println("FuelCheck requesting "+url);
             var doc=FuelPrices.download(url);
-            doc.select("tr").stream().filter(r->r.text().contains("(CZK)") && r.text().length()<100).limit(1)
-                .forEach(r->r.children().forEach(c->System.out.println("FuelCheck header "+c.outerHtml().replaceAll("\\s+"," "))));
-            doc.select("a[href]").stream().filter(a->a.text().equals("Pumpy") || a.text().startsWith("ČS")).limit(3)
-                .forEach(a->System.out.println("FuelCheck link "+a.outerHtml()));
             if(url.contains("cenik")){
-                var pumps=FuelPrices.download(FuelPrices.SITE+"cz/index.php?page=pumpy");
-                System.out.println("FuelCheck stations "+pumps.body().text());
-                pumps.select("a[href]").stream().skip(4).limit(6).forEach(a->System.out.println("FuelCheck port "+a.outerHtml().replaceAll("\\s+"," ")));
-                pumps.select("script").stream().filter(a->a.data().length()>100).limit(3).forEach(a->System.out.println("FuelCheck js "+a.data().replaceAll("\\s+"," ")));
+                var link=doc.select("a[href]").stream().filter(a->a.text().equals("Pumpy")).findFirst().get();
+                var pumps=FuelPrices.download(link.absUrl("href"));
+                System.out.println("FuelCheck stations "+pumps.location()+" "+pumps.body().text());
+                pumps.select("a[href]").stream().skip(4).limit(3).forEach(a->System.out.println("FuelCheck port "+a.outerHtml().replaceAll("\\s+"," ")));
+                pumps.select("script").stream().filter(a->a.data().length()>100).limit(2).forEach(a->System.out.println("FuelCheck js "+a.data().replaceAll("\\s+"," ")));
+                System.out.println("FuelCheck row "+doc.select("tr").stream().filter(r->r.text().startsWith("ČS")).findFirst().get().outerHtml().replaceAll("\\s+"," "));
             }
             return doc;
         });
