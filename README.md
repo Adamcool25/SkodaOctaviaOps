@@ -1,0 +1,8 @@
+# Škoda AI Cockpit · testovacie zostavy
+Osobný projekt bez spojenia s výrobcom vozidla. Každá verzia obsahuje podpísané APK a archív zdrojového kódu.
+
+**Aktuálna verzia 0.5.0** · [APK](Cockpit-0.5.0.apk) · [Zdrojový kód](Cockpit-source-0.5.0.zip) · [SHA-256](SHA256SUMS)
+
+Test na fyzickom telefóne a vo vozidle ešte neprebehol. Na spravovanom zariadení postupujte podľa pravidiel správcu. Podrobnosti sú v [dokumentácii](https://github.com/Adamcool25/SkodaOctaviaOps/tree/main).
+
+SHA-256 podpisového certifikátu všetkých piatich zostáv je `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`.
