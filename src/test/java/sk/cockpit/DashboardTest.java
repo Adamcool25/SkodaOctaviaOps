@@ -190,6 +190,26 @@ public class DashboardTest {
     @Test(expected=org.json.JSONException.class) public void invalidForecast() throws Exception {
         Weather.format("Test",new org.json.JSONObject());
     }
+    @Test public void panelFollowsServiceAndFavoriteAfterResume(){
+        songs();
+        var c=service.get();
+        var items=Library.scan(c);
+        var player=c.getSessions().get(0).getPlayer();
+        Library.prefs(c).edit().putBoolean("intro",true).commit();
+        try(var activity=Robolectric.buildActivity(Dashboard.class).setup()){
+            player.setMediaItems(items);
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            tap(activity.get(),R.string.like);
+            assertTrue(Library.prefs(c).getStringSet("star",java.util.Set.of()).contains(items.get(0).mediaId));
+            activity.pause().stop();
+            player.seekToNextMediaItem();
+            activity.restart().start().resume();
+            tap(activity.get(),R.string.like);
+            assertEquals(2,Library.prefs(c).getStringSet("star",java.util.Set.of()).size());
+            tap(activity.get(),R.string.unlike);
+            assertEquals(1,Library.prefs(c).getStringSet("star",java.util.Set.of()).size());
+        }
+    }
     @Test public void mediaControls(){
         songs();
         var player=service.get().getSessions().get(0).getPlayer();

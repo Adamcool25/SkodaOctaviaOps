@@ -16,6 +16,10 @@ import static com.google.common.util.concurrent.Futures.immediateFuture;
 @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public final class Music extends MediaLibraryService implements MediaLibraryService.MediaLibrarySession.Callback {
     private MediaLibrarySession session;
+    // Dashboard and the service share a process and the main looper. Publish only
+    // the active service player, never a controller's speculative timeline.
+    private static final androidx.lifecycle.MutableLiveData<Player> active=new androidx.lifecycle.MutableLiveData<>();
+    static androidx.lifecycle.LiveData<Player> activePlayer(){return active;}
     private ExoPlayer player;
     private SharedPreferences prefs;
     private final Handler timer=new Handler(Looper.getMainLooper());
@@ -35,6 +39,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         player.setRepeatMode(prefs.getInt("repeat",Player.REPEAT_MODE_OFF));
         session=new MediaLibrarySession.Builder(this,player,this).build();
         addSession(session);
+        active.setValue(player);
         player.addListener(new Player.Listener(){
             @Override public void onShuffleModeEnabledChanged(boolean enabled){
                 prefs.edit().putBoolean("shuffle",enabled).apply();
@@ -169,6 +174,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         car.getType().removeObserver(connection);
         timer.removeCallbacksAndMessages(null);
         save();
+        if(active.getValue()==player)active.setValue(null);
         session.release();
         player.release();
         io.shutdownNow();

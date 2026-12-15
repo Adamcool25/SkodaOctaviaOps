@@ -21,7 +21,19 @@ public final class Dashboard extends ComponentActivity {
     private SharedPreferences prefs;
     private CockpitPanel ui;
     private AlertDialog popup;
-    private MediaController player;
+    private Player player;
+    private MediaController controller;
+    private final Player.Listener listener=new Player.Listener(){
+        @Override public void onMediaItemTransition(MediaItem item,int reason){update();}
+        @Override public void onEvents(Player p,Player.Events e){update();}
+        @Override public void onPlayerError(PlaybackException e){notice(getString(R.string.play_error)+e.getErrorCodeName());}
+    };
+    private void bindPlayer(Player current){
+        if(player!=null)player.removeListener(listener);
+        player=current;
+        if(current!=null)current.addListener(listener);
+        update();
+    }
     private ListenableFuture<MediaController> future;
     private final ExecutorService io=Executors.newFixedThreadPool(2);
     private final Handler timer=new Handler(Looper.getMainLooper());
@@ -114,16 +126,12 @@ public final class Dashboard extends ComponentActivity {
             if(ui.quiet() && popup!=null) popup.dismiss();
             update();
         });
+        Music.activePlayer().observe(this,this::bindPlayer);
         future=new MediaController.Builder(this,new SessionToken(this,new ComponentName(this,Music.class))).buildAsync();
         future.addListener(()->{
-            try {
-                player=future.get();
-                player.addListener(new Player.Listener(){
-                    public void onEvents(Player p,Player.Events e){ update(); }
-                    public void onPlayerError(PlaybackException e){ notice(getString(R.string.play_error)+e.getErrorCodeName()); }
-                });
-                update();
-            } catch(Exception e){ notice(getString(R.string.unavailable)); }
+            if(isDestroyed())return;
+            try {controller=future.get();}
+            catch(Exception e){notice(getString(R.string.unavailable));}
         },androidx.core.content.ContextCompat.getMainExecutor(this));
         if(!prefs.getBoolean("intro",false)) dialog().setTitle(getString(R.string.welcome))
             .setMessage(getString(R.string.intro))
@@ -133,6 +141,7 @@ public final class Dashboard extends ComponentActivity {
     private void permission(){ requestPermissions(new String[]{audio},1); }
     @Override public void onStart(){
         super.onStart();
+        bindPlayer(Music.activePlayer().getValue());
         scan();
         timer.post(new Runnable(){
             public void run(){
@@ -142,7 +151,10 @@ public final class Dashboard extends ComponentActivity {
         });
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
-    @Override public void onStop(){ weatherId++; forecastVoice.stop(); timer.removeCallbacksAndMessages(null); super.onStop(); }
+    @Override public void onStop(){
+        if(player!=null)player.removeListener(listener);
+        player=null;
+        weatherId++; forecastVoice.stop(); timer.removeCallbacksAndMessages(null); super.onStop(); }
     @Override public void onDestroy(){
         MediaController.releaseFuture(future);
         io.shutdownNow();
@@ -223,8 +235,8 @@ public final class Dashboard extends ComponentActivity {
         }).show();
     }
     private void play(MediaItem item,String group){
-        if(player==null) return;
-        player.setMediaItem(Library.inGroup(item,group)); player.prepare(); player.play();
+        if(controller==null){notice(getString(R.string.waiting));return;}
+        controller.setMediaItem(Library.inGroup(item,group)); controller.prepare(); controller.play();
     }
     private void search(String q,boolean direct){
         List<MediaItem> matches=new ArrayList<>();
@@ -444,6 +456,9 @@ public final class Dashboard extends ComponentActivity {
                         else if(!ui.quiet()) browse("all");
                         return;
                     }
+                    // An empty session uses Media3 playback resumption to restore the saved queue.
+                    if(controller!=null)controller.play(); else notice(getString(R.string.waiting));
+                    return;
                 }
                 if(player.getPlaybackState()==Player.STATE_ENDED) player.seekToDefaultPosition(0);
                 player.play(); break;

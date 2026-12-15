@@ -32,7 +32,7 @@ def tap(step,labels):
         if step in ("installer","notice") and any(n.get("text","").lower()==apk.lower() for n in nodes):
             if _==3: break
             if _==1:
-                tap("downloads",[apk.lower(),"cockpit-0.8.0"])
+                tap("downloads",[apk.lower(),"cockpit-0.8.1"])
             continue
         for n in nodes:
             if n.get("text","").lower() in labels and n.get("enabled")=="true":
@@ -49,7 +49,7 @@ def tap(step,labels):
     print("::error::"+step+" "+str([(n.get("text"),n.get("content-desc")) for n in nodes if n.get("text") or n.get("content-desc")])[:450])
     raise RuntimeError(step)
 
-apk="Cockpit-0.8.0.apk"
+apk="Cockpit-0.8.1.apk"
 target="/sdcard/Download/"+apk
 source=Path("signed-apks")/apk
 if not source.is_file(): raise RuntimeError("Missing APK "+str(source.resolve()))
@@ -63,8 +63,8 @@ else:
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
 print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW","-d","content://com.android.externalstorage.documents/document/primary%3ADownload","-t","vnd.android.document/directory").replace("\n"," "))
 time.sleep(3)
-tap("downloads",[apk.lower(),"cockpit-0.8.0"])
-if shell("sha256sum",target).split()[0]!="19221987cd9eac1d391fc5f8011011c7eeb2262f3395e615ea8704e06664dee5":
+tap("downloads",[apk.lower(),"cockpit-0.8.1"])
+if shell("sha256sum",target).split()[0]!="7617c69c9780b6fa02365489f4992600463cf19a95b65ad084d868a486188955":
     raise RuntimeError("Unexpected APK digest")
 tap("notice",["continue"])
 tap("installer",["install"])
