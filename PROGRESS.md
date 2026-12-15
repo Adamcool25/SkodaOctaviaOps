@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.6.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.7.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -20,3 +20,5 @@ Na GitHub Actions s KVM prešla čistá inštalácia vývojovej zostavy aj aktua
 0.6.0 používa vlastný zoznam 47 staníc z verejných mapových odkazov prevádzkovateľa a presné zhody s korunovým cenníkom. Testy a hash sú v TEST_RESULTS.md. Pri obnove spustiť Review station links, skontrolovať výstup a porovnať s assets/stations.csv. Vzdialenosti zodpovedajú približným polohám. Živý test je oddelený od bežných testov.
 
 Podpísané APK 0.6.0 je vo vetve builds. Inštalácia cez 0.5.0 na API 35 prešla. Výsledok je v TEST_RESULTS.md. Fyzický S24 Ultra a Octavia ostávajú neoverené.
+
+0.7.0 je dostupná vo vetve builds. Inštalácia na emulovaných tabletoch API 26, 33 a 35 prešla. Hlásenie z fyzického tabletu s Androidom 13 nemá podrobný kód chyby. Zariadenie nie je pripojené k ADB v cloude. Nepublikovať snímky identifikátorov.

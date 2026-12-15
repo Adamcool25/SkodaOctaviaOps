@@ -1,17 +1,27 @@
-# Škoda AI Cockpit · 0.6.0
+# Škoda AI Cockpit · 0.7.0
 
-[Stiahnuť APK 0.6.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.6.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
+[Stiahnuť APK 0.7.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.7.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
 
-Osobná skúšobná verzia pre Android 10 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
+Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
 ## Inštalácia
-1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.6.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
-2. Otvorte aplikáciu a povoľte prístup k hudbe. Do Music skopírujte aspoň dve lokálne nahrávky. Stiahnuté skladby chránené Spotify nie sú samostatné hudobné súbory. V knižnici vyberte album, interpreta, priečinok alebo skladbu. MP3, AAC a FLAC závisia aj od kodeku. Obal sa zobrazí pri dostupnej miniatúre.
+1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.7.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
+2. Otvorte aplikáciu a povoľte prístup k hudbe. Do Music skopírujte aspoň dve lokálne nahrávky. Stiahnuté skladby chránené Spotify nie sú samostatné hudobné súbory. V knižnici vyberte album, interpreta, priečinok alebo skladbu. MP3, AAC a FLAC závisia aj od kodeku. Obal sa zobrazí pri dostupnej miniatúre od Androidu 10.
 3. Počas prehrávania pridajte skladbu do Obľúbených alebo Môjho mixu. Nastavenia → Ďalšie umožňujú zvoliť playlist pri prvom stlačení ▶ v prázdnom prehrávači, vzhľad, adresu domova a zdieľať diagnostický súhrn.
 4. Pripojte telefón k Android Auto. Medzi médiami hľadajte Škoda AI Cockpit. Ak chýba, skontrolujte prispôsobenie spúšťača. Android Auto môže APK mimo Play skryť. Pre vývojársky test médií podľa dostupnosti otvorte nastavenia Android Auto, opakovane klepnite na verziu, potvrďte vývojársky režim a v jeho ponuke skontrolujte Neznáme zdroje. Povoľujte iba na kontrolovaný test dôveryhodného APK. Táto voľba je oddelená od inštalácie v telefóne. Bezpečnostné obmedzenia jazdy ponechajte aktívne.
 5. Pre obnovenie zvoľte v aute Cockpit ako posledný prehrávač. V aplikácii zapnite pokračovanie a ponechajte pauzu po odpojení. Otestujte odpojenie počas hudby aj po ručnej pauze. Ak Android službu ukončil, skúste systémové Play. Pri nečakanom prehrávaní skontrolujte aj samostatnú automatiku Android Auto.
-6. Funkcie telefónu používajte pri parkovaní. Hovoriť s ChatGPT otvorí nainštalovanú aplikáciu a pozastaví vlastnú hudbu. Prihláste sa priamo v ChatGPT, klepnite na hlas, ukončite rozhovor a po návrate stlačte ▶. Cockpit nezískava údaje účtu. Vlastné hlasové príkazy spúšťa samostatné tlačidlo. Skúste „Ďalšia skladba“, „Pusti Whitney Houston“, „Aké je počasie?“ alebo „Spusti navigáciu domov“. Rozpoznávanie preferuje offline režim, poskytovateľ môže použiť internet.
+6. Funkcie telefónu používajte pri parkovaní. Hovoriť s ChatGPT otvorí nainštalovanú aplikáciu a pozastaví vlastnú hudbu. Prihláste sa priamo v ChatGPT, klepnite na hlas, ukončite rozhovor a po návrate stlačte **Pokračovať v hudbe** alebo ▶. Cockpit nezískava údaje účtu. Vlastné hlasové príkazy spúšťa samostatné tlačidlo. Skúste „Ďalšia skladba“, „Pusti Whitney Houston“, „Aké je počasie?“ alebo „Spusti navigáciu domov“. Rozpoznávanie preferuje offline režim, poskytovateľ môže použiť internet.
 7. Pre predpoveď zadajte mesto, prázdna hodnota zruší aktualizácie. Aktualizuje sa po otvorení a každých 30 minút pri zobrazení. Moja poloha jednorazovo použije približnú sieťovú polohu na Android 11+. Mesto alebo súradnice dostáva [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Domáca adresa sa pri navigácii odovzdá mapovej aplikácii.
+
+### Ak sa zobrazuje „Aplikace se nenainstalovala“
+Na vlastnom zariadení otvorte [podpísané APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.7.0.apk) zo súborov v priečinku Stažené. Skontrolujte veľkosť 4 068 780 bajtov. Archív zdrojov ani nepodpísaný výstup CI nie sú inštalátory. Overte voľné miesto v internom úložisku a skontrolujte, či nie je nainštalovaná iná zostava Cockpitu. Nemažte údaje. Pri pravidlách správcu kontaktujte správcu.
+
+Ak máte vlastný tablet už autorizovaný cez USB na dôveryhodnom PC s [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), v priečinku s adb a APK možno skúsiť aktualizáciu príkazom `./adb install -r Cockpit-0.7.0.apk`. Nechajte pripojené len testovacie zariadenie. Pre diagnostiku stačí kód `INSTALL_FAILED_…` alebo `INSTALL_PARSE_FAILED_…`, bez logov alebo identifikátorov. Pri `UPDATE_INCOMPATIBLE` skontrolujte pôvod a podpis staršej inštalácie. Pri `INSUFFICIENT_STORAGE` uvoľnite internú pamäť. Pri `USER_RESTRICTED` skontrolujte pravidlá zariadenia. Nevypínajte ochranu zariadenia.
+
+### Prehrávač od 0.7.0
+Prvé ▶ spustí prvú dostupnú skladbu, prípadne zvolený playlist. Pri prehrávaní posuvník ukazuje uplynutý aj celkový čas a umožňuje presun v skladbe. Režimy náhodného prehrávania a opakovania sa ukladajú. Pri návrate projekcie aplikácia počká najviac 12 sekúnd na zvolený výstup. Spustenie vyžaduje aktívnu mediálnu službu a povolené pokračovanie.
+
+[Široké rozloženie na tablete v Robolectric](docs/tablet.png)
 
 ## Aktualizácie
 Inštalujte podpísané APK s rovnakým balíkom sk.cockpit, tým istým kľúčom a vyšším versionCode priamo cez starú verziu. Neodinštalujte ju a nemažte dáta. Playlisty používajú identifikátory MediaStore, ktoré sa po presune súborov môžu zmeniť. Pri konflikte podpisu zastavte inštaláciu. Záloha kľúča je nevyhnutná, v Git nie je.
@@ -39,12 +49,12 @@ Pred aktualizáciou od 0.3.0 je možné vybrať **Zálohovať playlisty**. Ulož
 **Obnoviť playlisty** načíta súbor a po potvrdení zlúči zoznamy. Pri rovnakom názve ponechá miestne poradie a na koniec pridá chýbajúce skladby zo zálohy. Zoznamy s odlišným názvom vytvorí. Na novom zariadení nemusia identifikátory skladieb súhlasiť. Po reinštalácii znova povoľte hudbu a vyberte rovnaké priečinky. Načítanie zálohy samo neudeľuje žiadne oprávnenia na čítanie hudby. Formát má limity 8 MiB, 1000 zoznamov a 100 000 položiek celkom.
 
 ## Kontrola na emulátore
-V GitHub Actions otvorte [Android 15 emulator](https://github.com/Adamcool25/SkodaOctaviaOps/actions/workflows/emulator.yml) a vyberte **Run workflow**. Predvolene sa testuje nová vývojová zostava. Voľba `signed_upgrade` overí kontrolné súčty archívu z vetvy builds a otestuje aktualizáciu podpísanej verzie 0.5.0 na 0.6.0 vrátane zachovania prístupu k hudbe. Používa uložené APK bez prístupu k podpisovému kľúču. Snímky obrazovky a výpisy Androidu nájdete v artefakte `Android-15-check`.
+V GitHub Actions otvorte [Android 15 emulator](https://github.com/Adamcool25/SkodaOctaviaOps/actions/workflows/emulator.yml) a vyberte **Run workflow**. Predvolene sa testuje nová vývojová zostava. Voľba `signed_upgrade` overí kontrolné súčty archívu z vetvy builds a otestuje aktualizáciu podpísanej verzie 0.6.0 na 0.7.0 vrátane zachovania prístupu k hudbe. Používa uložené APK bez prístupu k podpisovému kľúču. Snímky obrazovky a výpisy Androidu nájdete v artefakte `Android-15-check`.
 
-Pre vývojárov je pripravený skript `scripts/emulator-smoke.sh`. Vyžaduje čistý testovací AVD Android 15 (API 35), adb, ffmpeg a Bash. Spúšťajte až po dokončení štartu. Vytvorí dve skúšobné MP3, udelí prístup k hudbe v AVD a ponechá testovacie dáta v emulátore. Uveďte skutočný identifikátor testovacieho emulátora. Druhé APK je voliteľná staršia verzia na kontrolu aktualizácie.
+Pre vývojárov je pripravený skript `scripts/emulator-smoke.sh`. Vyžaduje čistý testovací AVD Android 15 (API 35), adb, ffmpeg, Python 3 a Bash. Spúšťajte až po dokončení štartu. Vytvorí dve skúšobné MP3, udelí prístup k hudbe v AVD a ponechá testovacie dáta v emulátore. Uveďte skutočný identifikátor testovacieho emulátora. Druhé APK je voliteľná staršia verzia na kontrolu aktualizácie.
 
 ```sh
-ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.6.0.apk /workspace/Cockpit-0.5.0.apk
+ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.7.0.apk /workspace/Cockpit-0.6.0.apk
 ```
 
 ## TANK ONO od verzie 0.4.0

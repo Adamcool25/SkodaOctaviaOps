@@ -13,3 +13,5 @@ Pre verziu 0.3.0 vytvoriť playlist, presunúť poslednú skladbu na začiatok a
 Pre 0.4.0 použiť iba schválený distribučný kanál na spravovanom zariadení. Overiť načítanie oficiálneho cenníka a dátum platnosti, porovnať aktuálne ceny v konkrétnej pobočke, vyskúšať vyhľadávanie s polohou aj bez nej a odovzdanie súradníc do máp. Ak sa zmenila URL cenníka, aktualizovať FuelActivity.PRICES až po potvrdení zdroja.
 
 Pre verziu 0.6.0 skontrolovať na telefóne ceny dvoch pobočiek oproti originálu, výber stanice, označenú zálohu bez siete a otvorenie trasy do najbližšej pumpy. Porovnať po povolení aj zamietnutí polohy.
+
+0.7.0 na súkromnom tablete vyskúšať podpísané APK z builds. Ak sa opäť objaví všeobecné hlásenie, zistiť konkrétny kód podľa README. Nemažte pôvodnú inštaláciu. Overiť aj posuvník, návrat k hudbe po ChatGPT, uložené režimy a oneskorené pripojenie zvoleného výstupu v aute.

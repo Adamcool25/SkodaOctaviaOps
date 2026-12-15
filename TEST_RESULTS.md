@@ -1,3 +1,10 @@
+# 0.7.0
+
+- Lokálne testDebugUnitTest, lintDebug a assembleRelease prešli. 45 testov, 0 preskočených, 0 zlyhaní. Lint 0 chýb a 4 upozornenia (plurál, služba, záloha a konštruktor vlastného prvku). Overené podpisy v2 a v3, zipalign, pôvodný certifikát a versionCode 7. SHA-256 daea1f6fd26b89124cb173b9f02d4791c8818713fa577241780ef02032ef16fa.
+- [Tablety s Androidom 8, 13 a 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49556996479) prijali a spustili podpísaný balík bez udelenia oprávnení. Android 13 prijal aj čistú inštaláciu 0.6.0 a následnú aktualizáciu na 0.7.0. Test cez adb na čistom emulátore nepreveril systémovú aplikáciu na inštaláciu súborov v T20S.
+- [Open-Meteo](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49514993154) úspešne vrátil predpoveď pre mesto Praha a pevné súradnice v Bratislave. Bez použitia polohy používateľa.
+- [Podpísaná aktualizácia a prehrávanie na API 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49556984794) prešli s dvoma syntetickými MP3. MediaSession potvrdila spustenie, nasledujúcu a predchádzajúcu skladbu, pozadie, pauzu na 6 612 ms a po reštarte pokračovanie z 6 612 ms. Emulátor bežal bez výstupu zvuku. Zvuk z reproduktorov, volant, ChatGPT Voice a reálne auto zostávajú na fyzický test.
+
 # 0.6.0
 Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 42 testov, 0 preskočených, 0 zlyhaní. Lint 0 chýb a 3 upozornenia. Overená práca so zálohou, vynechanie chýbajúcich cien, odlíšenie CZK od EUR a poradie staníc pre Prahu a Brno. APK v3 s pôvodným certifikátom, versionCode 6 a zipalign v poriadku. SHA-256 e524ed219830d4bfb4d116a8aa3826ff9ae047aa8ff0aa172a6dc01da18d77f8.
 

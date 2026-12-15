@@ -1,3 +1,6 @@
+# 0.7.0
+Podpora Androidu 8+, voliteľná poloha, kontrola inštalácie na tabletoch, posuvník prehrávania, uloženie náhodného prehrávania a opakovania, návrat k hudbe po otvorení ChatGPT, čakanie na zvolený výstup a opravená verzia v diagnostike.
+
 # 0.6.0
 Ceny pre jednotlivé pobočky TANK ONO, dátum platnosti, rozlíšenie CZK a EUR, nezávislé načítanie cien a staníc, odkaz na oficiálny zoznam a ručný živý test na GitHube.
 
