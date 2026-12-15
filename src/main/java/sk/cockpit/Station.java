@@ -120,7 +120,7 @@ final class Station {
                     body.write(buffer,0,n);
                 }
                 String response=body.toString("UTF-8");
-                if(!response.trim().startsWith("{")) throw new IOException("Unexpected Overpass format");
+                if(!response.trim().startsWith("{")) throw new IOException("Unexpected Overpass format "+org.jsoup.Jsoup.parse(response).text().substring(0,Math.min(144,org.jsoup.Jsoup.parse(response).text().length())));
                 return response;
             }
         } finally {conn.disconnect();}

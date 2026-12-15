@@ -33,5 +33,5 @@ jobs:
               if line.startswith('FuelCheck '):
                   print('::notice::' + line[:500].replace('%','%25'))
           for failure in report.iter('failure'):
-              print('::error::' + failure.attrib['message'].splitlines()[0][:200].replace('%','%25'))
+              print('::error::' + failure.attrib['message'].splitlines()[0][:400].replace('%','%25'))
           assert len(report.findall('testcase')) == 2 and not report.findall('.//skipped')

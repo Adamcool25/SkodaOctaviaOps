@@ -88,4 +88,10 @@ public class FuelPricesTest {
                 PUMPS.replace("<td>---</td>",""),PUMPS.replace("35,90","35,90 EUR"),PUMPS.replace("(CZK)","(EUR)")})
             assertThrows(IOException.class,()->FuelPrices.load(RuntimeEnvironment.getApplication(),5000,url->Jsoup.parse(invalid)));
     }
+
+    @Test public void eurSectionNeverOverridesKorunaPrices() throws Exception {
+        String euros=PUMPS.replace("(CZK)","(EUR)").replace("34,50","1,50");
+        var data=FuelPrices.load(RuntimeEnvironment.getApplication(),5000,url->Jsoup.parse(PUMPS+euros));
+        assertEquals("34,50",data.stations.get("ČS A").get("Nafta"));
+    }
 }

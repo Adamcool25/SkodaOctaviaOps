@@ -11,15 +11,7 @@ import static org.junit.Assert.*;
 public class LiveFuelTest {
 
     @Test public void prices() throws Exception {
-        var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),url->{
-            var doc=FuelPrices.download(url);
-            if(url.contains("cenik")){
-                var detail=FuelPrices.download(FuelPrices.SITE+"cz/index.php?page=pumpcard&pump=1");
-                var gps=java.util.regex.Pattern.compile("(?:49[.,°]|GPS|49°).{0,90}").matcher(detail.html().replaceAll("\\s+"," "));
-                while(gps.find()) System.out.println("FuelCheck GPS "+gps.group());
-            }
-            return doc;
-        });
+        var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),FuelPrices::download);
         assertFalse(result.stale);
         assertTrue(result.stations.size()>10);
         System.out.println("FuelCheck stations with prices "+result.stations.size()+" valid "+result.validFrom);
