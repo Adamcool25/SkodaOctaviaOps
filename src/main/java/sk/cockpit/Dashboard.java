@@ -2,7 +2,6 @@ package sk.cockpit;
 
 import android.app.*;
 import android.content.*;
-import android.graphics.drawable.GradientDrawable;
 import android.location.*;
 import android.net.Uri;
 import android.os.*;
@@ -20,63 +19,85 @@ import java.util.concurrent.*;
 
 public final class Dashboard extends ComponentActivity {
     private SharedPreferences prefs;
-    private LinearLayout left,right;
-    private TextView title,detail,status,weather;
-    private ImageView cover;
-    private Button toggle,returnMusic;
-    private Timeline timeline;
+    private CockpitPanel ui;
+    private AlertDialog popup;
     private MediaController player;
     private ListenableFuture<MediaController> future;
     private final ExecutorService io=Executors.newFixedThreadPool(2);
     private final Handler timer=new Handler(Looper.getMainLooper());
     private List<MediaItem> tracks=Collections.emptyList();
-    private int bg,panel,ink,accent,weatherId;
+    private int weatherId;
     private String art="";
     private final ForecastVoice forecastVoice=new ForecastVoice();
     private final String audio=Build.VERSION.SDK_INT>=33?"android.permission.READ_MEDIA_AUDIO":"android.permission.READ_EXTERNAL_STORAGE";
-    private int dp(int value){ return Math.round(value*getResources().getDisplayMetrics().density); }
     private void notice(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
-    private GradientDrawable shape(int color){
-        GradientDrawable g=new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(dp(18));
-        return g;
+    private AlertDialog.Builder dialog(){
+        return new AlertDialog.Builder(this){
+            @Override public AlertDialog show(){
+                AlertDialog result=create();
+                if(!ui.quiet() && !isFinishing() && !isDestroyed()){
+                    popup=result;
+                    result.show();
+                }
+                return result;
+            }
+        };
     }
-    private LinearLayout column(LinearLayout parent){
-        LinearLayout box=new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(14),dp(14),dp(14),dp(14));
-        box.setBackground(shape(panel));
-        LinearLayout.LayoutParams lp=parent.getOrientation()==LinearLayout.HORIZONTAL ?
-            new LinearLayout.LayoutParams(0,-2,1):new LinearLayout.LayoutParams(-1,-2);
-        lp.setMargins(dp(5),dp(5),dp(5),dp(5));
-        parent.addView(box,lp);
-        return box;
+    private void action(String event){
+        if(ui.quiet() && !java.util.Arrays.asList("drive","toggle","previous","next").contains(event))return;
+        switch(event){
+            case "drive" -> {ui.changeMode(); update();}
+            case "toggle" -> command(wantsPlayback()?"pause":"play");
+            case "settings" -> settings();
+            case "heart" -> toggleFavorite();
+            case "lists" -> {if(player==null || player.getCurrentMediaItem()==null) manageLists(); else lists();}
+            case "library" -> browse("root");
+            case "search" -> input(getString(R.string.query),"",q->search(q,false));
+            case "mode" -> mode();
+            case "voice" -> voice();
+            case "city" -> input(getString(R.string.city_prompt),prefs.getString("city",""),s->{
+                prefs.edit().putString("city",s.trim()).apply(); refresh();
+            });
+            case "location" -> locate();
+            case "fuel" -> startActivity(new Intent(this,FuelActivity.class));
+            case "queue" -> queue();
+            case "home" -> {
+                if(prefs.getString("home","").isEmpty())
+                    input("Adresa domova","",s->prefs.edit().putString("home",s.trim()).apply());
+                else command("home");
+            }
+            default -> command(event);
+        }
     }
-    private TextView label(LinearLayout box,String text,int size){
-        TextView t=new TextView(this);
-        t.setText(text); t.setTextSize(size); t.setTextColor(ink);
-        t.setPadding(dp(6),dp(6),dp(6),dp(6));
-        box.addView(t);
-        return t;
+
+    private void toggleFavorite(){
+        if(player==null || player.getCurrentMediaItem()==null || ui.quiet())return;
+        String id=player.getCurrentMediaItem().mediaId;
+        List<String> ids=PlaylistStore.ids(this,"star",tracks);
+        if(!ids.remove(id))ids.add(id);
+        PlaylistStore.save(this,"star",ids);
+        update();
     }
-    private Button button(LinearLayout box,String text,Runnable action){
-        Button b=new Button(this);
-        b.setAllCaps(false); b.setTextSize(17); b.setText(text);
-        b.setTextColor(ink); b.setBackground(shape(0x3064bd96));
-        b.setMinHeight(dp(54));
-        b.setOnClickListener(v->action.run());
-        LinearLayout.LayoutParams lp=box.getOrientation()==LinearLayout.HORIZONTAL?
-            new LinearLayout.LayoutParams(0,-2,1):new LinearLayout.LayoutParams(-1,-2);
-        lp.setMargins(dp(3),dp(4),dp(3),dp(4));
-        box.addView(b,lp);
-        return b;
+
+    private void queue(){
+        if(player==null || ui.quiet())return;
+        int count=player.getMediaItemCount();
+        String[] names=new String[count],ids=new String[count];
+        for(int i=0;i<count;i++){
+            MediaItem item=player.getMediaItemAt(i);
+            names[i]=item.mediaMetadata.title+" · "+item.mediaMetadata.artist;
+            ids[i]=item.mediaId;
+        }
+        dialog().setTitle(R.string.queue_title)
+            .setSingleChoiceItems(names,player.getCurrentMediaItemIndex(),(d,i)->{
+                if(!ui.quiet() && i<player.getMediaItemCount() && ids[i].equals(player.getMediaItemAt(i).mediaId)){
+                    player.seekToDefaultPosition(i);
+                    player.play();
+                }
+                d.dismiss();
+            }).show();
     }
-    private LinearLayout row(LinearLayout box){
-        LinearLayout r=new LinearLayout(this);
-        box.addView(r,-1,-2);
-        return r;
-    }
+
     @Override protected void attachBaseContext(Context base){
         super.attachBaseContext(Language.context(base));
     }
@@ -85,56 +106,14 @@ public final class Dashboard extends ComponentActivity {
         prefs=Library.prefs(this);
         String theme=prefs.getString("theme","Noc");
         boolean light=theme.equals("Deň") || (theme.equals("Systém") && (getResources().getConfiguration().uiMode&48)==16);
-        bg=light?0xffe8f1ed:0xff0a1214;
-        panel=light?0xffffffff:0xff172427;
-        ink=light?0xff102822:0xfff0fff9;
-        accent=light?0xff006945:0xff7af5b8;
-        ScrollView scroll=new ScrollView(this);
-        scroll.setBackgroundColor(bg);
-        scroll.setOnApplyWindowInsetsListener((v,i)->{
-            v.setPadding(12,i.getSystemWindowInsetTop()+12,12,i.getSystemWindowInsetBottom()+12);
-            return i;
+        ui=new CockpitPanel(this,light,()->player,this::action);
+
+        setContentView(ui.root);
+        new CarConnection(this).getType().observe(this,t->{
+            ui.connection(t==CarConnection.CONNECTION_TYPE_PROJECTION);
+            if(ui.quiet() && popup!=null) popup.dismiss();
+            update();
         });
-        LinearLayout body=new LinearLayout(this);
-        body.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(body);
-        TextClock clock=new TextClock(this);
-        clock.setFormat24Hour("'COCKPIT     /     'HH:mm");
-        clock.setFormat12Hour("'COCKPIT     /     'hh:mm a");
-        clock.setTextColor(accent); clock.setTextSize(22); clock.setPadding(24,16,24,16);
-        body.addView(clock);
-        LinearLayout cards=row(body);
-        if(getResources().getConfiguration().screenWidthDp<660) cards.setOrientation(LinearLayout.VERTICAL);
-        left=column(cards); right=column(cards);
-        cover=new ImageView(this);
-        cover.setImageResource(R.drawable.icon);
-        left.addView(cover,-1,dp(108));
-        title=label(left,getString(R.string.music),25);
-        detail=label(left,getString(R.string.loading),16);
-        timeline=new Timeline(left,accent,()->player);
-        LinearLayout controls=row(left);
-        button(controls,"⏮",()->command("previous")).setContentDescription(getString(R.string.prev));
-        toggle=button(controls,"▶",()->command(wantsPlayback()?"pause":"play"));
-        button(controls,"⏭",()->command("next")).setContentDescription(getString(R.string.next));
-        button(left,getString(R.string.library),()->browse("root"));
-        button(left,getString(R.string.search),()->input(getString(R.string.query),"",q->search(q,false)));
-        button(left,getString(R.string.edit),this::lists);
-        button(left,getString(R.string.mode),this::mode);
-        status=label(right,"Android Auto",15); status.setTextColor(accent);
-        Button ai=button(right,getString(R.string.talk),this::chat);
-        ai.setBackground(shape(0xff75edac)); ai.setTextColor(0xff09291a);
-        returnMusic=button(right,getString(R.string.resume_music),()->command("play"));
-        returnMusic.setVisibility(prefs.getBoolean("chatPaused",false)?View.VISIBLE:View.GONE);
-        button(right,getString(R.string.voice),this::voice);
-        button(right,getString(R.string.fuel),()->startActivity(new Intent(this,FuelActivity.class)));
-        weather=label(right,getString(R.string.location_prompt),17);
-        button(right,getString(R.string.city),()->input(getString(R.string.city_prompt),prefs.getString("city",""),s->{
-            prefs.edit().putString("city",s.trim()).apply(); refresh();
-        }));
-        button(right,getString(R.string.location),this::locate);
-        button(right,getString(R.string.settings),this::settings);
-        setContentView(scroll);
-        new CarConnection(this).getType().observe(this,t->status.setText(t==CarConnection.CONNECTION_TYPE_PROJECTION?getString(R.string.connected):getString(R.string.offline)));
         future=new MediaController.Builder(this,new SessionToken(this,new ComponentName(this,Music.class))).buildAsync();
         future.addListener(()->{
             try {
@@ -146,7 +125,7 @@ public final class Dashboard extends ComponentActivity {
                 update();
             } catch(Exception e){ notice(getString(R.string.unavailable)); }
         },androidx.core.content.ContextCompat.getMainExecutor(this));
-        if(!prefs.getBoolean("intro",false)) new AlertDialog.Builder(this).setTitle(getString(R.string.welcome))
+        if(!prefs.getBoolean("intro",false)) dialog().setTitle(getString(R.string.welcome))
             .setMessage(getString(R.string.intro))
             .setPositiveButton(getString(R.string.allow),(d,i)->{prefs.edit().putBoolean("intro",true).apply(); permission();})
             .setNegativeButton(getString(R.string.later),null).show();
@@ -157,7 +136,7 @@ public final class Dashboard extends ComponentActivity {
         scan();
         timer.post(new Runnable(){
             public void run(){
-                timeline.update(player);
+                if(!ui.quiet()) ui.timeline.update(player);
                 timer.postDelayed(this,1000);
             }
         });
@@ -180,27 +159,53 @@ public final class Dashboard extends ComponentActivity {
             && player.getPlayerError()==null;
     }
     private void update(){
-        timeline.update(player);
-        if(player!=null && player.isPlaying() && returnMusic.getVisibility()==View.VISIBLE){
+        if(!ui.quiet()) ui.timeline.update(player);
+        if(player!=null && player.isPlaying() && ui.returnMusic.getVisibility()==View.VISIBLE){
             prefs.edit().remove("chatPaused").apply();
-            returnMusic.setVisibility(View.GONE);
+            ui.returnMusic.setVisibility(View.GONE);
         }
         MediaItem t=player==null?null:player.getCurrentMediaItem();
         boolean playing=wantsPlayback();
-        toggle.setText(playing?"Ⅱ":"▶");
-        toggle.setContentDescription(playing?getString(R.string.pause):getString(R.string.play));
-        if(t==null){ detail.setText(getString(R.string.count,tracks.size())); return; }
-        title.setText(t.mediaMetadata.title); detail.setText(getString(R.string.byline,t.mediaMetadata.artist,t.mediaMetadata.albumTitle));
-        if(Build.VERSION.SDK_INT>=29 && !art.equals(t.mediaId)){
+        ui.playIcon(playing);
+        ui.heart.setVisibility(t!=null && !ui.quiet()?View.VISIBLE:View.GONE);
+        ui.cover.setVisibility(View.GONE);
+        ui.nextUp.setVisibility(View.GONE);
+        if(t==null){
+            art="";
+            ui.cover.setImageDrawable(null);
+            ui.caption.setText(R.string.audio_caption);
+            ui.title.setText(R.string.music);
+            ui.detail.setText(tracks.isEmpty()?getString(R.string.no_music_short):getString(R.string.count,tracks.size()));
+            return;
+        }
+        ui.favorite(prefs.getStringSet("star",Collections.emptySet()).contains(t.mediaId));
+        int state=player.getPlayerError()!=null?R.string.unavailable:player.getPlaybackState()==Player.STATE_BUFFERING?
+            R.string.buffer:player.isPlaying()?R.string.now_playing:R.string.paused;
+        String badge=getString(state);
+        if(!ui.quiet()) badge+="   /   "+(player.getCurrentMediaItemIndex()+1)+" · "+player.getMediaItemCount();
+        ui.caption.setText(badge);
+        ui.title.setText(t.mediaMetadata.title);
+        ui.detail.setText(getString(R.string.byline,t.mediaMetadata.artist,t.mediaMetadata.albumTitle));
+        if(!ui.quiet()){
+            int next=player.getNextMediaItemIndex();
+            ui.nextUp.setText(next>=0?getString(R.string.next_up,player.getMediaItemAt(next).mediaMetadata.title):getString(R.string.queue_title));
+            ui.nextUp.setVisibility(View.VISIBLE);
+        }
+        if(!art.equals(t.mediaId)){
             art=t.mediaId;
-            cover.setImageResource(R.drawable.icon);
-            io.execute(()->{
+            ui.cover.setImageDrawable(null);
+            if(Build.VERSION.SDK_INT>=29 && !isDestroyed())io.execute(()->{
                 try {
                     android.graphics.Bitmap image=getContentResolver().loadThumbnail(Uri.parse(t.mediaId),new android.util.Size(384,384),null);
-                    runOnUiThread(()->{if(art.equals(t.mediaId)) cover.setImageBitmap(image);});
+                    runOnUiThread(()->{
+                        if(!isDestroyed() && art.equals(t.mediaId)){
+                            ui.cover.setImageBitmap(image);
+                            if(!ui.quiet()) ui.cover.setVisibility(View.VISIBLE);
+                        }
+                    });
                 } catch(Exception ignored){}
             });
-        }
+        } else if(!ui.quiet() && ui.cover.getDrawable()!=null) ui.cover.setVisibility(View.VISIBLE);
     }
     private void browse(String group){
         if(checkSelfPermission(audio)!=android.content.pm.PackageManager.PERMISSION_GRANTED && Folders.selected(this).isEmpty()){ permission(); return; }
@@ -211,7 +216,7 @@ public final class Dashboard extends ComponentActivity {
             MediaMetadata m=list.get(i).mediaMetadata;
             names[i]=m.title+(Boolean.TRUE.equals(m.isPlayable)?" • "+m.artist:"");
         }
-        new AlertDialog.Builder(this).setTitle(getString(R.string.catalog)).setItems(names,(d,i)->{
+        dialog().setTitle(getString(R.string.catalog)).setItems(names,(d,i)->{
             MediaItem item=list.get(i);
             if(Boolean.TRUE.equals(item.mediaMetadata.isBrowsable)) browse(item.mediaId);
             else play(item,group);
@@ -228,7 +233,7 @@ public final class Dashboard extends ComponentActivity {
         if(direct){ play(matches.get(0),"all"); return; }
         String[] names=new String[matches.size()];
         for(int i=0;i<names.length;i++) names[i]=matches.get(i).mediaMetadata.title+" • "+matches.get(i).mediaMetadata.artist;
-        new AlertDialog.Builder(this).setItems(names,(d,i)->play(matches.get(i),"all")).show();
+        dialog().setItems(names,(d,i)->play(matches.get(i),"all")).show();
     }
     private void lists(){
         MediaItem t=player==null?null:player.getCurrentMediaItem();
@@ -237,10 +242,11 @@ public final class Dashboard extends ComponentActivity {
         String[] keys=names.keySet().toArray(new String[0]);
         boolean[] state=new boolean[keys.length];
         for(int i=0;i<keys.length;i++) state[i]=prefs.getStringSet(keys[i],Collections.emptySet()).contains(t.mediaId);
-        new AlertDialog.Builder(this).setTitle(t.mediaMetadata.title).setMultiChoiceItems(names.values().toArray(new String[0]),state,(d,i,on)->{
+        dialog().setTitle(t.mediaMetadata.title).setMultiChoiceItems(names.values().toArray(new String[0]),state,(d,i,on)->{
             List<String> set=PlaylistStore.ids(this,keys[i],tracks);
             if(on) set.add(t.mediaId); else set.remove(t.mediaId);
             PlaylistStore.save(this,keys[i],set);
+            update();
         }).setNeutralButton(getString(R.string.new_playlist),(d,i)->createList()).setPositiveButton("Hotovo",null).show();
     }
     private void createList(){
@@ -252,17 +258,17 @@ public final class Dashboard extends ComponentActivity {
         });
     }
     private void manageLists(){
-        new AlertDialog.Builder(this).setTitle(R.string.lists).setItems(new String[]{
+        dialog().setTitle(R.string.lists).setItems(new String[]{
             getString(R.string.new_playlist),getString(R.string.order),getString(R.string.remove_list),
             getString(R.string.export_lists),getString(R.string.import_lists)},(d,i)->{
                 if(i==0) createList();
                 if(i==1){
                     Map<String,String> names=Playlists.names(this);
-                    new AlertDialog.Builder(this).setItems(names.values().toArray(new String[0]),
+                    dialog().setItems(names.values().toArray(new String[0]),
                         (a,n)->reorder(names.keySet().toArray(new String[0])[n])).show();
                 }
                 if(i==2) removeList();
-                if(i>=3) new AlertDialog.Builder(this).setMessage(R.string.backup_info)
+                if(i>=3) dialog().setMessage(R.string.backup_info)
                     .setPositiveButton("OK",(a,n)->chooseBackup(i==3)).setNegativeButton(R.string.cancel,null).show();
             }).show();
     }
@@ -274,8 +280,8 @@ public final class Dashboard extends ComponentActivity {
         for(MediaItem t:tracks) titles.put(t.mediaId,t.mediaMetadata.title+" · "+t.mediaMetadata.artist);
         String[] labels=new String[ids.size()];
         for(int i=0;i<ids.size();i++) labels[i]=(i+1)+". "+titles.getOrDefault(ids.get(i),getString(R.string.offline_track));
-        new AlertDialog.Builder(this).setTitle(R.string.order).setItems(labels,(d,from)->
-            new AlertDialog.Builder(this).setTitle(R.string.move_to).setItems(labels,(a,to)->{
+        dialog().setTitle(R.string.order).setItems(labels,(d,from)->
+            dialog().setTitle(R.string.move_to).setItems(labels,(a,to)->{
                 ids.add(to,ids.remove(from));
                 PlaylistStore.save(this,key,ids);
                 reorder(key);
@@ -309,7 +315,7 @@ public final class Dashboard extends ComponentActivity {
                     }
                     runOnUiThread(()->{
                         if(isFinishing() || isDestroyed()) return;
-                        new AlertDialog.Builder(this).setMessage(R.string.merge_info)
+                        dialog().setMessage(R.string.merge_info)
                             .setPositiveButton(R.string.import_lists,(d,i)->{
                                 PlaylistStore.merge(this,tracks,lists);
                                 notice(getString(R.string.import_ok));
@@ -327,9 +333,9 @@ public final class Dashboard extends ComponentActivity {
         names.remove("star");
         names.remove("mix");
         String[] keys=names.keySet().toArray(new String[0]);
-        new AlertDialog.Builder(this).setTitle(getString(R.string.remove_list))
+        dialog().setTitle(getString(R.string.remove_list))
             .setItems(names.values().toArray(new String[0]),(d,i)->
-                new AlertDialog.Builder(this).setTitle(getString(R.string.remove_prompt)+names.get(keys[i])+"?")
+                dialog().setTitle(getString(R.string.remove_prompt)+names.get(keys[i])+"?")
                     .setMessage(getString(R.string.preserve))
                     .setPositiveButton(getString(R.string.remove),(a,n)->Playlists.remove(this,keys[i]))
                     .setNegativeButton(getString(R.string.cancel),null).show())
@@ -339,8 +345,8 @@ public final class Dashboard extends ComponentActivity {
         List<String> trees=new ArrayList<>(Folders.selected(this));
         String[] labels=new String[trees.size()];
         for(int i=0;i<labels.length;i++) labels[i]=android.provider.DocumentsContract.getTreeDocumentId(Uri.parse(trees.get(i)));
-        new AlertDialog.Builder(this).setTitle(getString(R.string.folders))
-            .setItems(labels,(d,i)->new AlertDialog.Builder(this).setTitle(getString(R.string.detach_prompt)+labels[i]+"?")
+        dialog().setTitle(getString(R.string.folders))
+            .setItems(labels,(d,i)->dialog().setTitle(getString(R.string.detach_prompt)+labels[i]+"?")
                 .setPositiveButton(getString(R.string.detach),(a,n)->{
                     String value=trees.remove(i);
                     try {getContentResolver().releasePersistableUriPermission(Uri.parse(value),Intent.FLAG_GRANT_READ_URI_PERMISSION);}
@@ -363,7 +369,7 @@ public final class Dashboard extends ComponentActivity {
     }
     private void mode(){
         if(player==null) return;
-        new AlertDialog.Builder(this).setItems(new String[]{getString(R.string.ordered),getString(R.string.random),getString(R.string.repeat_one),getString(R.string.repeat_all)},(d,i)->{
+        dialog().setItems(new String[]{getString(R.string.ordered),getString(R.string.random),getString(R.string.repeat_one),getString(R.string.repeat_all)},(d,i)->{
             player.setShuffleModeEnabled(i==1);
             player.setRepeatMode(i<2?Player.REPEAT_MODE_OFF:i==2?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_ALL);
         }).show();
@@ -371,7 +377,7 @@ public final class Dashboard extends ComponentActivity {
     private void input(String title,String value,java.util.function.Consumer<String> action){
         EditText field=new EditText(this);
         field.setText(value);
-        new AlertDialog.Builder(this).setTitle(title).setView(field)
+        dialog().setTitle(title).setView(field)
             .setPositiveButton(getString(R.string.save),(d,i)->action.accept(field.getText().toString())).show();
     }
     private void chat(){
@@ -384,7 +390,7 @@ public final class Dashboard extends ComponentActivity {
             Events.record(this,Events.Event.CHAT_OPEN);
             if(was){
                 prefs.edit().putBoolean("chatPaused",true).apply();
-                returnMusic.setVisibility(View.VISIBLE);
+                ui.returnMusic.setVisibility(View.VISIBLE);
             }
         }
         catch(ActivityNotFoundException|SecurityException e){ if(was) player.play(); notice(getString(R.string.open_failed)); }
@@ -415,7 +421,7 @@ public final class Dashboard extends ComponentActivity {
         }
         if(request==3 && result==RESULT_OK && data!=null){
             List<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-            if(words!=null&&!words.isEmpty()) command(Rules.command(words.get(0)));
+            if(!ui.quiet() && words!=null&&!words.isEmpty()) command(Rules.command(words.get(0)));
         }
     }
     private void command(String cmd){
@@ -434,7 +440,8 @@ public final class Dashboard extends ComponentActivity {
                         if(!list.isEmpty()){ play(list.get(0),preferred); return; }
                     }
                     if(prefs.getString("last","").isEmpty()){
-                        if(tracks.isEmpty()) browse("all"); else play(tracks.get(0),"all");
+                        if(!tracks.isEmpty()) play(tracks.get(0),"all");
+                        else if(!ui.quiet()) browse("all");
                         return;
                     }
                 }
@@ -468,10 +475,11 @@ public final class Dashboard extends ComponentActivity {
         }
         LocationManager manager=getSystemService(LocationManager.class);
         if(Build.VERSION.SDK_INT>=30 && manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){
-            weather.setText(getString(R.string.locating));
+            int request=++weatherId;
+            ui.showWeather(getString(R.string.locating));
             manager.getCurrentLocation(LocationManager.NETWORK_PROVIDER,null,getMainExecutor(),loc->{
-                if(isDestroyed()) return;
-                if(loc==null) weather.setText(getString(R.string.no_location));
+                if(isDestroyed() || request!=weatherId) return;
+                if(loc==null) ui.showWeather(getString(R.string.no_location));
                 else load(()->Weather.forecast(getString(R.string.location),loc.getLatitude(),loc.getLongitude(),isCzech()),false);
             });
         } else notice(getString(R.string.choose_city));
@@ -484,28 +492,28 @@ public final class Dashboard extends ComponentActivity {
     private void refresh(){
         String city=prefs.getString("city","");
         if(!city.isEmpty()) load(()->Weather.city(city,isCzech()),false);
-        else { weatherId++; weather.setText(getString(R.string.location_prompt)); }
+        else { weatherId++; ui.showWeather(getString(R.string.location_prompt)); }
     }
     private boolean isCzech(){
         return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs");
     }
     private void load(Callable<String> task,boolean speak){
         int id=++weatherId;
-        weather.setText(getString(R.string.fetch));
+        if(!ui.quiet()) ui.showWeather(getString(R.string.fetch));
         io.execute(()->{
             String result;
             try {result=task.call();} catch(Exception e){ Events.record(this,Events.Event.WEATHER_FAILED); result=getString(R.string.weather_error); }
             String text=result;
             runOnUiThread(()->{if(id==weatherId && !isDestroyed()){
-                weather.setText(text);
-                if(speak) forecastVoice.read(this,text);
+                ui.showWeather(text);
+                if(speak && !ui.quiet()) forecastVoice.read(this,text);
             }});
         });
     }
     private void settings(){
         String[] flags={"auto","stop","cz","readWeather"};
         boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false),prefs.getBoolean("readWeather",false)};
-        new AlertDialog.Builder(this).setTitle(getString(R.string.settings))
+        dialog().setTitle(getString(R.string.settings))
             .setMultiChoiceItems(new String[]{getString(R.string.resume),getString(R.string.stop),getString(R.string.voice_cs),getString(R.string.read_weather)},state,
                 (d,i,on)->{
                     var change=prefs.edit().putBoolean(flags[i],on);
@@ -516,18 +524,18 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        new AlertDialog.Builder(this).setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language)},(d,i)->{
-            if(i==0) new AlertDialog.Builder(this).setItems(new String[]{"Noc",getString(R.string.day),"Systém"},(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
+        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language)},(d,i)->{
+            if(i==0) dialog().setItems(new String[]{"Noc",getString(R.string.day),"Systém"},(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Cockpit "+BuildConfig.VERSION_NAME+" • SDK "+Build.VERSION.SDK_INT+" • "+status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
+                "Cockpit "+BuildConfig.VERSION_NAME+" • SDK "+Build.VERSION.SDK_INT+" • "+ui.status.getText()+" • skladby "+tracks.size()+" • audio "+(checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED)+" • prehrávač "+(player!=null?player.getPlaybackState():-1)+"\n"+Events.history(this)),"Diagnostika"));
             if(i==3) permission();
-            if(i==9) new AlertDialog.Builder(this).setItems(new String[]{"Slovenčina","Čeština","Systém"},
+            if(i==9) dialog().setItems(new String[]{"Slovenčina","Čeština","Systém"},
                 (a,n)->{prefs.edit().putString("language",new String[]{"sk","cs","system"}[n]).apply(); recreate();}).show();
             if(i==8){
                 List<String> routes=new ArrayList<>(Vehicle.outputs(this));
                 routes.add(0,getString(R.string.any_car));
-                new AlertDialog.Builder(this).setTitle(getString(R.string.output))
+                dialog().setTitle(getString(R.string.output))
                     .setSingleChoiceItems(routes.toArray(new String[0]),routes.indexOf(prefs.getString("vehicle",routes.get(0))),
                         (a,n)->{prefs.edit().putString("vehicle",n==0?"":routes.get(n)).apply(); a.dismiss();}).show();
             }
@@ -537,10 +545,10 @@ public final class Dashboard extends ComponentActivity {
                 Map<String,String> choices=new LinkedHashMap<>();
                 choices.put("last",getString(R.string.last));
                 choices.putAll(Playlists.names(this));
-                new AlertDialog.Builder(this).setItems(choices.values().toArray(new String[0]),
+                dialog().setItems(choices.values().toArray(new String[0]),
                     (a,n)->prefs.edit().putString("preferred",choices.keySet().toArray(new String[0])[n]).apply()).show();
             }
-            if(i==5) new AlertDialog.Builder(this).setTitle("ChatGPT")
+            if(i==5) dialog().setTitle("ChatGPT")
                 .setMessage((getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt")==null?getString(R.string.missing):getString(R.string.available))+
                     getString(R.string.instructions))
                 .setPositiveButton("OK",null).show();

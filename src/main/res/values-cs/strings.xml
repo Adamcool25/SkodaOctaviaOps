@@ -25,7 +25,7 @@
     <string name="folders_offline">"Některé složky jsou nedostupné"</string>
     <string name="pause">"Pozastavit"</string>
     <string name="play">"Přehrát"</string>
-    <string name="count">"%1$d skladeb • vyberte z knihovny"</string>
+    <string name="count">"Skladby v knihovně  ·  %1$d"</string>
     <string name="empty">"Žádné skladby. Zkontrolujte soubory a oprávnění."</string>
     <string name="catalog">"Knihovna"</string>
     <string name="no_match">"Nenalezeny žádné skladby"</string>
@@ -127,4 +127,20 @@
     <string name="station_snapshot">Seznam v aplikaci z %1$s · vzdušnou čarou. Klepnutím otevřete trasu.</string>
     <string name="seek">Pozice ve skladbě</string>
     <string name="resume_music">Pokračovat v hudbě</string>
+    <string name="audio_caption">PŘEHRÁVAČ</string>
+    <string name="short_mode">Režim</string>
+    <string name="sky_title">POČASÍ</string>
+    <string name="sky_more">POČASÍ   ·   4 h  +</string>
+    <string name="sky_less">POČASÍ   −</string>
+    <string name="go_home">Domů</string>
+    <string name="like">Přidat do oblíbených</string>
+    <string name="unlike">Odebrat z oblíbených</string>
+    <string name="drive_label">Jízda</string>
+    <string name="exit_drive">Přehled</string>
+    <string name="queue_title">Fronta přehrávání</string>
+    <string name="next_up">Následuje   ·   %1$s</string>
+    <string name="no_music_short">Vyberte hudbu z knihovny</string>
+    <string name="now_playing">PŘEHRÁVÁ SE</string>
+    <string name="paused">POZASTAVENO</string>
+    <string name="buffer">NAČÍTÁM</string>
 </resources>

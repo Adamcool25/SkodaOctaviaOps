@@ -16,6 +16,62 @@ import static org.junit.Assert.*;
 @Config(sdk=35)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
+    @Test public void projectionForcesQuietModeAndRestoresManualPreference(){
+        var app=RuntimeEnvironment.getApplication();
+        var panel=new CockpitPanel(app,false,()->null,event->{});
+        assertFalse(panel.quiet());
+        panel.connection(true);
+        assertTrue(panel.quiet());
+        assertFalse(panel.weather.isClickable());
+        panel.changeMode();
+        assertTrue(panel.quiet());
+        panel.connection(false);
+        assertFalse(panel.quiet());
+        panel.changeMode();
+        assertTrue(Library.prefs(app).getBoolean("quiet",false));
+        panel.connection(true);
+        panel.connection(false);
+        assertTrue(panel.quiet());
+        assertTrue(new CockpitPanel(app,true,()->null,event->{}).quiet());
+    }
+    @Test @Config(qualifiers="w412dp-h892dp-port-xhdpi")
+    public void quietModeHidesParkedActions() throws IOException {
+        var prefs=Library.prefs(RuntimeEnvironment.getApplication());
+        prefs.edit().putBoolean("intro",true).putString("language","cs").commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard activity=controller.get();
+            tap(activity,R.string.drive_label);
+            assertTrue(prefs.getBoolean("quiet",false));
+            java.util.ArrayList<View> matches=new java.util.ArrayList<>();
+            activity.getWindow().getDecorView().findViewsWithText(matches,activity.getString(R.string.voice),View.FIND_VIEWS_WITH_TEXT);
+            assertTrue(matches.isEmpty());
+            tap(activity,R.string.exit_drive);
+            assertFalse(prefs.getBoolean("quiet",true));
+        }
+    }
+    @Test @Config(qualifiers="w892dp-h412dp-land-xhdpi")
+    public void driveScreenshot() throws IOException {
+        Library.prefs(RuntimeEnvironment.getApplication()).edit().putBoolean("quiet",true).putString("language","cs").commit();
+        render("drive");
+    }
+    @Test @Config(qualifiers="w412dp-h892dp-port-xhdpi")
+    public void dayScreenshot() throws IOException {
+        Library.prefs(RuntimeEnvironment.getApplication()).edit().putString("theme","Deň").putString("language","cs").commit();
+        render("day");
+    }
+    @Test public void weatherDetailsCollapseUnderProjection(){
+        var panel=new CockpitPanel(service.get(),false,()->null,event->{});
+        panel.showWeather("Praha\nJasno\n11:00\nOpen-Meteo · CC BY 4.0");
+        assertEquals(2,panel.weather.getMaxLines());
+        panel.weather.performClick();
+        assertTrue(panel.weather.getMaxLines()>2);
+        assertTrue(panel.weather.getText().toString().contains("11:00"));
+        panel.connection(true);
+        assertEquals("Praha\nJasno",panel.weather.getText().toString());
+        assertEquals(2,panel.weather.getMaxLines());
+        panel.weather.performClick();
+        assertEquals(2,panel.weather.getMaxLines());
+    }
     @Test public void timelineFormatting(){
         assertEquals("0:00",Timeline.time(-1));
         assertEquals("4:09",Timeline.time(249999));
@@ -34,7 +90,7 @@ public class DashboardTest {
         assertFalse(Library.prefs(c).getBoolean("chatPaused",false));
     }
     @Test @Config(qualifiers="w1280dp-h800dp-land-mdpi")
-    public void tabletFirstLaunch() throws IOException {render("tablet");}
+    public void tabletSample() throws IOException {Library.prefs(service.get()).edit().putString("language","cs").commit(); render("tablet");}
     private org.robolectric.android.controller.ServiceController<Music> service;
     @Before public void connect(){
         Application app=RuntimeEnvironment.getApplication();
@@ -62,6 +118,23 @@ public class DashboardTest {
     private void render(String name) throws IOException {
         Library.prefs(RuntimeEnvironment.getApplication()).edit().putBoolean("intro",true).commit();
         try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            if(name.equals("drive") || name.equals("day") || name.equals("tablet")){
+                Dashboard activity=controller.get();
+                var panel=new CockpitPanel(activity,name.equals("day"),()->null,event->{});
+                activity.setContentView(panel.root);
+                panel.showWeather("Brno   18 °C\nPolojasno • pocitově 17 °C\n14:00     19 °C     srážky 10 %\n15:00     19 °C     srážky 15 %\n16:00     17 °C     srážky 20 %\n17:00     16 °C     srážky 30 %\nOpen-Meteo · CC BY 4.0");
+                panel.caption.setText(activity.getString(R.string.now_playing)+(panel.quiet()?"":"   /   3 · 16"));
+                panel.title.setText("Cesta přes hory");
+                panel.detail.setText("Horizont  ·  Na cestě");
+                panel.playIcon(true);
+                if(!panel.quiet()){
+                    panel.favorite(true);
+                    panel.heart.setVisibility(View.VISIBLE);
+                    panel.nextUp.setText(activity.getString(R.string.next_up,"Za obzorem"));
+                    panel.nextUp.setVisibility(View.VISIBLE);
+                    if(name.equals("tablet"))panel.weather.performClick();
+                }
+            }
             View root=controller.get().findViewById(android.R.id.content);
             int w=root.getResources().getDisplayMetrics().widthPixels;
             int h=root.getResources().getDisplayMetrics().heightPixels;
@@ -225,7 +298,7 @@ public class DashboardTest {
     }
     private static void tap(Dashboard activity,int text){
         java.util.ArrayList<View> matches=new java.util.ArrayList<>();
-        activity.getWindow().getDecorView().findViewsWithText(matches,activity.getString(text),View.FIND_VIEWS_WITH_TEXT);
+        activity.getWindow().getDecorView().findViewsWithText(matches,activity.getString(text),View.FIND_VIEWS_WITH_TEXT | View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
         assertEquals(1,matches.size());
         assertTrue(matches.get(0).performClick());
     }
