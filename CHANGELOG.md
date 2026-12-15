@@ -1,3 +1,6 @@
+# 0.8.0
+Dva režimy hlavného panelu, väčšie ovládanie pri jazde, automatické prepnutie pri projekcii, rýchle obľúbené skladby, výber vo fronte a rozbaľovacia predpoveď. Nový balík USB pre Windows s kontrolou APK podľa SHA-256.
+
 # 0.7.0
 Podpora Androidu 8+, voliteľná poloha, kontrola inštalácie na tabletoch, posuvník prehrávania, uloženie náhodného prehrávania a opakovania, návrat k hudbe po otvorení ChatGPT, čakanie na zvolený výstup a opravená verzia v diagnostike.
 
