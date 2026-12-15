@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       signed_upgrade:
-        description: Test signed upgrade from 0.4.0 to 0.5.0
+        description: Test signed upgrade from 0.5.0 to 0.6.0
         type: boolean
         default: false
   pull_request:
@@ -50,7 +50,7 @@ jobs:
       - if: inputs.signed_upgrade
         uses: actions/checkout@v5
         with:
-          ref: 15a14d6c217684ad36b519b0912af6b31a05634d
+          ref: 2c781d9414a5de3b9d0fed44e4d5985c334e9e0f
           path: signed-apks
           persist-credentials: false
       - if: inputs.signed_upgrade
@@ -83,9 +83,9 @@ jobs:
           fi
           adb shell wm dismiss-keyguard
           if [[ "${{ inputs.signed_upgrade }}" == true ]]; then
-            scripts/emulator-smoke.sh signed-apks/Cockpit-0.5.0.apk signed-apks/Cockpit-0.4.0.apk
-            grep -Fx 'versionName=0.4.0' <(awk '/versionName=/{print $1}' build/avd/before.txt)
-            grep -Fx 'versionName=0.5.0' <(awk '/versionName=/{print $1}' build/avd/version.txt)
+            scripts/emulator-smoke.sh signed-apks/Cockpit-0.6.0.apk signed-apks/Cockpit-0.5.0.apk
+            grep -Fx 'versionName=0.5.0' <(awk '/versionName=/{print $1}' build/avd/before.txt)
+            grep -Fx 'versionName=0.6.0' <(awk '/versionName=/{print $1}' build/avd/version.txt)
           else
             scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
           fi
