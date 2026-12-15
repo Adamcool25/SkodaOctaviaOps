@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="test.cockpit.focus">
     <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="35"/>
+    <instrumentation android:name=".PanelTest" android:targetPackage="test.cockpit.focus"/>
     <application android:allowBackup="false" android:label="Audio focus test">
         <activity android:name=".FocusActivity" android:exported="true"/>
     </application>

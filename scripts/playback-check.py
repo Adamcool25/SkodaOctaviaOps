@@ -45,6 +45,8 @@ def state(action, expected, title):
     raise RuntimeError(action+" "+str(lines)[:350])
 
 try:
+    if os.getenv("GITHUB_ACTIONS")=="true":
+        subprocess.run(["adb","install","--no-incremental","build/focus/probe.apk"],check=True)
     tap("Povoliť hudbu")
     tap("Prehrať")
     state("started",3,"Cockpit 440")
@@ -52,6 +54,12 @@ try:
     state("next",3,"Cockpit 660")
     adb("input","keyevent","KEYCODE_MEDIA_PREVIOUS")
     state("previous",3,"Cockpit 440")
+    if os.getenv("GITHUB_ACTIONS")=="true":
+        report=adb("am","instrument","-w","test.cockpit.focus/.PanelTest")
+        (out/"live-panel.txt").write_text(report)
+        if "panel=LIVE_FAVORITES_OK" not in report:
+            raise RuntimeError("Live favorites "+report[:280])
+        state("live-favorites",3,"Cockpit 440")
     adb("cmd","media_session","dispatch","pause")
     state("before-favorite",2,"Cockpit 440")
     tap("Pridať medzi obľúbené")
@@ -86,7 +94,6 @@ try:
     if paused<4000 or abs(restored-paused)>2000:
         raise RuntimeError(f"Unexpected resume position {paused} -> {restored}")
     if os.getenv("GITHUB_ACTIONS")=="true":
-        subprocess.run(["adb","install","--no-incremental","build/focus/probe.apk"],check=True)
         adb("am","start","-W","-n","test.cockpit.focus/.FocusActivity")
         state("transient-interruption",2,"Cockpit 440")
         state("focus-returned",3,"Cockpit 440")
