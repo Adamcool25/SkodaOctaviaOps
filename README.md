@@ -16,6 +16,8 @@ Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Zariadenie
 ### Ak sa zobrazuje „Aplikace se nenainstalovala“
 Na vlastnom zariadení otvorte [podpísané APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.7.0.apk) zo súborov v priečinku Stažené. Skontrolujte veľkosť 4 068 780 bajtov. Archív zdrojov ani nepodpísaný výstup CI nie sú inštalátory. Overte voľné miesto v internom úložisku a skontrolujte, či nie je nainštalovaná iná zostava Cockpitu. Nemažte údaje. Pri pravidlách správcu kontaktujte správcu.
 
+Pre **T20S s Windows 10 alebo 11** je pripravený [balíček s českým návodom](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB.zip). Rozbaľte ho celý, prečítajte `CTI-ME.txt` a použite `Cockpit-USB.cmd` na dôveryhodnom PC. Skript overí priložené APK a nástroje Google podľa SHA-256. Pri zmene oficiálnej verzie nástrojov sa zastaví. Kontroluje model a po súhlase spustí `adb -d install -r` cez USB. Pri neúspechu pošlite len kód chyby, nie celý výpis. Po teste vypnite ladenie USB. Na spravovanom zariadení postupujte podľa správcu.
+
 Ak máte vlastný tablet už autorizovaný cez USB na dôveryhodnom PC s [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), v priečinku s adb a APK možno skúsiť aktualizáciu príkazom `./adb install -r Cockpit-0.7.0.apk`. Nechajte pripojené len testovacie zariadenie. Pre diagnostiku stačí kód `INSTALL_FAILED_…` alebo `INSTALL_PARSE_FAILED_…`, bez logov alebo identifikátorov. Pri `UPDATE_INCOMPATIBLE` skontrolujte pôvod a podpis staršej inštalácie. Pri `INSUFFICIENT_STORAGE` uvoľnite internú pamäť. Pri `USER_RESTRICTED` skontrolujte pravidlá zariadenia. Nevypínajte ochranu zariadenia.
 
 ### Prehrávač od 0.7.0

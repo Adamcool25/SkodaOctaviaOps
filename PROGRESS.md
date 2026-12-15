@@ -22,3 +22,5 @@ Na GitHub Actions s KVM prešla čistá inštalácia vývojovej zostavy aj aktua
 Podpísané APK 0.6.0 je vo vetve builds. Inštalácia cez 0.5.0 na API 35 prešla. Výsledok je v TEST_RESULTS.md. Fyzický S24 Ultra a Octavia ostávajú neoverené.
 
 0.7.0 je dostupná vo vetve builds. Inštalácia na emulovaných tabletoch API 26, 33 a 35 prešla. Hlásenie z fyzického tabletu s Androidom 13 nemá podrobný kód chyby. Zariadenie nie je pripojené k ADB v cloude. Nepublikovať snímky identifikátorov.
+
+Windows a USB pre T20S. Vetva builds obsahuje Cockpit-T20S-USB.zip s overenou 0.7.0 a českým návodom. Skript scripts/windows/Cockpit-USB.cmd kontroluje otisky aj model a vyžaduje potvrdenie pred inštaláciou. Pri zmene Platform Tools aktualizovať až po overení nového archívu od Googlu. Kód z fyzického zariadenia zatiaľ chýba.
