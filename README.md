@@ -6,3 +6,5 @@ Osobný projekt bez spojenia s výrobcom vozidla. Každá verzia obsahuje podpí
 Test na fyzickom telefóne a vo vozidle ešte neprebehol. Na spravovanom zariadení postupujte podľa pravidiel správcu. Podrobnosti sú v [dokumentácii](https://github.com/Adamcool25/SkodaOctaviaOps/tree/main).
 
 SHA-256 podpisového certifikátu všetkých siedmich zostáv je `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`.
+
+[Pomocník pre vlastný tablet T20S a Windows](Cockpit-T20S-USB.zip) obsahuje český návod, kontrolný skript a podpísané APK 0.7.0. Vyžaduje internet na PC pre nástroje Google. [Zdroj skriptu](https://github.com/Adamcool25/SkodaOctaviaOps/blob/ef50666/scripts/windows/Cockpit-USB.cmd).
