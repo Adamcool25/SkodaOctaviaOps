@@ -3,10 +3,10 @@
 Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níže uvedenou soukromou aplikaci a případně ji zpřístupnit přes firemní katalog nebo jiné schválené testovací prostředí. Nežádám o vypnutí bezpečnostních pravidel. Projekt není oficiálním produktem Škoda Auto.
 
 ## Identifikace
-- Škoda AI Cockpit 0.8.2, soubor Cockpit-0.8.2.apk, balíček sk.cockpit, versionCode 10, minimum API 26, cílové API 35.
-- SHA-256 souboru `cf11d8d612c55de41b6a24a8eaa2937b6ed22fc4fa25fcdca432af394b9d92cb`
+- Škoda AI Cockpit 0.8.3, soubor Cockpit-0.8.3.apk, balíček sk.cockpit, versionCode 11, minimum API 26, cílové API 35.
+- SHA-256 souboru `9fb60c8c33f139e9319a6b935fdf727563e8255d4469a65381af22ac90b601f3`
 - SHA-256 osobního podpisového certifikátu APK v3 `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`
-- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.8.2.apk`. Soukromý klíč není k posouzení potřeba.
+- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.8.3.apk`. Soukromý klíč není k posouzení potřeba.
 
 ## Funkce a data
 - Místní přehrávač Media3 pro Android Auto. Exportovaná MediaLibraryService a přijímač ovládání médií. Bez úprav vozidla. Android Auto může omezit dostupnost podle zdroje instalace a profilu.

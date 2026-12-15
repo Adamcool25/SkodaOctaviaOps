@@ -143,12 +143,7 @@ public final class Dashboard extends ComponentActivity {
         super.onStart();
         bindPlayer(Music.activePlayer().getValue());
         scan();
-        timer.post(new Runnable(){
-            public void run(){
-                if(!ui.quiet()) ui.timeline.update(player);
-                timer.postDelayed(this,1000);
-            }
-        });
+
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
     @Override public void onStop(){
@@ -170,8 +165,20 @@ public final class Dashboard extends ComponentActivity {
         return player!=null && player.getPlayWhenReady() && player.getPlaybackState()!=Player.STATE_ENDED
             && player.getPlayerError()==null;
     }
+    private final Runnable timelineTick=new Runnable(){
+        @Override public void run(){
+            if(!ui.quiet() && player!=null && player.isPlaying()){
+                ui.timeline.update(player);
+                timer.postDelayed(this,1000);
+            }
+        }
+    };
     private void update(){
-        if(!ui.quiet()) ui.timeline.update(player);
+        timer.removeCallbacks(timelineTick);
+        if(!ui.quiet()){
+            ui.timeline.update(player);
+            if(player!=null && player.isPlaying()) timer.postDelayed(timelineTick,1000);
+        }
         if(player!=null && player.isPlaying() && ui.returnMusic.getVisibility()==View.VISIBLE){
             prefs.edit().remove("chatPaused").apply();
             ui.returnMusic.setVisibility(View.GONE);
@@ -400,8 +407,8 @@ public final class Dashboard extends ComponentActivity {
         try {
             startActivity(intent);
             Events.record(this,Events.Event.CHAT_OPEN);
-            if(was){
-                prefs.edit().putBoolean("chatPaused",true).apply();
+            if(was || prefs.getBoolean("pending",false)){
+                prefs.edit().remove("pending").putBoolean("chatPaused",true).apply();
                 ui.returnMusic.setVisibility(View.VISIBLE);
             }
         }

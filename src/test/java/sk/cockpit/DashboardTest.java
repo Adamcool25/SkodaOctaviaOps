@@ -1,6 +1,7 @@
 package sk.cockpit;
 
 import android.app.*;
+import androidx.car.app.connection.CarConnection;
 import android.graphics.*;
 import android.view.View;
 import android.widget.Button;
@@ -387,7 +388,7 @@ public class DashboardTest {
             assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
         }
     }
-    @Test public void chatLaunchUsesOfficialPackage(){
+    private android.content.ComponentName installChatFixture(){
         var app=RuntimeEnvironment.getApplication();
         Library.prefs(app).edit().putBoolean("intro",true).commit();
         var pm=Shadows.shadowOf(app.getPackageManager());
@@ -396,6 +397,10 @@ public class DashboardTest {
         var filter=new android.content.IntentFilter(android.content.Intent.ACTION_MAIN);
         filter.addCategory(android.content.Intent.CATEGORY_LAUNCHER);
         pm.addIntentFilterForActivity(component,filter);
+        return component;
+    }
+    @Test public void chatLaunchUsesOfficialPackage(){
+        var component=installChatFixture();
         try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
             Dashboard activity=controller.get();
             tap(activity,R.string.talk);
@@ -403,6 +408,96 @@ public class DashboardTest {
             assertNotNull(launch);
             assertEquals(component,launch.getComponent());
             assertTrue(Events.history(activity).contains("CHAT_OPEN"));
+        }
+    }
+    private androidx.media3.common.Player startTrip(){
+        songs();
+        var c=service.get();
+        var player=c.getSessions().get(0).getPlayer();
+        Library.prefs(c).edit().putBoolean("auto",true).putBoolean("stop",true).commit();
+        player.setMediaItems(Library.scan(c),1,5200);
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        player.play();
+        return player;
+    }
+    @Test public void disconnectPausesAndReconnectRestoresOnce(){
+        var player=startTrip();
+        var c=service.get();
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        assertFalse(player.getPlayWhenReady());
+        assertTrue(Library.prefs(c).getBoolean("pending",false));
+        assertEquals(5200,Library.prefs(c).getLong("position",-1));
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        assertTrue(player.getPlayWhenReady());
+        assertEquals(1,player.getCurrentMediaItemIndex());
+        assertFalse(Library.prefs(c).getBoolean("pending",false));
+        player.pause();
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        assertFalse(player.getPlayWhenReady());
+    }
+    @Test public void disabledResumeDoesNotRestart(){
+        var player=startTrip();
+        var c=service.get();
+        Library.prefs(c).edit().putBoolean("auto",false).commit();
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        assertFalse(player.getPlayWhenReady());
+        assertFalse(Library.prefs(c).getBoolean("pending",false));
+    }
+    @Test public void missingOutputTimesOutAndCannotResumeLater(){
+        var main=Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idle();
+        var player=startTrip();
+        var c=service.get();
+        var prefs=Library.prefs(c);
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        prefs.edit().putString("vehicle","Missing").commit();
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        main.idleFor(java.time.Duration.ofSeconds(13));
+        assertTrue(Events.history(c).contains("ROUTE_TIMEOUT"));
+        assertFalse(prefs.getBoolean("pending",false));
+        prefs.edit().remove("vehicle").commit();
+        main.idleFor(java.time.Duration.ofSeconds(2));
+        assertFalse(player.getPlayWhenReady());
+    }
+    @Test public void manualPauseSurvivesDisconnect(){
+        var player=startTrip();
+        player.pause();
+        service.get().onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        service.get().onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        assertFalse(player.getPlayWhenReady());
+    }
+    @Test public void chatOpenedAfterDisconnectCancelsPendingResume(){
+        installChatFixture();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            var player=startTrip();
+            var c=service.get();
+            c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+            assertTrue(Library.prefs(c).getBoolean("pending",false));
+            tap(controller.get(),R.string.talk);
+            c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+            assertFalse(player.getPlayWhenReady());
+            assertTrue(Library.prefs(c).getBoolean("chatPaused",false));
+            tap(controller.get(),R.string.resume_music);
+            assertTrue(player.getPlayWhenReady());
+            assertFalse(Library.prefs(c).getBoolean("chatPaused",false));
+        }
+    }
+    @Test public void chatCancelsDelayedRouteAndKeepsManualPlayAvailable(){
+        installChatFixture();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            var player=startTrip();
+            var c=service.get();
+            var prefs=Library.prefs(c);
+            c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+            prefs.edit().putString("vehicle","Delayed").commit();
+            c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+            tap(controller.get(),R.string.talk);
+            assertTrue(prefs.getBoolean("chatPaused",false));
+            prefs.edit().remove("vehicle").commit();
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2));
+            assertFalse(player.getPlayWhenReady());
+            assertFalse(prefs.getBoolean("pending",false));
         }
     }
     @Test public void speechIntentPrefersOfflineCzech(){

@@ -29,6 +29,14 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     private int resumeGeneration;
     private long noisyAt=-1;
     private final Observer<Integer> connection=this::onConnection;
+    private final Runnable checkpoint=new Runnable(){
+        @Override public void run(){
+            if(!destroyed && player.isPlaying()){
+                save();
+                timer.postDelayed(this,5000);
+            }
+        }
+    };
 
     @Override public void onCreate() {
         super.onCreate();
@@ -58,10 +66,11 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
                 if(noisy && connected) noisyAt=SystemClock.elapsedRealtime();
                 else noisyAt=-1;
             }
-            @Override public void onEvents(Player p,Player.Events events){ save(); }
-        });
-        timer.post(new Runnable(){
-            public void run(){ if(player.isPlaying()) save(); timer.postDelayed(this,5000); }
+            @Override public void onIsPlayingChanged(boolean playing){
+                timer.removeCallbacks(checkpoint);
+                if(playing && !destroyed)timer.postDelayed(checkpoint,5000);
+            }
+            @Override public void onEvents(Player p,Player.Events events){save();}
         });
         car=new CarConnection(this);
         car.getType().observeForever(connection);
@@ -70,7 +79,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         MediaItem t=player.getCurrentMediaItem();
         if(t!=null) prefs.edit().putString("last",t.mediaId).putLong("position",player.getCurrentPosition()).apply();
     }
-    private void onConnection(int type){
+    void onConnection(int type){
         boolean now=type==CarConnection.CONNECTION_TYPE_PROJECTION;
         if(now!=connected) Events.record(this,now?Events.Event.CONNECT:Events.Event.DISCONNECT);
         boolean resume=Rules.resume(prefs.getBoolean("auto",false),prefs.getBoolean("pending",false),connected,now);
@@ -84,13 +93,14 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         }
         if(connected!=now) resumeGeneration++;
         connected=now;
-        if(now) prefs.edit().putBoolean("pending",false).apply();
+        // Keep the request cancellable while waiting for the selected route or library.
         if(resume) tryResume(resumeGeneration,12);
     }
 
     private boolean mayResume(int generation){
         return !destroyed && connected && generation==resumeGeneration && !player.getPlayWhenReady()
-            && prefs.getBoolean("auto",false) && !prefs.getBoolean("chatPaused",false);
+            && prefs.getBoolean("auto",false) && prefs.getBoolean("pending",false)
+            && !prefs.getBoolean("chatPaused",false);
     }
 
     // Projection can arrive before the chosen Bluetooth or USB audio route.
@@ -98,20 +108,27 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         if(!mayResume(generation)) return;
         if(!Vehicle.accepts(this)){
             if(retries>0) timer.postDelayed(()->tryResume(generation,retries-1),1000);
-            else Events.record(this,Events.Event.ROUTE_TIMEOUT);
+            else {
+                prefs.edit().remove("pending").apply();
+                Events.record(this,Events.Event.ROUTE_TIMEOUT);
+            }
             return;
         }
         if(player.getMediaItemCount()>0){player.play();return;}
         Futures.addCallback(io.submit(this::restore),new FutureCallback<MediaItemsWithStartPosition>(){
             public void onSuccess(MediaItemsWithStartPosition q){
-                if(mayResume(generation) && Vehicle.accepts(Music.this) && player.getMediaItemCount()==0){
+                if(!mayResume(generation))return;
+                if(Vehicle.accepts(Music.this) && player.getMediaItemCount()==0){
                     player.setMediaItems(q.mediaItems,q.startIndex,q.startPositionMs);
                     player.prepare();
                     player.play();
-                }
+                } else prefs.edit().remove("pending").apply();
             }
             public void onFailure(Throwable e){
-                if(mayResume(generation)) Events.record(Music.this,Events.Event.RESTORE_FAILED);
+                if(mayResume(generation)){
+                    prefs.edit().remove("pending").apply();
+                    Events.record(Music.this,Events.Event.RESTORE_FAILED);
+                }
             }
         },androidx.core.content.ContextCompat.getMainExecutor(this));
     }
