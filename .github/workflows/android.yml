@@ -6,12 +6,13 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: 8.11.1
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -29,11 +30,13 @@ jobs:
           if-no-files-found: error
   sign:
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.COCKPIT_SIGNING_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: signing
     steps:
-      - run: sdkmanager "build-tools;35.0.0"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: build-tools;35.0.0
       - uses: actions/download-artifact@v4
         with:
           name: unsigned

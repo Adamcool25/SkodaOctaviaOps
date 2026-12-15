@@ -1,4 +1,7 @@
 # Škoda AI Cockpit · 0.5.0
+
+[Stiahnuť APK 0.5.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.5.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
+
 Osobná skúšobná verzia pre Android 10 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
 ## Inštalácia
@@ -14,7 +17,7 @@ Osobná skúšobná verzia pre Android 10 a novší, cieľové API 35. Zariadeni
 Inštalujte podpísané APK s rovnakým balíkom sk.cockpit, tým istým kľúčom a vyšším versionCode priamo cez starú verziu. Neodinštalujte ju a nemažte dáta. Playlisty používajú identifikátory MediaStore, ktoré sa po presune súborov môžu zmeniť. Pri konflikte podpisu zastavte inštaláciu. Záloha kľúča je nevyhnutná, v Git nie je.
 
 ## Vývoj a distribúcia
-JDK 21, Gradle 8.11.1, Android SDK Platform 35, Build Tools 35.0.0. Nastavte ANDROID_HOME a spustite `gradle testDebugUnitTest lintDebug assembleRelease`. Výstup v build/outputs/apk/release pred podpisom nie je inštalovateľný. Workflow v .github/workflows/android.yml overí testy a vytvorí artefakty. Na main podpisuje v oddelenom prostredí GitHub Actions signing. Nastavte ochranu prostredia pre main a tajomstvá COCKPIT_P12_BASE64 (Base64 súboru cockpit.p12 bez zalomení) a COCKPIT_PASSWORD (heslo). Neukladajte ich do Git ani chatu. Potom stiahnite artefakt Cockpit a rozbaľte APK. Workflow ešte nebežal na GitHub.
+JDK 21, Gradle 8.11.1, Android SDK Platform 35, Build Tools 35.0.0. Nastavte ANDROID_HOME a spustite `gradle testDebugUnitTest lintDebug assembleRelease`. Výstup v build/outputs/apk/release pred podpisom nie je inštalovateľný. Workflow v .github/workflows/android.yml overí testy a vytvorí artefakty. Na main je podpisovanie voliteľné. Po nastavení tajomstiev zapnite premennú repozitára `COCKPIT_SIGNING_ENABLED` na `true`. Používa oddelené prostredie GitHub Actions signing. Nastavte ochranu prostredia pre main a tajomstvá COCKPIT_P12_BASE64 (Base64 súboru cockpit.p12 bez zalomení) a COCKPIT_PASSWORD (heslo). Neukladajte ich do Git ani chatu. Potom stiahnite artefakt Cockpit a rozbaľte APK.
 
 [Skutočné vykreslenie na výšku](docs/phone.png) · [Na šírku](docs/landscape.png) · [Vizuálny koncept oboch obrazoviek](concept.png) · [Limity](KNOWN_ISSUES.md) · [Testy](TEST_RESULTS.md)
 
