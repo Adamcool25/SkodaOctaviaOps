@@ -108,7 +108,7 @@ final class Station {
             try(OutputStream out=conn.getOutputStream()){
                 out.write(("data="+URLEncoder.encode(QUERY,"UTF-8")).getBytes(StandardCharsets.UTF_8));
             }
-            if(conn.getResponseCode()!=200) throw new IOException("Overpass unavailable");
+            if(conn.getResponseCode()!=200) throw new IOException("Overpass HTTP "+conn.getResponseCode());
             try(InputStream in=conn.getInputStream(); ByteArrayOutputStream body=new ByteArrayOutputStream()){
                 byte[] buffer=new byte[8192];
                 for(int n;(n=in.read(buffer))!=-1;){
