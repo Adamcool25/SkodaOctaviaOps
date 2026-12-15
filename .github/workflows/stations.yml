@@ -38,17 +38,18 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          curl -fsSL -w "::notice::HTTP %{response_code} %{errormsg}\n" --max-time 120 --get https://overpass.openstreetmap.fr/api/interpreter --data-urlencode 'data=[out:json][timeout:90];nwr[amenity=fuel](48.45,12.05,51.10,18.90);out center;' -o overpass.json
+          curl -fsSL -w "::notice::HTTP %{response_code} %{errormsg}\n" --max-time 120 --get https://overpass-api.de/api/interpreter --data-urlencode 'data=[out:json][timeout:90];nwr[brand~"ONO",i](48.45,12.05,51.10,18.90);out center;' -o overpass.json
           python3 scripts/overpass-snapshot.py
           python3 scripts/station-snapshot.py
   directory:
     runs-on: ubuntu-24.04
     steps:
       - run: |
-          curl -fsSL --max-time 25 https://m.tank-ono.cz/ -o mobile
+          curl -fsSL --max-time 25 https://m.tank-ono.cz/cz/index.php?page=pump -o mobile
           python3 - <<'PY'
           import re
           s=open("mobile",encoding="utf-8",errors="replace").read()
-          print("::notice::Links "+str(re.findall(r'(?:href|src)="([^"]+)"',s)[:14]))
+          print("::notice::Links "+str(re.findall(r'(?:href|src)="([^"]+)"',s)[:21]))
           print("::notice::GPS "+str(re.findall(r'(?:49\.|50\.|gps|geo:).{0,95}',s,re.I)[:4]))
           PY
+          curl -sS -o /dev/null -w "::notice::Location %{redirect_url} %{response_code}\n" https://goo.gl/maps/vYXoU
