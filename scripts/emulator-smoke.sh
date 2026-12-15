@@ -18,6 +18,7 @@ if adb shell pm path "$package" | grep -q '^package:'; then
 fi
 if [[ -n "$previous" ]]; then
     adb install --no-incremental "$previous"
+    adb shell dumpsys package "$package" >"$out/before.txt"
 else
     adb install --no-incremental "$apk"
 fi

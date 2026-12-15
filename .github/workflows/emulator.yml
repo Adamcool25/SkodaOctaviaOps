@@ -1,6 +1,11 @@
 name: Android 15 emulator
 on:
   workflow_dispatch:
+    inputs:
+      signed_upgrade:
+        description: Test signed upgrade from 0.4.0 to 0.5.0
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "src/**"
@@ -40,7 +45,17 @@ jobs:
             printf 'avd.ini.encoding=UTF-8\npath=%s/Cockpit.avd\ntarget=android-35\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/Cockpit.ini"
           fi
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx Cockpit
-      - run: gradle assembleDebug
+      - if: ${{ !inputs.signed_upgrade }}
+        run: gradle assembleDebug
+      - if: inputs.signed_upgrade
+        uses: actions/checkout@v5
+        with:
+          ref: 15a14d6c217684ad36b519b0912af6b31a05634d
+          path: signed-apks
+          persist-credentials: false
+      - if: inputs.signed_upgrade
+        working-directory: signed-apks
+        run: sha256sum --check SHA256SUMS
       - name: Install and verify media session
         env:
           ANDROID_SERIAL: emulator-5554
@@ -67,7 +82,13 @@ jobs:
             exit 1
           fi
           adb shell wm dismiss-keyguard
-          scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
+          if [[ "${{ inputs.signed_upgrade }}" == true ]]; then
+            scripts/emulator-smoke.sh signed-apks/Cockpit-0.5.0.apk signed-apks/Cockpit-0.4.0.apk
+            grep -Fx 'versionName=0.4.0' <(awk '/versionName=/{print $1}' build/avd/before.txt)
+            grep -Fx 'versionName=0.5.0' <(awk '/versionName=/{print $1}' build/avd/version.txt)
+          else
+            scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
+          fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
