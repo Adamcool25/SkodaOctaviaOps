@@ -35,7 +35,15 @@ def tap(step,labels):
 
 apk="Cockpit-0.7.0.apk"
 target="/sdcard/Download/"+apk
-subprocess.run(["adb","push","signed-apks/"+apk,target],check=True)
+source=Path("signed-apks")/apk
+if not source.is_file(): raise RuntimeError("Missing APK "+str(source.resolve()))
+for attempt in range(12):
+    result=subprocess.run(["adb","push",str(source),target],capture_output=True,text=True)
+    if result.returncode==0: break
+    if attempt==0: print("::notice::"+result.stderr.replace("\n"," ")[:380])
+    time.sleep(3)
+else:
+    raise RuntimeError(result.stderr+" "+result.stdout+" "+shell("df","/sdcard"))
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
 print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW_DOWNLOADS").replace("\n"," "))
 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
