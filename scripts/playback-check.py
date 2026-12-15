@@ -9,12 +9,15 @@ def adb(*args):
 if not re.fullmatch(r"emulator-\d+",os.environ["ANDROID_SERIAL"]) or adb("getprop","ro.kernel.qemu").strip()!="1":
     raise RuntimeError("Disposable emulator required")
 out=Path(os.environ["CHECK_OUTPUT"])
+def screen(name):
+    adb("uiautomator","dump","/sdcard/cockpit.xml")
+    xml=adb("cat","/sdcard/cockpit.xml")
+    (out/(name+".xml")).write_text(xml)
+    return list(ET.fromstring(xml).iter("node"))
+
 def tap(label):
     for attempt in range(3):
-        adb("uiautomator","dump","/sdcard/cockpit.xml")
-        xml=adb("cat","/sdcard/cockpit.xml")
-        (out/"screen.xml").write_text(xml)
-        nodes=list(ET.fromstring(xml).iter("node"))
+        nodes=screen("screen")
         for node in nodes:
             if node.get("content-desc")==label or node.get("text","").lower()==label.lower():
                 x,y,r,b=map(int,re.findall(r"\d+",node.get("bounds")))
@@ -44,6 +47,24 @@ try:
     state("next",3,"Cockpit 660")
     adb("input","keyevent","KEYCODE_MEDIA_PREVIOUS")
     state("previous",3,"Cockpit 440")
+    tap("Pridať medzi obľúbené")
+    tap("Odobrať z obľúbených")
+    tap("Jazda")
+    driving=screen("driving")
+    labels={node.get(key,"") for node in driving for key in ["content-desc","text"]}
+    for label in ["Prehľad","Pozastaviť","Cockpit 440"]:
+        if label not in labels:
+            raise RuntimeError("Missing driving control "+label)
+    for label in ["Nastavenia","Hlasový príkaz","ChatGPT","Pridať medzi obľúbené","TANK ONO"]:
+        if label in labels:
+            raise RuntimeError("Parked action visible while driving "+label)
+    subprocess.run(["adb","exec-out","screencap","-p"],stdout=(out/"driving.png").open("wb"),check=True)
+    tap("Pozastaviť")
+    state("driving-paused",2,"Cockpit 440")
+    tap("Prehrať")
+    state("driving-playing",3,"Cockpit 440")
+    tap("Prehľad")
+    tap("Pridať medzi obľúbené")
     adb("input","keyevent","KEYCODE_HOME")
     time.sleep(6)
     state("background",3,"Cockpit 440")
