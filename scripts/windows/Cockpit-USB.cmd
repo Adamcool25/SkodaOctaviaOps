@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 set "PATH=%SystemRoot%\System32;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 set "APK=%~dp0Cockpit-0.7.0.apk"
 if "%~1"=="--self-check" echo APK %~dp0Cockpit-0.7.0.apk
 set "APKHASH=daea1f6fd26b89124cb173b9f02d4791c8818713fa577241780ef02032ef16fa"
@@ -10,7 +11,7 @@ if /i "%~1"=="--self-check" set "CHECK=1"
 cd /d "%SystemRoot%\System32"
 echo Cockpit 0.7.0 - USB - T20S
 echo 1. Kontrola celistvosti APK
-powershell.exe -NoProfile -NonInteractive -Command "if (-not (Test-Path -LiteralPath $env:APK -PathType Leaf)) {Write-Host 'APK_MISSING'; exit 1}; $hash=(Get-FileHash -LiteralPath $env:APK -Algorithm SHA256).Hash; if ($hash -ne $env:APKHASH) {Write-Host 'APK_MISMATCH'; exit 1}; exit 0"
+powershell.exe -NoProfile -NonInteractive -Command "if (-not (Test-Path -LiteralPath $env:APK -PathType Leaf)) {Write-Host 'APK_MISSING'; exit 1}; $hash=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:APK))).Replace('-',''); if ($hash -ne $env:APKHASH) {Write-Host 'APK_MISMATCH'; exit 1}; exit 0"
 if errorlevel 1 (
   echo APK_CHYBA - Rozbalte cely ZIP vcetne APK. Zkontrolujte soubor.
   goto failed
@@ -24,7 +25,7 @@ if errorlevel 1 (
   echo STAZENI_CHYBA - Nelze stahnout nastroje Google.
   goto failed
 )
-powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if ((Get-FileHash -LiteralPath $env:ZIPFILE -Algorithm SHA256).Hash -ne $env:TOOLHASH) {exit 1}; Expand-Archive -LiteralPath $env:ZIPFILE -DestinationPath $env:WORK"
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:ZIPFILE))).Replace('-','') -ne $env:TOOLHASH) {exit 1}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:ZIPFILE,$env:WORK)"
 if errorlevel 1 (
   echo NASTROJE_CHYBA - Google mohl zmenit verzi. Nic nebylo spusteno.
   goto failed
