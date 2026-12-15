@@ -26,3 +26,38 @@ jobs:
           & ".\Test USB\Cockpit-USB.cmd" --self-check
           if ($LASTEXITCODE -eq 0) { throw 'Corrupt APK accepted' }
           exit 0
+      - name: Test model gate and error filtering with a simulated device
+        shell: pwsh
+        run: |
+          $code = @'
+          using System;
+          public class TestDevice {
+              public static int Main(string[] args) {
+                  string command = String.Join(" ",args);
+                  if (command=="-d shell getprop ro.product.model") {
+                      Console.WriteLine(Environment.GetEnvironmentVariable("TEST_MODEL"));
+                      return 0;
+                  }
+                  if (command.StartsWith("-d install -r ")) {
+                      Console.Error.WriteLine("Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE: private information]");
+                      return 1;
+                  }
+                  return 2;
+              }
+          }
+          '@
+          $code | Set-Content test-device.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:test-device.exe test-device.cs
+          $env:ADB = "$pwd/test-device.exe"
+          $env:APK = "$pwd/Test USB/Cockpit-0.7.0.apk"
+          $calls = Get-Content scripts/windows/Cockpit-USB.cmd | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
+          if ($calls.Count -ne 2) { throw "Missing commands" }
+          $env:TEST_MODEL='other'
+          & cmd.exe /d /c $calls[0]
+          if ($LASTEXITCODE -ne 1) { throw "Wrong model accepted" }
+          $env:TEST_MODEL='T20S'
+          & cmd.exe /d /c $calls[0]
+          if ($LASTEXITCODE -ne 0) { throw "T20S rejected" }
+          $output = & cmd.exe /d /c $calls[1]
+          if ($LASTEXITCODE -ne 1 -or "$output" -ne 'KOD INSTALL_FAILED_INSUFFICIENT_STORAGE') { throw "Unexpected output $output" }
+          exit 0
