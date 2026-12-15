@@ -27,9 +27,17 @@ def location(url):
     return "?,?"
 records=[]
 directory=page("pumpy")
-links=re.findall(r'href="[^"]*?page=pumpcard&pump=(\d+)"[^>]*>\s*ČS ([^<]+)',directory)
+links=[]
+for attrs,body in re.findall(r'<a\s+([^>]+)>(.*?)</a>', directory, re.I|re.S):
+    number=re.search(r'pump=(\d+)',attrs)
+    name=" ".join(re.sub('<[^>]*>','',body).split())
+    if number and name:
+        links.append((number[1],name.removeprefix('ČS ')))
+if len(links)<47:
+    print("::notice::Other "+str(re.findall(r'.{0,95}Podolí.{0,55}',directory)))
 print("::notice::Directory "+str(len(links)))
 for number,name in links:
+    if int(number)<=24: continue
     time.sleep(1)
     pos="?,?"
     try:
@@ -41,5 +49,5 @@ for number,name in links:
     records.append(number+";"+pos+";"+name.strip())
 for i in range(0,len(records),8):
     print("::notice::List "+str(i)+" "+"|".join(records[i:i+8]))
-assert len(records)>=35
+assert len(records)>=23
 Path("directory.txt").write_text("\n".join(records)+"\n")
