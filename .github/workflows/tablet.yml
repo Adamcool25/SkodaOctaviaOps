@@ -1,5 +1,11 @@
 name: Signed tablet installation
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      file_manager:
+        type: boolean
+        description: Test Android 13 using Downloads and the system installer
+        default: false
 permissions:
   contents: read
 jobs:
@@ -65,10 +71,14 @@ jobs:
           adb shell wm size 1920x1200
           adb shell wm density 240
           apk=signed-apks/Cockpit-0.7.0.apk
-          adb install --no-incremental "$apk" 2>&1 | tee build/tablet/install.log || {
+          if [[ "${{ inputs.file_manager }}" == true && "${{ matrix.api }}" == 33 ]]; then
+            python3 scripts/installer-ui.py
+          else
+            adb install --no-incremental "$apk" 2>&1 | tee build/tablet/install.log || {
             echo "::error::$(tail -1 build/tablet/install.log)"
             exit 1
-          }
+            }
+          fi
           adb shell dumpsys package sk.cockpit >build/tablet/package.txt
           grep -F 'versionName=0.7.0' build/tablet/package.txt
           adb shell am start -W -n sk.cockpit/.Dashboard
