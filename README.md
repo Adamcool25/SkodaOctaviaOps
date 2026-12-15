@@ -1,10 +1,10 @@
 # Škoda AI Cockpit · testovacie zostavy
 Osobný projekt bez spojenia s výrobcom vozidla. Každá verzia obsahuje podpísané APK a archív zdrojového kódu.
 
-**Aktuálna verzia 0.8.0** · [APK](Cockpit-0.8.0.apk) · [Zdrojový kód](Cockpit-source-0.8.0.zip) · [SHA-256](SHA256SUMS)
+**Aktuálna verzia 0.8.1** · [APK](Cockpit-0.8.1.apk) · [Zdrojový kód](Cockpit-source-0.8.1.zip) · [SHA-256](SHA256SUMS)
 
 Test na fyzickom telefóne a vo vozidle ešte neprebehol. Na spravovanom zariadení postupujte podľa pravidiel správcu. Podrobnosti sú v [dokumentácii](https://github.com/Adamcool25/SkodaOctaviaOps/tree/main).
 
-SHA-256 podpisového certifikátu všetkých ôsmich zostáv je `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`.
+SHA-256 podpisového certifikátu všetkých deviatich zostáv je `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`.
 
-[Pomocník pre vlastný tablet T20S a Windows](Cockpit-T20S-USB-0.8.0.zip) obsahuje český návod, kontrolný skript a podpísané APK 0.8.0. Vyžaduje internet na PC pre nástroje Google. [Zdroj skriptu](https://github.com/Adamcool25/SkodaOctaviaOps/blob/5a9c17a/scripts/windows/Cockpit-USB.cmd).
+[Pomocník pre vlastný tablet T20S a Windows](Cockpit-T20S-USB-0.8.1.zip) obsahuje český návod, kontrolný skript a podpísané APK 0.8.1. Vyžaduje internet na PC pre nástroje Google. [Zdroj skriptu](https://github.com/Adamcool25/SkodaOctaviaOps/blob/6d83f8f/scripts/windows/Cockpit-USB.cmd).
