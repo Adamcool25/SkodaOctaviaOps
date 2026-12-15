@@ -41,7 +41,7 @@ def tap(step,labels):
                 shell("input","tap",str((x+r)//2),str((y+b)//2))
                 return
     print("::notice::"+str([l for l in shell("dumpsys","window").splitlines() if "mCurrentFocus" in l])[:300])
-    print("::notice::"+str([l for l in shell("logcat","-d","-t","500").splitlines() if "PackageInstaller" in l or "ActivityTaskManager: START" in l])[-420:])
+    print("::notice::"+str([l for l in shell("logcat","-d","-t","500").splitlines() if "install" in l.lower() and "ActivityTaskManager" not in l])[-420:])
     print("::error::"+step+" "+str([(n.get("text"),n.get("content-desc")) for n in nodes if n.get("text") or n.get("content-desc")])[:450])
     raise RuntimeError(step)
 
@@ -57,7 +57,7 @@ for attempt in range(12):
 else:
     raise RuntimeError(result.stderr+" "+result.stdout+" "+shell("df","/sdcard"))
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
-print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW_DOWNLOADS").replace("\n"," "))
+print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW","-d","content://com.android.externalstorage.documents/document/primary%3ADownload","-t","vnd.android.document/directory").replace("\n"," "))
 time.sleep(3)
 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
 tap("installer",["install"])
