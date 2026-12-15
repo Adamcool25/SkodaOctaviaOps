@@ -24,12 +24,24 @@ def tap(step,labels):
             continue
         xml=shell("cat","/sdcard/cockpit.xml")
         Path("build/tablet/"+step+".xml").write_text(xml)
-        nodes=list(ElementTree.fromstring(xml).iter("node"))
+        tree=ElementTree.fromstring(xml)
+        nodes=list(tree.iter("node"))
+        parents={c:p for p in nodes for c in p}
+        if step=="installer" and any(n.get("text","").lower()==apk.lower() for n in nodes):
+            if _==3: break
+            if _==1:
+                tap("downloads",[apk.lower(),"cockpit-0.7.0"])
+            continue
         for n in nodes:
             if n.get("text","").lower() in labels and n.get("enabled")=="true":
+                while n.get("clickable")!="true" and n in parents:
+                    n=parents[n]
+                print("::notice::Click "+step+" "+str((n.get("resource-id"),n.get("bounds"))))
                 x,y,r,b=map(int,re.findall(r"\d+",n.get("bounds")))
                 shell("input","tap",str((x+r)//2),str((y+b)//2))
                 return
+    print("::notice::"+str([l for l in shell("dumpsys","window").splitlines() if "mCurrentFocus" in l])[:300])
+    print("::notice::"+str([l for l in shell("logcat","-d","-t","500").splitlines() if "PackageInstaller" in l or "ActivityTaskManager: START" in l])[-420:])
     print("::error::"+step+" "+str([(n.get("text"),n.get("content-desc")) for n in nodes if n.get("text") or n.get("content-desc")])[:450])
     raise RuntimeError(step)
 
@@ -46,6 +58,7 @@ else:
     raise RuntimeError(result.stderr+" "+result.stdout+" "+shell("df","/sdcard"))
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
 print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW_DOWNLOADS").replace("\n"," "))
+time.sleep(3)
 tap("downloads",[apk.lower(),"cockpit-0.7.0"])
 tap("installer",["install"])
 tap("result",["open"])
