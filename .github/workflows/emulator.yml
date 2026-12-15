@@ -13,6 +13,9 @@ jobs:
   smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      ANDROID_AVD_HOME: ${{ github.workspace }}/.android-test/avd
+      ANDROID_USER_HOME: ${{ github.workspace }}/.android-test
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -30,7 +33,13 @@ jobs:
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;default;x86_64"
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -accel-check
-          echo no | avdmanager create avd --name Cockpit --package "system-images;android-35;default;x86_64"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --name Cockpit --device pixel_5 --path "$ANDROID_AVD_HOME/Cockpit.avd" --package "system-images;android-35;default;x86_64"
+          if [[ ! -s "$ANDROID_AVD_HOME/Cockpit.ini" ]]; then
+            test -s "$ANDROID_AVD_HOME/Cockpit.avd/config.ini"
+            printf 'avd.ini.encoding=UTF-8\npath=%s/Cockpit.avd\ntarget=android-35\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/Cockpit.ini"
+          fi
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx Cockpit
       - run: gradle assembleDebug
       - name: Install and verify media session
         env:

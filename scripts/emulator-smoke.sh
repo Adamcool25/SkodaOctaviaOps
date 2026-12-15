@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Use a fresh, disposable API 35 AVD. Never touch a connected physical phone.
 set -euo pipefail
+trap 'echo "::error::Smoke check failed on line $LINENO"' ERR
 : "${ANDROID_SERIAL:?Choose one disposable emulator, e.g. emulator-5554}"
 [[ "$ANDROID_SERIAL" =~ ^emulator-[0-9]+$ ]]
 [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
