@@ -1,0 +1,27 @@
+name: Windows USB helper
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          path: signed-apks
+          ref: 9200f2dbd7f28505b3a41c1e580fd9f52a022abe
+          persist-credentials: false
+      - name: Check APK and official Windows tools without connecting a device
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "Test USB"
+          Copy-Item scripts/windows/Cockpit-USB.cmd "Test USB"
+          Copy-Item signed-apks/Cockpit-0.7.0.apk "Test USB"
+          & ".\Test USB\Cockpit-USB.cmd" --self-check | ForEach-Object { Write-Host "::notice::$_" }
+          if ($LASTEXITCODE -ne 0) { throw 'Self-check failed' }
+          Add-Content "Test USB/Cockpit-0.7.0.apk" "corrupt"
+          & ".\Test USB\Cockpit-USB.cmd" --self-check
+          if ($LASTEXITCODE -eq 0) { throw 'Corrupt APK accepted' }
+          exit 0
