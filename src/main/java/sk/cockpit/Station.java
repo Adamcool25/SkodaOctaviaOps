@@ -97,17 +97,20 @@ final class Station {
     }
 
     static String download() throws IOException {
-        HttpURLConnection conn=(HttpURLConnection)new URL("https://overpass.private.coffee/api/interpreter").openConnection();
+        try {
+            return download("https://overpass.private.coffee/api/interpreter");
+        } catch(IOException unavailable){
+            return download("https://overpass-api.de/api/interpreter");
+        }
+    }
+
+    private static String download(String endpoint) throws IOException {
+        HttpURLConnection conn=(HttpURLConnection)new URL(endpoint+"?data="+URLEncoder.encode(QUERY,"UTF-8")).openConnection();
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(25000);
         conn.setInstanceFollowRedirects(false);
         conn.setRequestProperty("User-Agent","Cockpit/0.6.0 (Android; personal fuel station lookup)");
-        conn.setRequestProperty("Content-Type","application/x-www-form-urlencoded; charset=UTF-8");
-        conn.setDoOutput(true);
         try {
-            try(OutputStream out=conn.getOutputStream()){
-                out.write(("data="+URLEncoder.encode(QUERY,"UTF-8")).getBytes(StandardCharsets.UTF_8));
-            }
             if(conn.getResponseCode()!=200) throw new IOException("Overpass HTTP "+conn.getResponseCode());
             try(InputStream in=conn.getInputStream(); ByteArrayOutputStream body=new ByteArrayOutputStream()){
                 byte[] buffer=new byte[8192];
@@ -115,7 +118,9 @@ final class Station {
                     if(body.size()+n>1024*1024) throw new IOException("Oversized response");
                     body.write(buffer,0,n);
                 }
-                return body.toString("UTF-8");
+                String response=body.toString("UTF-8");
+                if(!response.trim().startsWith("{")) throw new IOException("Unexpected Overpass format");
+                return response;
             }
         } finally {conn.disconnect();}
     }

@@ -140,7 +140,7 @@ final class FuelPrices {
                 if(columns.containsValue(name)) throw new IOException("Duplicate product");
                 columns.put(i,name);
             }
-            if(columns.size()<2) throw new IOException("Unknown header");
+            if(columns.size()<2) continue;
             for(Element row:header.closest("table").select("tr")){
                 if(row.childrenSize()==0 || !row.child(0).text().startsWith("ČS ")) continue;
                 if(row.childrenSize()!=header.childrenSize()) throw new IOException("Shifted columns");

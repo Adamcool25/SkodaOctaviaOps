@@ -14,14 +14,16 @@ public class LiveFuelTest {
         var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),url->{
             var doc=FuelPrices.download(url);
             if(url.contains("cenik")){
-                System.out.println("FuelCheck links "+doc.select("a[href]").stream().limit(8).map(a->a.text()+" "+a.attr("href")).toList());
-                System.out.println("FuelCheck row "+doc.select("tr").stream().filter(r->r.text().startsWith("ČS")).findFirst().map(r->r.outerHtml().replaceAll("\\s+"," ")).orElse("no row"));
-                try{
-                    var pumps=FuelPrices.download(FuelPrices.SITE+"cz/index.php?page=pumpy");
-                    System.out.println("FuelCheck stations "+pumps.location()+" "+pumps.body().text());
-                    pumps.select("a[href]").stream().skip(4).limit(2).forEach(a->System.out.println("FuelCheck port "+a.outerHtml().replaceAll("\\s+"," ")));
-                    pumps.select("script").stream().filter(a->a.data().length()>100).limit(1).forEach(a->System.out.println("FuelCheck js "+a.data().replaceAll("\\s+"," ")));
-                } catch(Exception ignored){}
+                doc.select("tr").stream().filter(r->r.select("th img[src$=ono_logo_cenik.gif]").size()>0 && r.select("table").size()==0).limit(4).forEach(r->System.out.println("FuelCheck columns "+r.children().stream().map(c->c.text()+" "+c.select("img").attr("src")).toList()));
+                var pumps=FuelPrices.download(FuelPrices.SITE+"cz/index.php?page=pumpy");
+                var names=pumps.select("a[href]").stream().filter(a->a.text().contains("Plzeň")).toList();
+                System.out.println("FuelCheck station link "+names);
+                System.out.println("FuelCheck directory "+pumps.body().text().substring(Math.max(0,pumps.body().text().length()-450)));
+                if(!names.isEmpty()){
+                    var detail=FuelPrices.download(names.get(0).absUrl("href"));
+                    System.out.println("FuelCheck detail "+detail.body().text());
+                    System.out.println("FuelCheck maps "+detail.select("a[href]").stream().map(a->a.attr("href")).filter(a->a.contains("map")).toList());
+                }
             }
             return doc;
         });
