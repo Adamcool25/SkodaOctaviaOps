@@ -1,3 +1,6 @@
+# 0.8.1
+Hlavný panel číta aktuálnu skladbu priamo z prehrávača v službe a po návrate obnovuje aj stav obľúbených skladieb.
+
 # 0.8.0
 Dva režimy hlavného panelu, väčšie ovládanie pri jazde, automatické prepnutie pri projekcii, rýchle obľúbené skladby, výber vo fronte a rozbaľovacia predpoveď. Nový balík USB pre Windows s kontrolou APK podľa SHA-256.
 
