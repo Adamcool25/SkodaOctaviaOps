@@ -1,0 +1,34 @@
+Zkouška Android Auto na počítači s Windows 10 nebo 11 (x64)
+
+Tato volitelná pomůcka zobrazí rozhraní Android Auto z kompatibilního
+telefonu na PC. Vyžaduje funkční Android Auto na telefonu, připojení PC
+k internetu a datový kabel. Pro instalaci na T20S použij samostatný
+balíček Cockpit-T20S-USB. Testuj při parkování mimo provoz.
+
+1. Na telefonu otevři nainstalovaný Cockpit, povol hudbu, přehraj dvě
+   místní skladby a pozastav přehrávání. Pro test vybírej skladby, které
+   můžeš přehrávat. Nepřipojuj telefon současně k autu.
+2. Rozbal celý ZIP. Připoj jediný odemčený telefon k důvěryhodnému PC.
+   Spusť Cockpit-DHU.cmd. Přečti si podmínky Android SDK na
+   https://developer.android.com/studio/terms a pokračuj jen při souhlasu
+   a pokud to pravidla zařízení dovolují. Volbou N skončíš.
+3. Po volbě A skript stáhne od Googlu nástroj Desktop Head Unit 2.1
+   do nové dočasné složky, ověří SHA-256 a spustí přímé spojení USB.
+   Nevyžaduje Android Studio ani párovací kód. Na telefonu může Android
+   Auto požádat o potvrzení. Obrazovka PC může zobrazit osobní oznámení.
+4. V přehledu aplikací Android Auto vyhledej Škoda AI Cockpit. Otevři
+   album a vyber skladbu. Zkus pauzu, další a předchozí skladbu.
+   Porovnej název s telefonem, přepni na mapu a zpět. Zkontroluj,
+   že se hlavní panel na telefonu přepnul do režimu Jízda.
+5. Zavři okno programu a odpoj telefon. Ověř návrat předchozího režimu.
+   Pokud test opakuješ, můžeš po zavření odstranit dočasnou složku
+   Cockpit-DHU-* z této zkoušky v adresáři %TEMP%.
+
+Při chybě zkontroluj kabel a podporu Android Auto. Některé telefony
+a ovladače nepodporují přímý přenos USB. Neměň ovladače ani zabezpečení
+zařízení kvůli testu. Pokud se zobrazí Android Auto bez Cockpitu,
+ověř seznam aplikací v nastavení Android Auto. Hostitel může aplikaci
+mimo obchod Play skrýt. Na spravovaném zařízení kontaktuj správce.
+
+Stačí uvést, u kterého kroku test skončil, a krátký popis. Neposílej
+IMEI, sériová čísla, osobní oznámení ani celý výpis programu.
