@@ -8,7 +8,7 @@ mkdir -p build/focus
 target="$(cd build/focus && pwd)"
 temp="$(mktemp -d)"
 cd "$temp"
-javac --release 17 -cp "$sdk" -d . "$src/FocusActivity.java" "$src/PanelTest.java"
+javac --release 17 -cp "$sdk" -d . "$src/FocusActivity.java" "$src/PanelTest.java" "$src/CatalogPrivacyTest.java"
 d8 --min-api 34 --lib "$sdk" test/cockpit/focus/*.class
 aapt package -M "$src/AndroidManifest.xml" -I "$sdk" -F probe.apk
 aapt add probe.apk classes.dex

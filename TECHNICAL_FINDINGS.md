@@ -9,3 +9,6 @@ Nasledujúce odkazy sú na dodatočnú kontrolu, sieť blokovala živé overenie
 
 ## Android SDK Emulator
 Overené nástroje v tejto inštancii zahŕňajú platform-tools 37.0.3, emulator 37.3.10 a systémový obraz Android 15 API 35 default x86_64 revízia 2. Kontrolné súčty archívov zodpovedali metadátam SDK od Googlu. Hostiteľ neposkytuje /dev/kvm. Pri softvérovej emulácii TCG sa počas štartu opakovane reštartoval system_server. Signál sys.boot_completed môže zostať nastavený počas reštartu systémových služieb. Pred testom skontrolovať dostupnosť služieb a pripojenie emulovaného úložiska. Pre reprodukovateľné testovanie preferovať Linux s KVM. Obraz AOSP neobsahuje automobilový hostiteľ Android Auto.
+
+## Desktop Head Unit 2.1
+Balík Android SDK extras;google;auto, revízia 2.1, ponúka priame USB cez -u aj transport ADB s predvoleným portom 5277. Overené cez --help. V Linuxe bez monitora sa s SDL_VIDEODRIVER=dummy a SDL_RENDER_DRIVER=software podarilo spustiť --headless --adb=5277 s config/default_720p.ini až po pokus o spojenie. Závislosti libc++ a libc++abi boli doplnené do dočasného priečinka. AOSP obraz bez pripojeného telefónu neposkytuje server hlavnej jednotky. Na Windows spúšťač overuje konkrétny archív Google pred rozbalením, neobsahuje binárne súbory Googlu.

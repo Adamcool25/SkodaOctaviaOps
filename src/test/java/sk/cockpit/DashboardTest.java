@@ -4,6 +4,8 @@ import android.app.*;
 import android.graphics.*;
 import android.view.View;
 import android.widget.Button;
+import androidx.media3.session.MediaSession.ControllerInfo;
+import androidx.media3.session.SessionCommand;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.robolectric.*;
@@ -262,6 +264,33 @@ public class DashboardTest {
         assertFalse(Playlists.names(c).containsKey(key));
         assertFalse(Library.prefs(c).contains("preferred"));
         assertFalse(Library.prefs(c).contains("queue"));
+    }
+    private ControllerInfo browser(String name,int uid,boolean trusted){
+        return ControllerInfo.createTestOnlyControllerInfo(name,-1,uid,0,0,trusted,android.os.Bundle.EMPTY);
+    }
+    @Test public void frameworkBindDoesNotGrantCatalogAccess(){
+        var c=service.get();
+        var legacy=browser(ControllerInfo.LEGACY_CONTROLLER_PACKAGE_NAME,-1,false);
+        var session=c.onGetSession(legacy);
+        assertNotNull(session);
+        var initial=c.onConnect(session,legacy);
+        assertFalse(initial.availableSessionCommands.contains(SessionCommand.COMMAND_CODE_LIBRARY_GET_LIBRARY_ROOT));
+        assertFalse(initial.availableSessionCommands.contains(SessionCommand.COMMAND_CODE_LIBRARY_GET_CHILDREN));
+        var external=browser("example.untrusted",android.os.Process.myUid()+42,false);
+        assertFalse(c.onConnect(session,external).isAccepted);
+    }
+    @Test public void permittedBrowsersReceiveCatalogCommands(){
+        var c=service.get();
+        var session=c.getSessions().get(0);
+        int uid=android.os.Process.myUid();
+        for(var client:java.util.List.of(browser("sk.cockpit",uid,false),
+                browser("com.google.android.projection.gearhead",uid+42,false),
+                browser("example.trusted",uid+43,true))){
+            var result=c.onConnect(session,client);
+            assertTrue(result.isAccepted);
+            assertTrue(result.availableSessionCommands.contains(SessionCommand.COMMAND_CODE_LIBRARY_GET_LIBRARY_ROOT));
+            assertTrue(result.availableSessionCommands.contains(SessionCommand.COMMAND_CODE_LIBRARY_GET_CHILDREN));
+        }
     }
     @Test public void carSelectionPreservesAlbum() throws Exception {
         songs();

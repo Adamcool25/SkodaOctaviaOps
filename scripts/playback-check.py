@@ -115,6 +115,11 @@ try:
         state(codec+"-resume",3,title)
     adb("cmd","media_session","dispatch","pause")
     adb("input","keyevent","KEYCODE_WAKEUP")
+    if os.getenv("GITHUB_ACTIONS")=="true":
+        report=adb("am","instrument","-w","test.cockpit.focus/.CatalogPrivacyTest")
+        (out/"catalog-privacy.txt").write_text(report)
+        if "privacy=CATALOG_DENIED" not in report:
+            raise RuntimeError("External app catalog check "+report[:280])
 except Exception as error:
     print("::error::Playback "+str(error).replace("\n"," ")[:380])
     raise
