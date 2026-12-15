@@ -210,6 +210,33 @@ public class DashboardTest {
             assertEquals(1,Library.prefs(c).getStringSet("star",java.util.Set.of()).size());
         }
     }
+    @Test public void queueSelectionPlaysDisplayedTrack(){
+        checkQueueSelection(false);
+    }
+    @Test public void queueRejectsReplacedTrackAtSameIndex(){
+        checkQueueSelection(true);
+    }
+    private void checkQueueSelection(boolean reorder){
+        songs();
+        var c=service.get();
+        var items=Library.scan(c);
+        var player=c.getSessions().get(0).getPlayer();
+        Library.prefs(c).edit().putBoolean("intro",true).commit();
+        try(var activity=Robolectric.buildActivity(Dashboard.class).setup()){
+            player.setMediaItems(items,1,0);
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            tap(activity.get(),R.string.queue_title);
+            AlertDialog queue=ShadowAlertDialog.getLatestAlertDialog();
+            var list=queue.getListView();
+            assertEquals(1,list.getCheckedItemPosition());
+            assertEquals("A · Band",list.getItemAtPosition(0));
+            if(reorder)player.moveMediaItem(0,1);
+            list.performItemClick(null,0,list.getItemIdAtPosition(0));
+            assertFalse(queue.isShowing());
+            assertEquals(!reorder,player.getPlayWhenReady());
+            assertEquals(items.get(reorder?1:0).mediaId,player.getCurrentMediaItem().mediaId);
+        }
+    }
     @Test public void mediaControls(){
         songs();
         var player=service.get().getSessions().get(0).getPlayer();

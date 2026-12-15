@@ -16,9 +16,20 @@ jobs:
       - name: Check APK and official Windows tools without connecting a device
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Path "Test USB"
-          Copy-Item scripts/windows/Cockpit-USB.cmd "Test USB"
-          Copy-Item signed-apks/Cockpit-0.8.1.apk "Test USB"
+          $archive = "Cockpit-T20S-USB-0.8.1.zip"
+          $hash = (Get-FileHash "signed-apks/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content signed-apks/SHA256SUMS) -notcontains "$hash  $archive") { throw "Archive hash mismatch" }
+          Expand-Archive -LiteralPath "signed-apks/$archive" -DestinationPath "Test USB"
+          $files = Get-ChildItem "Test USB" -Force -Recurse
+          if ($files.Count -ne 3) { throw "Unexpected archive layout" }
+          foreach ($name in "Cockpit-USB.cmd","CTI-ME.txt") {
+            $source = (Get-Content -Raw "scripts/windows/$name").Replace("`r`n","`n")
+            $packaged = (Get-Content -Raw "Test USB/$name").Replace("`r`n","`n")
+            if ($source -cne $packaged) { throw "Packaged $name differs from source" }
+          }
+          if ((Get-FileHash "Test USB/Cockpit-0.8.1.apk").Hash -ne (Get-FileHash "signed-apks/Cockpit-0.8.1.apk").Hash) {
+            throw "Packaged APK differs from standalone APK"
+          }
           Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.8.1.apk' | Select-Object -ExpandProperty Hash)"
           & ".\Test USB\Cockpit-USB.cmd" --self-check 2>&1 | ForEach-Object { Write-Host "::notice::$_" }
           if ($LASTEXITCODE -ne 0) { throw 'Self-check failed' }
@@ -50,7 +61,7 @@ jobs:
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:test-device.exe test-device.cs
           $env:ADB = "$pwd/test-device.exe"
           $env:APK = "$pwd/Test USB/Cockpit-0.8.1.apk"
-          $calls = Get-Content scripts/windows/Cockpit-USB.cmd | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
+          $calls = Get-Content "Test USB/Cockpit-USB.cmd" | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
           if ($calls.Count -ne 2) { throw "Missing commands" }
           $env:TEST_MODEL='other'
           & cmd.exe /d /c $calls[0]
