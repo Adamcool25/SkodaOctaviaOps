@@ -81,3 +81,6 @@ Tlačidlo **Načítať ceny palív** alebo hlasový povel „Ceník Tank ONO“ 
 Ak zlyhá sieť alebo sa údaje nedajú spoľahlivo prečítať, aplikácia môže ukázať označené staršie údaje najviac 24 hodín od posledného úspešného načítania. Potom ponúkne otvorenie webu bez zobrazovania starých cien. Tlačidlo **Otvoriť cenník TANK ONO** zostáva dostupné aj bez uložených údajov.
 
 Vývojári môžu cez GitHub Actions spustiť **Live fuel sources**. Test stiahne cenník a overí vyhľadávanie pre pevný bod v Prahe. Lokálne sa spúšťa cez `COCKPIT_LIVE_FUEL=true gradle testDebugUnitTest --tests sk.cockpit.LiveFuelTest`. Bežná sada testov pracuje so vzorovými údajmi.
+
+### Test obľúbených počas prehrávania
+V úlohe Android 15 emulator vyberte `signed_upgrade`. Testovacia aplikácia kompilovaná iba pre emulátor používa Android UiAutomation na kontrolu aktuálnej skladby a srdca bez zastavenia hudby. Výsledok v artefakte `Android-15-check/live-panel.txt` má obsahovať `LIVE_FAVORITES_OK`. Táto testovacia aplikácia nie je súčasťou Cockpit APK. Úloha Windows USB helper rozbalí priamo vydaný archív a porovná obsah pred testovaním.

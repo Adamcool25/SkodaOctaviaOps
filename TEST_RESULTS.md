@@ -1,3 +1,11 @@
+# Dodatočné overenie 0.8.1
+
+- Po pridaní dvoch testov pre poradie prehrávania lokálne prešlo 53 testov bez zlyhaní a preskočených prípadov, lintDebug s 0 chybami a 2 upozorneniami a assembleRelease. Výber spustil zobrazenú skladbu. Keď sa pred potvrdením zmenilo poradie, pôvodná pozícia nespustila inú skladbu.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49643042489) rozbalil priamo Cockpit-T20S-USB-0.8.1.zip z vetvy builds. Overil kontrolný súčet archívu, jeho obsah, zhodu APK so samostatným súborom a skriptu aj návodu so zdrojmi. Prešiel test nástrojov Google, odmietnutie poškodenej kópie APK a simulovaná kontrola modelu a chybového kódu. Fyzický T20S nebol pripojený.
+
+- [Emulátor Android 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49642772335) po aktualizácii podpísanej aplikácie z 0.7.0 na 0.8.1 overil počas prehrávania pridanie 440 do obľúbených, prechod na neoznačenú 660, návrat na označenú 440 a odstránenie označenia. Pri každom kroku vyžadoval názov skladby aj tlačidlo pauzy. MediaSession potvrdila prehrávanie pred a po scenári. Test čítal aktuálne okno cez UiAutomation bez čakania na zastavenie posuvníka. Staršie neúspešné výsledky nižšie sú zachované pre porovnanie.
+- Prešla aj Jazda, pozadie, obnovenie po reštarte (9 408 ms pred reštartom, 9 430 ms pri kontrole), prerušenie a návrat zvuku, MP3, FLAC a AAC pri vypnutom displeji. Výstup zvuku emulátora bol vypnutý. Kód aplikácie a APK sa nezmenili.
+
 # 0.8.1
 
 - Lokálne testDebugUnitTest, lintDebug a assembleRelease prešli. 51 testov, 0 preskočených, 0 zlyhaní. Lint hlási 0 chýb a rovnaké 2 upozornenia ako v 0.8.0. Nový test overil obľúbené skladby pred aj po zmene skladby na pozadí a návrate na panel.

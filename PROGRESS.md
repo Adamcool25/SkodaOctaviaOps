@@ -26,3 +26,5 @@ Podpísané APK 0.6.0 je vo vetve builds. Inštalácia cez 0.5.0 na API 35 preš
 Windows a USB pre T20S. Vetva builds obsahuje Cockpit-T20S-USB.zip s overenou 0.7.0 a českým návodom. Skript scripts/windows/Cockpit-USB.cmd kontroluje otisky aj model a vyžaduje potvrdenie pred inštaláciou. Pri zmene Platform Tools aktualizovať až po overení nového archívu od Googlu. Kód z fyzického zariadenia zatiaľ chýba.
 
 0.8.1 pridáva panel CockpitPanel s režimom Jazda na telefóne a tablete. Podpísané APK, zdroje a Cockpit-T20S-USB-0.8.1.zip sú vo vetve builds. Päť snímok rozloženia v docs vzniklo z testov Robolectric. Presné výsledky sú v TEST_RESULTS.md. Fyzický T20S, S24 Ultra, DHU a Octavia stále čakajú na overenie.
+
+Dodatočné testy 0.8.1 potvrdili srdce aj pri nepretržitom prehrávaní na API 35, obe vetvy výberu zo zoznamu a rozbalenie vydaného USB balíka na Windows. 53 lokálnych testov prešlo. Kód aplikácie sa od vydania nezmenil. Neopakovať starú diagnostiku srdca pomocou zdieľaného XML. Použiť scripts/audio-focus/PanelTest.java cez emulator.yml.

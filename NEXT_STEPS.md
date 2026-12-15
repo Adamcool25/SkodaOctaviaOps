@@ -19,3 +19,5 @@ Pre verziu 0.6.0 skontrolovať na telefóne ceny dvoch pobočiek oproti originá
 Pre Windows najprv vyhodnotiť krátky kód zo skriptu Cockpit-USB.cmd. Pri USB_CHYBA preveriť kábel, ovládač a potvrdenie na tablete. Pred prípadnými ďalšími zmenami overiť, či vznikla chyba inštalácie APK alebo iba pripojenia. Nežiadať IMEI ani výpis všetkých zariadení.
 
 Pri parkovaní overiť 0.8.1 s reálnym obalom a dlhou skladbou v češtine aj slovenčine. Skontrolovať pridanie do obľúbených, výber ďalšej skladby z poradia, predpoveď, zväčšené písmo a otočenie. Pred pripojením Android Auto skúsiť obe ručné voľby režimu. Overiť vynútenú Jazdu po pripojení aj obnovenie voľby po odpojení. Skontrolovať aj prípad s otvorenou ponukou.
+
+Po overení obľúbených na emulátore je ďalším krokom porovnanie s reálnym zariadením. Pri chybe inštalácie 0.8.1 na T20S stačí krátky kód zo skriptu, bez logov alebo snímok identifikátorov. Pre fyzický test hudby zaznamenať, či po prepnutí skladby na volante zodpovedá názov a stav srdca na paneli prehrávanej skladbe.
