@@ -11,18 +11,18 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: signed-apks
-          ref: acae73954d315078ed23494859bd5ba24e84bd1c
+          ref: 11c2d8370acef5e6850c78b33e9f6d40686b37ab
           persist-credentials: false
       - name: Check APK and official Windows tools without connecting a device
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path "Test USB"
           Copy-Item scripts/windows/Cockpit-USB.cmd "Test USB"
-          Copy-Item signed-apks/Cockpit-0.8.0.apk "Test USB"
-          Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.8.0.apk' | Select-Object -ExpandProperty Hash)"
+          Copy-Item signed-apks/Cockpit-0.8.1.apk "Test USB"
+          Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.8.1.apk' | Select-Object -ExpandProperty Hash)"
           & ".\Test USB\Cockpit-USB.cmd" --self-check 2>&1 | ForEach-Object { Write-Host "::notice::$_" }
           if ($LASTEXITCODE -ne 0) { throw 'Self-check failed' }
-          Add-Content "Test USB/Cockpit-0.8.0.apk" "corrupt"
+          Add-Content "Test USB/Cockpit-0.8.1.apk" "corrupt"
           & ".\Test USB\Cockpit-USB.cmd" --self-check
           if ($LASTEXITCODE -eq 0) { throw 'Corrupt APK accepted' }
           exit 0
@@ -49,7 +49,7 @@ jobs:
           $code | Set-Content test-device.cs
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:test-device.exe test-device.cs
           $env:ADB = "$pwd/test-device.exe"
-          $env:APK = "$pwd/Test USB/Cockpit-0.8.0.apk"
+          $env:APK = "$pwd/Test USB/Cockpit-0.8.1.apk"
           $calls = Get-Content scripts/windows/Cockpit-USB.cmd | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
           if ($calls.Count -ne 2) { throw "Missing commands" }
           $env:TEST_MODEL='other'
