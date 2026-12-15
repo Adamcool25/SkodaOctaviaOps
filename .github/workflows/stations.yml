@@ -38,6 +38,6 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          curl -fsSL --max-time 120 --get https://overpass-api.de/api/interpreter --data-urlencode 'data=[out:json][timeout:90];nwr[amenity=fuel](48.45,12.05,51.10,18.90);out center;' -o overpass.json
+          curl -fsSL -w "::notice::HTTP %{response_code} %{errormsg}\n" --max-time 120 --get https://overpass.osm.jp/api/interpreter --data-urlencode 'data=[out:json][timeout:90];nwr[amenity=fuel](48.45,12.05,51.10,18.90);out center;' -o overpass.json
           python3 scripts/overpass-snapshot.py
           python3 scripts/station-snapshot.py
