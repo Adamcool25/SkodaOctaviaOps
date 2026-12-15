@@ -1,3 +1,6 @@
+# 0.8.2
+Opravené pripojenie systémového prehliadača médií ku katalógu. Služba overuje oprávnenia po identifikácii klienta pri pripojení.
+
 # 0.8.1
 Hlavný panel číta aktuálnu skladbu priamo z prehrávača v službe a po návrate obnovuje aj stav obľúbených skladieb.
 
