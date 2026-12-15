@@ -11,9 +11,9 @@ import java.util.concurrent.TimeUnit;
 
 final class Station {
     // Fixed bounding box, independent of the phone location.
-    static final String QUERY="[out:json][timeout:20][bbox:48.45,12.05,51.10,18.90];"
-        +"(nwr[brand~\"ono\",i][amenity=fuel];nwr[name~\"ono\",i][amenity=fuel];"
-        +"nwr[operator~\"ono\",i][amenity=fuel];);out center;";
+    static final String QUERY="[out:json][timeout:15][bbox:48.45,12.05,51.10,18.90];"
+        +"(nwr[brand=ONO];nwr[brand=\"Tank ONO\"];nwr[brand=\"TANK ONO\"];"
+        +"nwr[name=ONO];nwr[name=\"Tank ONO\"];nwr[name=\"TANK ONO\"];);out center;";
     final double lat,lon;
     final String name;
 
@@ -120,7 +120,12 @@ final class Station {
                     body.write(buffer,0,n);
                 }
                 String response=body.toString("UTF-8");
-                if(!response.trim().startsWith("{")) throw new IOException("Unexpected Overpass format "+org.jsoup.Jsoup.parse(response).text().substring(0,Math.min(144,org.jsoup.Jsoup.parse(response).text().length())));
+                if(!response.trim().startsWith("{")){
+                    String message=org.jsoup.Jsoup.parse(response).text();
+                    throw new IOException("Overpass "+message.substring(Math.max(0,message.length()-220)));
+                }
+                try { parse(response); }
+                catch(JSONException e){throw new IOException("Incomplete station data",e);}
                 return response;
             }
         } finally {conn.disconnect();}
