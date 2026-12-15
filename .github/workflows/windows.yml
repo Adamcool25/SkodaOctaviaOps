@@ -72,3 +72,9 @@ jobs:
           $output = & cmd.exe /d /c $calls[1]
           if ($LASTEXITCODE -ne 1 -or "$output" -ne 'KOD INSTALL_FAILED_INSUFFICIENT_STORAGE') { throw "Unexpected output $output" }
           exit 0
+      - name: Verify the official Desktop Head Unit USB option without opening a connection
+        shell: pwsh
+        run: |
+          $result = & ".\scripts\dhu\Cockpit-DHU.cmd" --self-check
+          if ($LASTEXITCODE -ne 0 -or $result -notcontains 'DHU_USB_SUPPORTED') { throw "DHU check failed $result" }
+          Write-Host "::notice::Verified Google DHU 2.1 Windows archive and USB option"
