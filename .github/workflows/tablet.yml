@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: builds
+          ref: 9200f2dbd7f28505b3a41c1e580fd9f52a022abe
           path: signed-apks
           persist-credentials: false
       - uses: actions/setup-java@v5
