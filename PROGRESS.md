@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.5.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.6.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -13,6 +13,8 @@ V novej inštancii postupovať podľa README alebo workflow. Dočasné cesty nep
 
 Verzia 0.4.0 pridáva TANK ONO. Spravovaný telefón nie je dostupný z izolovanej siete cloudu. IT_REVIEW.md obsahuje žiadosť o schválený test bez deaktivácie firemných pravidiel.
 
-0.5.0 má priamy prehľad cien s označenou zálohou. Živý web čaká na prístup, v cloude nie je pripojené zariadenie. Pre schválený test použiť podklady IT_REVIEW.md. Aktualizované APK a zdroje zostávajú v /workspace.
+0.5.0 má priamy prehľad cien s označenou zálohou. V cloude nie je pripojené zariadenie. Pre schválený test použiť podklady IT_REVIEW.md. Aktualizované APK a zdroje zostávajú v /workspace.
 
 Na GitHub Actions s KVM prešla čistá inštalácia vývojovej zostavy aj aktualizácia podpísaných APK 0.4.0 → 0.5.0. Rozsah kontrol a odkazy sú v TEST_RESULTS.md.
+
+0.6.0 používa vlastný zoznam 47 staníc z verejných mapových odkazov prevádzkovateľa a presné zhody s korunovým cenníkom. Testy a hash sú v TEST_RESULTS.md. Pri obnove spustiť Review station links, skontrolovať výstup a porovnať s assets/stations.csv. Vzdialenosti zodpovedajú približným polohám. Živý test je oddelený od bežných testov.

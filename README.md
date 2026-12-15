@@ -1,11 +1,11 @@
-# Škoda AI Cockpit · 0.5.0
+# Škoda AI Cockpit · 0.6.0
 
-[Stiahnuť APK 0.5.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.5.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
+[Stiahnuť APK 0.6.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.6.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
 
 Osobná skúšobná verzia pre Android 10 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
 ## Inštalácia
-1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.5.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
+1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.6.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
 2. Otvorte aplikáciu a povoľte prístup k hudbe. Do Music skopírujte aspoň dve lokálne nahrávky. Stiahnuté skladby chránené Spotify nie sú samostatné hudobné súbory. V knižnici vyberte album, interpreta, priečinok alebo skladbu. MP3, AAC a FLAC závisia aj od kodeku. Obal sa zobrazí pri dostupnej miniatúre.
 3. Počas prehrávania pridajte skladbu do Obľúbených alebo Môjho mixu. Nastavenia → Ďalšie umožňujú zvoliť playlist pri prvom stlačení ▶ v prázdnom prehrávači, vzhľad, adresu domova a zdieľať diagnostický súhrn.
 4. Pripojte telefón k Android Auto. Medzi médiami hľadajte Škoda AI Cockpit. Ak chýba, skontrolujte prispôsobenie spúšťača. Android Auto môže APK mimo Play skryť. Pre vývojársky test médií podľa dostupnosti otvorte nastavenia Android Auto, opakovane klepnite na verziu, potvrďte vývojársky režim a v jeho ponuke skontrolujte Neznáme zdroje. Povoľujte iba na kontrolovaný test dôveryhodného APK. Táto voľba je oddelená od inštalácie v telefóne. Bezpečnostné obmedzenia jazdy ponechajte aktívne.
@@ -51,11 +51,13 @@ ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.5.0.
 Na telefóne pri parkovaní otvorte **TANK ONO · ceny a stanice**. Použiť môžete aj hlasové povely „Ceník Tank ONO“ a „Kde je nejbližší Tank ONO?“. Modul nie je položkou v hudobnom katalógu Android Auto.
 
 - Cenník otvára [stránku prevádzkovateľa](https://www.tank-ono.cz/cz/index.php?page=cenik) cez zabudované webové zobrazenie bez JavaScriptu a bez lokálnej cache stránok. Aktuálnosť a platnosť pre konkrétnu pobočku overte na webe. Ak sa rozloženie alebo adresa zmení, otvorte oficiálny web a zvoľte Ceník. Modul nepriraďuje celoštátnu cenu najbližšej pobočke.
-- Tlačidlo pre najbližšiu stanicu používa približnú polohu. Z verejného Overpass API načíta body a stredy plôch z pevného obdĺžnika okolo Česka. Výpočet troch najbližších výsledkov podľa vzdušnej vzdialenosti prebieha v telefóne. Klepnutím na výsledok otvoríte cieľ trasy v Mapách Google. Pri zamietnutí polohy môžete otvoriť mapové vyhľadávanie.
-- Zoznam staníc sa ukladá na 24 hodín. Ak sa obnovenie nepodarí, staršie dáta sú označené časom stiahnutia. Mapa môže byť neúplná. Zdroj [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
-- [Snímka českého rozhrania](docs/fuel.png) pochádza z Robolectric. Prístup na živé zdroje v tomto cloude bol zablokovaný, preto treba overiť odkaz cenníka a skutočné výsledky priamo v telefóne.
+- **Nájsť najbližšiu stanicu** použije približnú polohu. Aplikácia v telefóne zoradí 47 staníc podľa vzdušnej vzdialenosti a zobrazí prvé tri. Klepnutím na stanicu otvoríte trasu v Mapách Google. Pri zamietnutí polohy môžete otvoriť mapové vyhľadávanie.
+- Súradnice pochádzajú z odkazov na mapy v oficiálnom zozname TANK ONO z 15. 12. 2026. Stred mapy sa môže líšiť od skutočného vjazdu. Zoradenie funguje bez pripojenia, pokiaľ Android poskytne polohu. Nové stanice vyžadujú aktualizáciu zoznamu. Pri chybe súboru je zálohou Overpass s pevnou oblasťou Česka a 24-hodinovým ukladaním dát [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Snímka českého rozhrania](docs/fuel.png) pochádza z Robolectric. Pri nedostupnosti mapových dát môžete otvoriť [oficiálny zoznam staníc](https://www.tank-ono.cz/cz/index.php?page=pumpy).
 
-### Prehľad cien od verzie 0.5.0
-Tlačidlo **Načítať ceny palív** alebo hlasový povel „Ceník Tank ONO“ skúsi na oficiálnej stránke nájsť odkaz na cenník a načítať jeho tabuľky. Zobrazuje iba rozpoznané palivá v Kč/l. Podmienkou sú aspoň dva rozpoznané produkty. Čas na karte je čas načítania, nie dátum platnosti cien. Pre konkrétnu pobočku overte cenu priamo na stanici.
+### Ceny podľa stanice od verzie 0.6.0
+Tlačidlo **Načítať ceny palív** alebo hlasový povel „Ceník Tank ONO“ otvorí prehľad. Po načítaní klepnite na **Vybrať stanicu** a zvoľte pobočku. Zobrazí sa dátum platnosti z webu aj čas stiahnutia. Aplikácia spracúva známe ikony palív v korunovej tabuľke. Vynechá chýbajúce ceny a neznáme produkty. Ak ste použili aj vyhľadanie najbližšej stanice, pri presnej zhode názvu sa zobrazí jej cenník automaticky. Inú pobočku môžete vybrať ručne.
 
-Ak zlyhá sieť alebo sa údaje nedajú spoľahlivo prečítať, aplikácia môže ukázať označené staršie údaje najviac 24 hodín od posledného úspešného načítania. Potom ponúkne otvorenie webu bez zobrazovania starých cien. Tlačidlo **Otvoriť cenník TANK ONO** zostáva dostupné aj bez uložených údajov. Priame načítanie sa zatiaľ overilo len na vzorových dátach. Aktuálna štruktúra webu a skutočné ceny čakajú na overenie.
+Ak zlyhá sieť alebo sa údaje nedajú spoľahlivo prečítať, aplikácia môže ukázať označené staršie údaje najviac 24 hodín od posledného úspešného načítania. Potom ponúkne otvorenie webu bez zobrazovania starých cien. Tlačidlo **Otvoriť cenník TANK ONO** zostáva dostupné aj bez uložených údajov.
+
+Vývojári môžu cez GitHub Actions spustiť **Live fuel sources**. Test stiahne cenník a overí vyhľadávanie pre pevný bod v Prahe. Lokálne sa spúšťa cez `COCKPIT_LIVE_FUEL=true gradle testDebugUnitTest --tests sk.cockpit.LiveFuelTest`. Bežná sada testov pracuje so vzorovými údajmi.

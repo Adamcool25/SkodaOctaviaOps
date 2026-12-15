@@ -1,3 +1,8 @@
+# 0.6.0
+Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 42 testov, 0 preskočených, 0 zlyhaní. Lint 0 chýb a 3 upozornenia. Overená práca so zálohou, vynechanie chýbajúcich cien, odlíšenie CZK od EUR a poradie staníc pre Prahu a Brno. APK v3 s pôvodným certifikátom, versionCode 6 a zipalign v poriadku. SHA-256 e524ed219830d4bfb4d116a8aa3826ff9ae047aa8ff0aa172a6dc01da18d77f8.
+
+[Živý test](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49505669633) 15. 12. 2026 načítal 47 pobočiek s platnosťou cien od 14. 12. 2026. Všetkých 47 názvov zo súboru malo presnú zhodu v cenníku. Pre testovací bod 50.08, 14.43 vyšla ČS Praha - Štěrboholy. Polohy sú približné stredy mapových odkazov prevádzkovateľa. Presnosť vjazdov, dostupnosť služieb na S24 Ultra a skutočná jazda neboli overené. Overpass vracal chyby, test preto používa zabudovaný zoznam.
+
 # Android 15 na GitHub Actions
 
 [Čistá inštalácia vývojovej zostavy](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49500151564) prešla na API 35 s KVM. MediaStore evidoval obe syntetické MP3 ako hudbu. Po reštarte aplikácie kontrola potvrdila aktívnu obrazovku a mediálnu reláciu sk.cockpit. Test neoveruje prehrávanie zvuku, playlisty, Android Auto ani fyzický telefón.

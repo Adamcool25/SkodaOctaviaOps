@@ -1,3 +1,6 @@
+# 0.6.0
+Ceny pre jednotlivé pobočky TANK ONO, dátum platnosti, rozlíšenie CZK a EUR, nezávislé načítanie cien a staníc, odkaz na oficiálny zoznam a ručný živý test na GitHube.
+
 # 0.5.0
 Prehľad cien v Kč/l priamo na karte TANK ONO. Rozpoznávanie odkazu, kontrola jednotiek a konfliktov a označené záložné hodnoty do 24 hodín. VersionCode 5.
 
