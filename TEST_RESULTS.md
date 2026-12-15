@@ -1,3 +1,9 @@
+# Android 15 na GitHub Actions
+
+[Čistá inštalácia vývojovej zostavy](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49500151564) prešla na API 35 s KVM. MediaStore evidoval obe syntetické MP3 ako hudbu. Po reštarte aplikácie kontrola potvrdila aktívnu obrazovku a mediálnu reláciu sk.cockpit. Test neoveruje prehrávanie zvuku, playlisty, Android Auto ani fyzický telefón.
+
+[Aktualizácia podpísaných APK](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49500803154) prešla na API 35. Kontrolné súčty sedeli. Android hlásil pred aktualizáciou 0.4.0 a po nej 0.5.0. Oprávnenie READ_MEDIA_AUDIO zostalo udelené. Po spustení bola obrazovka aplikácie aktívna a systém evidoval mediálnu reláciu.
+
 # 0.5.0
 Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 38 testov, 0 preskočených, 0 zlyhaní. Šesť testov navyše overilo dve orientácie cenových tabuliek, odkazy, jednotky, konflikty, vek uložených údajov a chybné hodnoty. Iba vzorové dáta. Živé ceny neboli dostupné. Lint 0 chýb a 3 upozornenia. Podpis APK v3 overený, rovnaký certifikát, versionCode 5, zipalign prešiel. SHA-256 APK ba1737e62b71223479160af3f98d3843130dfe7063bf1a9ab1698f3ff7b8a927.
 
