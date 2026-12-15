@@ -1,9 +1,15 @@
 name: Refresh offline stations
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      geofabrik:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   extract:
+    if: inputs.geofabrik
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -24,3 +30,14 @@ jobs:
         with:
           name: stations
           path: stations.csv
+  overpass:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          curl -fsSL --max-time 120 --get https://overpass-api.de/api/interpreter --data-urlencode 'data=[out:json][timeout:90];nwr[amenity=fuel](48.45,12.05,51.10,18.90);out center;' -o overpass.json
+          python3 scripts/overpass-snapshot.py
+          python3 scripts/station-snapshot.py
