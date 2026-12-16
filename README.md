@@ -55,9 +55,9 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 **Hudba po odpojení** · Hotovo
 
-Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
+Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha.
 
-Verze 0.15.0 prošla 111 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.15.0 prošla 114 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 
