@@ -34,3 +34,6 @@ Dodatočné testy 0.8.1 potvrdili srdce aj pri nepretržitom prehrávaní na API
 0.8.3 zruší plánovanú obnovu po otvorení ChatGPT z Cockpitu a vypína časovače prehrávania v pauze. Prešlo 61 lokálnych testov, inštalácie, Windows aj skúška podpísanej aktualizácie a prehrávania. Archívy 0.8.3 sú na builds. Pri ďalšom overení uprednostniť fyzický test podľa NEXT_STEPS.md. Nevyvodzovať úsporu batérie bez merania na telefóne.
 
 Český web je na https://adamcool25.github.io/SkodaOctaviaOps/ a návod pre Android Auto v sekcii #auto. GitHub Pages číta koreň gh-pages. Zdroje sú v scripts/site a site/status.json. Pri otvorení web načíta posledný stav z main, pri výpadku zobrazí vloženú kópiu. Stav úloh je ručne udržiavaný. Zmeny v kóde webu nasadiť cez scripts/site/publish.sh po pushnutí main.
+
+Web #work zobrazuje tri plánované verzie a kritériá pre 1.0. Sekcia #tablet vysvetľuje použitie T20S. Prešli build.py --check a lokálny Chromium test pri šírkach 320, 390, 768 a 1280 px vrátane filtra histórie, rozbalenia plánu a navigácie. Fyzické zariadenia zostávajú neoverené.
+Gradle offline testDebugUnitTest lintDebug assembleRelease prešlo (4 úlohy vykonané, 73 aktuálnych).

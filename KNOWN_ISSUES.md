@@ -7,3 +7,4 @@
 - Počasie používa prvú zhodu mesta, približná poloha je jednorazová. Chýbajú overené výstrahy, predpoveď na trase a projekcia počasia. Živé údaje pre Prahu a Bratislavu boli dostupné pri teste GitHub Actions. Pred distribúciou overiť licencie, podmienky a aktuálne pravidlá.
 - TANK ONO vyžaduje web dostupný pri stiahnutí. Zmena ikon alebo formátu tabuľky môže znemožniť načítanie niektorých palív. Cenník je v Kč/l a nepokrýva balený tovar. Aplikácia nerozhoduje, či je pumpa otvorená. Vzdialenosť je vzdušnou čiarou. Súradnice mapových odkazov sú orientačné, zoznam je súčasťou APK. Pri poškodení súboru môže zlyhať aj sieťová záloha Overpass.
 - Web zobrazuje stav zverejnený v repozitári, nečíta súkromné konverzácie ani živú činnosť agenta. Samotný web sa nedá spustiť ako prehrávač Android Auto.
+- Android Auto vyžaduje kompatibilný telefón. T20S môže po úspešnej inštalácii slúžiť ako samostatný prehrávač. Bluetooth zvuk v aute zatiaľ nebol overený.

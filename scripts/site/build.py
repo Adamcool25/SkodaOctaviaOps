@@ -11,6 +11,14 @@ if versions != re.findall(r'^# (\d+\.\d+\.\d+)', (root/'CHANGELOG.md').read_text
     sys.exit('Synchronize site/status.json with CHANGELOG.md')
 if len(versions)!=len(set(versions)) or data['tested'] not in versions:
     sys.exit('Invalid version history')
+planned = [item['version'] for item in data['roadmap']]
+def semver(v):
+    return tuple(map(int,v.split('.')))
+if not planned or any(not re.fullmatch(r'\d+\.\d+\.\d+',v) for v in planned):
+    sys.exit('Use a version number for each planned release')
+sequence = [semver(versions[0]), *map(semver,planned)]
+if sequence != sorted(set(sequence)):
+    sys.exit('Planned versions must follow the latest release in ascending order')
 repo = 'https://github.com/Adamcool25/SkodaOctaviaOps'
 raw = repo + '/raw/refs/heads/builds/'
 def stamp(iso):
@@ -32,7 +40,12 @@ latest=versions[0]
 rows=[f'# Škoda AI Cockpit · {latest}',data['releases'][0][2],
       '[Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)',
       f'[**Stáhnout APK**]({raw}Cockpit-{latest}.apk)　·　[Interaktivní web ke stažení]({repo}/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)',
-      f'## Na čem pracuji',f'Stav k {stamp(data["updated"])}']
+      '## Plán dalších verzí']
+for item in data['roadmap']:
+    rows.extend([f"### {item['version']} · {item['title']} ({item['stage']})",
+                 item['summary'], '\n'.join('- '+feature for feature in item['features']),item['check']])
+rows.extend([data['milestone']+' Pořadí i obsah verzí se mohou změnit.',
+             '## Na čem pracuji',f'Stav k {stamp(data["updated"])}'])
 for status,title,body,*action in data['tasks']:
     line=f'**{title}** · {status}\n\n{body}'
     if action: line+=f' [{action[1]}]({raw}{action[0]})'
