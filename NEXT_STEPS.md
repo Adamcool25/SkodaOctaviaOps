@@ -43,3 +43,6 @@ Pri parkovaní overiť na S24 Ultra hlasové modely češtiny aj slovenčiny. V 
 
 ## Hudba 0.12.0
 Overiť posledné albumy a playlisty na S24 Ultra a v katalógu Android Auto. Pri parkovaní presunúť tretiu skladbu na druhú pozíciu, uložiť playlist a overiť poradie po reštarte. Porovnať pri nízkej hlasitosti rovnakú nahrávku bez značky a so značkou −6 dB, vypnúť ReplayGain a skontrolovať úroveň po hovore.
+
+## Skúška 0.13.0
+V nastaveniach pri parkovaní vytvoriť druhý profil, zmeniť jazyk a náhodné prehrávanie, vrátiť pôvodný profil a porovnať nastavenia. Skúsiť začiatok a koniec noci cez aktuálnu minútu. Podľa scripts/dhu/CTI-ME.txt vyskúšať W so spárovaným počítačom. Zobrazenie hudobného katalógu v Octavii už doložené, ostáva overiť zvuk, ovládanie a obnovu prehrávania. Nezverejňovať osobné snímky.

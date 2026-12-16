@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.12.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.13.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -60,3 +60,7 @@ Doplnené brief, offline, alias a chat. Spolu 12 zo 17 schválených, zostáva r
 Implementované recent, queue a volume. Spolu 15 zo 17 schválených, zostáva night a profiles. História obsahuje maximálne 12 albumov a playlistov. Ručne zmenené poradie sa uloží oddelene od pôvodného playlistu. ReplayGain je voliteľný a iba znižuje hlasitosť. Stále chýba overenie na S24 Ultra a v skutočnej Octavii IV. Pred ďalšou implementáciou skontrolovať GitHub Issues a chat.
 
 Aktualizácia podľa fotografií z Octavie IV potvrdzuje zobrazenie katalógu Android Auto. Nové rozhodnutia vlastníka v Issues 1 a 2 dopĺňajú wifi, usb, backup, check, litres, book a layout. Celkom 24 schválených, samostatný návrh tablet zamietnutý.
+
+## 0.13.0
+Pridané night a profiles. Implementovaných 17 z aktuálnych 24 schválených. Ďalšie podľa Issues 1 a 2 sú wifi, usb, backup, check, litres, book, layout. Tablet ako vlastný panel zamietnutý. Pri litres ide o predpokladanú sumu v Kč za zadané litre pri cene za liter. Kontrolovať spoločnú cenu TANK ONO a individuálne výnimky. Znovu skontrolovať GitHub Issues a chat pred implementáciou.
+Spúšťač Google DHU vo Windows podporuje W cez spárované ADB a U cez USB. Priamo v cloude chýba pripojený telefón, výsledné zobrazenie DHU zatiaľ neoverené. Octavia zobrazila katalóg v režime MBS. Neprenáša sa úvodná aktivita Dashboard.
