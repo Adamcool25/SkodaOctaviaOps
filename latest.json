@@ -1,7 +1,7 @@
 {
-  "version": "0.8.4",
-  "code": 12,
-  "sha256": "22eca6d9137781ec560768ed81889620b31c6243edcbc3d55f3b54669cb7e87d",
-  "sk": "V nastaveniach pribudla kontrola aktualizácií s prehľadom zmien. Cockpit pred odovzdaním APK Androidu overí SHA-256, podpis, balíček aj verziu. Počas projekcie Android Auto a v režime Jazda sa aktualizácia nedá spustiť.",
-  "cs": "V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.\nCockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná."
+  "version": "0.9.0",
+  "code": 13,
+  "sha256": "9c68d687e8552aa8553a6d2a4928952e0e836d01f1493d6daa4e6fa9f2ee1a77",
+  "sk": "TANK ONO si pamätá palivo aj obľúbené stanice. Spoločná cena sa zobrazuje raz, výnimky pri pobočkách. V ďalších nastaveniach si vyberte Google Maps, Waze alebo Mapy.com pre cestu domov a k stanici.",
+  "cs": "TANK ONO si pamatuje palivo i oblíbené stanice. Společnou cenu uvidíš jednou, výjimky přímo u poboček.\nV Nastavení → Další → Navigace vybereš Google Maps, Waze nebo Mapy.com pro cestu domů i k čerpací stanici."
 }
