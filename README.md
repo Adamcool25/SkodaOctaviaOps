@@ -1,34 +1,25 @@
-# Škoda AI Cockpit · 0.14.0
+# Škoda AI Cockpit · 0.15.0
 
-Příprava na cestu a instalace
+Cena tankování, audioknihy a karty
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.14.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.15.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
 ## Návrhy dalších verzí
 
-### 0.15.0 · Tankování, audioknihy a panel (Schváleno)
-
-Cena tankování podle počtu litrů, pozice v audioknihách a vlastní pořadí karet telefonu.
-
-- Například 40 litrů při ceně 35 Kč/l stojí 1 400 Kč.
-- U audioknih přidat návrat o 15 sekund.
-
-Ověřit výpočty a návrat do dlouhé nahrávky.
-
 ### 1.0.0 · Ověření v Octavii IV (Čeká na test)
 
-Zkontrolovat přehrávání na Galaxy S24 Ultra a v zaparkovaném autě.
+Hudba v Octavii hrála. Další zkoušky proběhnou se zaparkovaným autem.
 
-- Prověřit Android Auto, ovládání z volantu a hlasitost.
+- Prověřit ovládání z volantu a hlasitost při přerušení.
 - Změřit výdrž a ověřit návrat k hudbě po odpojení.
 
 Výsledky z emulátoru doplnit měřením na skutečném zařízení.
 
-Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie. Pořadí i obsah verzí se mohou změnit.
+Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Hudba v autě hrála. Zbývá ověřit ovládání z volantu, návrat hudby po připojení a výdrž baterie. Pořadí i obsah verzí se mohou změnit.
 
 ## Na čem pracuji
 
@@ -36,23 +27,27 @@ Stav k 16. 12. 2026
 
 **Průvodce pro Windows** · Čeká na test
 
-Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A. [Stáhnout průvodce Wi-Fi a USB](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-Connect-0.14.0.zip)
+Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A. [Stáhnout průvodce Wi-Fi a USB](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-Connect-0.15.0.zip)
 
-**21 z 24 schválených funkcí** · Hotovo
+**24 z 24 schválených funkcí v aplikaci a nástrojích** · Hotovo
 
-Nově můžeš přenést nastavení, prověřit hudbu před cestou a instalovat přes Wi-Fi nebo USB. Zbývají audioknihy, řazení karet a výpočet ceny za natankované litry.
+Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje.
 
 **Aktualizace na Galaxy S24 Ultra** · Čeká na test
 
-Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.14.0.zip)
+Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.15.0.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 
-Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.14.0.zip)
+Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.15.0.zip)
 
-**Android Auto v Octavii IV** · Čeká na test
+**Přehrávání v Octavii IV** · Hotovo
 
-Hudební katalog se v Octavii zobrazil. Zbývá ověřit zvuk, volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
+V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Číslo testované verze není známé.
+
+**Volant a návrat hudby** · Čeká na test
+
+V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
 
 **Přehled vývoje a návod do auta** · Hotovo
 
@@ -62,11 +57,20 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
 
-Verze 0.14.0 prošla 104 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.15.0 prošla 111 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 
-<details open><summary><b>0.14.0 · Příprava na cestu a instalace</b>  —  16. 12. 2026</summary>
+<details open><summary><b>0.15.0 · Cena tankování, audioknihy a karty</b>  —  16. 12. 2026</summary>
+
+- V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.
+- Ve frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.15.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.15.0.zip)
+
+</details>
+
+<details><summary><b>0.14.0 · Příprava na cestu a instalace</b>  —  16. 12. 2026</summary>
 
 - V Nastavení → Další otevři Před připojením nebo Záloha předvoleb. Ověříš hudbu a přehrávač nebo přeneseš nastavení bez adres.
 - Průvodce pro Windows pomůže s párováním přes Wi-Fi i kontrolou USB. Před instalací ověří soubory a nechá tě potvrdit model zařízení.

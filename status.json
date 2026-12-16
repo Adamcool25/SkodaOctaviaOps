@@ -1,32 +1,28 @@
 {
   "updated":"2026-12-16",
-  "tests":104,
-  "tested":"0.14.0",
+  "tests":111,
+  "tested":"0.15.0",
   "roadmap":[
     {
-      "version":"0.15.0","stage":"Schváleno","title":"Tankování, audioknihy a panel",
-      "summary":"Cena tankování podle počtu litrů, pozice v audioknihách a vlastní pořadí karet telefonu.",
-      "features":["Například 40 litrů při ceně 35 Kč/l stojí 1 400 Kč.","U audioknih přidat návrat o 15 sekund."],
-      "check":"Ověřit výpočty a návrat do dlouhé nahrávky."
-    },
-    {
       "version":"1.0.0","stage":"Čeká na test","title":"Ověření v Octavii IV",
-      "summary":"Zkontrolovat přehrávání na Galaxy S24 Ultra a v zaparkovaném autě.",
-      "features":["Prověřit Android Auto, ovládání z volantu a hlasitost.","Změřit výdrž a ověřit návrat k hudbě po odpojení."],
+      "summary":"Hudba v Octavii hrála. Další zkoušky proběhnou se zaparkovaným autem.",
+      "features":["Prověřit ovládání z volantu a hlasitost při přerušení.","Změřit výdrž a ověřit návrat k hudbě po odpojení."],
       "check":"Výsledky z emulátoru doplnit měřením na skutečném zařízení."
     }
   ],
-  "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
+  "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Hudba v autě hrála. Zbývá ověřit ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.14.0.zip","Stáhnout průvodce Wi-Fi a USB"],
-    ["Hotovo","21 z 24 schválených funkcí","Nově můžeš přenést nastavení, prověřit hudbu před cestou a instalovat přes Wi-Fi nebo USB. Zbývají audioknihy, řazení karet a výpočet ceny za natankované litry."],
-    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.14.0.zip","Stáhnout pro Galaxy S24 Ultra"],
-    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.14.0.zip","Instalátor pro Windows"],
-    ["Čeká na test","Android Auto v Octavii IV","Hudební katalog se v Octavii zobrazil. Zbývá ověřit zvuk, volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
+    ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.15.0.zip","Stáhnout průvodce Wi-Fi a USB"],
+    ["Hotovo","24 z 24 schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.15.0.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.15.0.zip","Instalátor pro Windows"],
+    ["Hotovo","Přehrávání v Octavii IV","V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Číslo testované verze není známé."],
+    ["Čeká na test","Volant a návrat hudby","V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],
   "releases":[
+    ["0.15.0","2026-12-16","Cena tankování, audioknihy a karty","V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.","Ve frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog."],
     ["0.14.0","2026-12-16","Příprava na cestu a instalace","V Nastavení → Další otevři Před připojením nebo Záloha předvoleb. Ověříš hudbu a přehrávač nebo přeneseš nastavení bez adres.","Průvodce pro Windows pomůže s párováním přes Wi-Fi i kontrolou USB. Před instalací ověří soubory a nechá tě potvrdit model zařízení."],
     ["0.13.0","2026-12-16","Profily řidičů a automatická noc","V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.","Hudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB."],
     ["0.12.0","2026-12-16","Hudba a fronta","Naposledy hraná alba a playlisty najdeš v katalogu na telefonu i v Android Auto. Při parkování otevři frontu, přesuň další skladby nebo ulož pořadí jako nový playlist.","V Nastavení můžeš zapnout ReplayGain. U skladeb s podporovanou značkou ztlumí hlasitější nahrávky. Hlasitost telefonu zůstane stejná."],
