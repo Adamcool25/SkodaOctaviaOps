@@ -1,6 +1,6 @@
 const features=FEATURES_HERE, draftKey='SkodaOctaviaOps.review.1';
 const choice=new Map(), draft=new Map();
-let published=new Map(), category='Vše', local=true;
+let published=chatDecisions(), category='Vše', local=true;
 try{
  const saved=JSON.parse(localStorage.getItem(draftKey)||'{}');
  for(const [id] of features){
@@ -46,7 +46,7 @@ function stats(){
   const note=a.querySelector('textarea');
   if(note.value!==item.note)note.value=item.note;
   a.querySelector('summary').textContent=item.note?'Upravit poznámku':'＋ Poznámka';
-  a.querySelector('small').textContent=draft.has(id)?'Rozpracováno':published.has(id)?'GitHub #'+published.get(id).number:'';
+  a.querySelector('small').textContent=draft.has(id)?'Rozpracováno':published.has(id)?(published.get(id).number?'GitHub #'+published.get(id).number:'Potvrzeno v chatu'):'';
  }
  for(const b of el('groups').children)b.setAttribute('aria-pressed',String(b.textContent===category));
  el('score').textContent='Schváleno '+counts[1]+'  ·  Zamítnuto '+counts[2]+'  ·  Později '+counts[0];
@@ -90,9 +90,9 @@ async function syncReview(){
    issues.push(...batch);
    if(batch.length<100)break;
   }
-  published=readDecisions(issues,features);
+  published=new Map([...chatDecisions(),...readDecisions(issues,features)]);
   for(const [id,item] of published)if(draft.has(id)&&equal(draft.get(id),item))draft.delete(id);
-  el('remote').textContent='Načteno z GitHubu · '+published.size+' z '+features.length;
+  el('remote').textContent='Potvrzeno v chatu a na GitHubu · '+published.size+' z '+features.length;
   el('result').textContent='';
   stats();
  }catch{el('remote').textContent='GitHub se nepodařilo načíst. Před předáním zkus načíst znovu.'}

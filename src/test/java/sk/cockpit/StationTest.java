@@ -102,4 +102,24 @@ public class StationTest {
             assertEquals("Otevřít ceník TANK ONO",activity.getString(R.string.prices));
         }
     }
+    @Test public void navigationKeepsAddressesInOneParameter(){
+        String target="Česká 10 & x=1";
+        assertEquals(target,Navigation.destination(1,target,false).getData().getQueryParameter("q"));
+        assertEquals("com.waze",Navigation.destination(1,target,false).getPackage());
+        assertEquals("cz.seznam.mapy",Navigation.destination(2,target,false).getPackage());
+        assertEquals("50.0,14.4",Navigation.destination(1,"50.0,14.4",true).getData().getQueryParameter("ll"));
+        assertEquals("google.navigation",Navigation.destination(0,target,false).getScheme());
+    }
+    @Test public void selectedFuelAndFavoriteCountSurviveReopen(){
+        var app=RuntimeEnvironment.getApplication();
+        Library.prefs(app).edit().putString("onoProduct","LPG").putStringSet("onoStars",java.util.Set.of("Praha")).commit();
+        try(var controller=Robolectric.buildActivity(FuelActivity.class).setup()){
+            var root=controller.get().getWindow().getDecorView();
+            var matches=new java.util.ArrayList<android.view.View>();
+            root.findViewsWithText(matches,"LPG",1);
+            root.findViewsWithText(matches,"★",1);
+            assertEquals(2,matches.size());
+            assertTrue(((android.widget.Button)matches.get(1)).getText().toString().endsWith("1"));
+        }
+    }
 }

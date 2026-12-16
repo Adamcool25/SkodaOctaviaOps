@@ -488,8 +488,7 @@ public final class Dashboard extends ComponentActivity {
             case "home":
                 String target=prefs.getString("home","");
                 if(target.isEmpty()){ notice(getString(R.string.home_prompt)); break; }
-                try{ startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("google.navigation:q="+Uri.encode(target)))); }
-                catch(ActivityNotFoundException e){ notice(getString(R.string.nav)); }
+                Navigation.open(this,target,false);
                 break;
             default: if(cmd.startsWith("find:")) search(cmd.substring(5),true); else notice(getString(R.string.unknown));
         }
@@ -632,7 +631,12 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language)},(d,i)->{
+        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace")},(d,i)->{
+            if(i==10)dialog().setTitle(tr("Navigácia","Navigace"))
+                .setSingleChoiceItems(Navigation.APPS,prefs.getInt("navigation",0),(a,n)->{
+                    prefs.edit().putInt("navigation",n).apply();
+                    a.dismiss();
+                }).show();
             if(i==0) dialog().setItems(new String[]{"Noc",getString(R.string.day),"Systém"},(a,n)->{prefs.edit().putString("theme",themes[n]).apply(); recreate();}).show();
             if(i==1) input("Adresa domova",prefs.getString("home",""),s->prefs.edit().putString("home",s).apply());
             if(i==2) startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,

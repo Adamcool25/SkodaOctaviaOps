@@ -1,5 +1,10 @@
 // The same reader runs in the published page and in the project workspace.
 const decisionTitle='Cockpit • Rozhodnutí o funkcích v1';
+// Explicit owner choices confirmed in chat before the first GitHub ballot.
+const approvedInChat='stations fuel prices maps route alerts parking trip brief offline alias chat recent queue volume night profiles'.split(' ');
+function chatDecisions(){
+ return new Map(approvedInChat.map(id=>[id,{vote:'schválit',note:'',number:0}]));
+}
 const ownerId=278331107;
 const votes=['později','schválit','zamítnout'];
 function readDecisions(issues,features){
@@ -20,4 +25,4 @@ function readDecisions(issues,features){
  }
  return latest;
 }
-if(typeof module!=='undefined')module.exports={readDecisions,decisionTitle,ownerId};
+if(typeof module!=='undefined')module.exports={chatDecisions,readDecisions,decisionTitle,ownerId};

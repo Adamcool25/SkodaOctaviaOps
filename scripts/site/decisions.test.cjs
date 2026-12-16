@@ -17,3 +17,8 @@ const latest=readDecisions(issues,features);
 assert.equal(latest.size,2);
 assert.equal(latest.get('wifi').vote,'zamítnout');
 assert.equal(latest.get('usb').note,'Doplnit popis');
+const chat=require('./decisions.js').chatDecisions();
+assert.equal(chat.size,17);
+assert.ok([...chat.keys()].every(id=>features.some(f=>f[0]===id)));
+assert.equal(chat.get('prices').vote,'schválit');
+assert.equal(new Map([...chat,...readDecisions([item(10,[['prices','zamítnout','']])],features)]).get('prices').vote,'zamítnout');

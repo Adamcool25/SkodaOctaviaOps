@@ -1,3 +1,6 @@
+# 0.9.0
+TANK ONO si pamätá palivo aj obľúbené stanice. Spoločná cena sa zobrazuje raz, výnimky pri pobočkách. V ďalších nastaveniach si vyberte Google Maps, Waze alebo Mapy.com pre cestu domov a k stanici.
+
 # 0.8.4
 V nastaveniach pribudla kontrola aktualizácií s prehľadom zmien. Cockpit pred odovzdaním APK Androidu overí SHA-256, podpis, balíček aj verziu. Počas projekcie Android Auto a v režime Jazda sa aktualizácia nedá spustiť.
 

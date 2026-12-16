@@ -5,7 +5,7 @@
  ["check","Instalace","Kontrola před připojením k autu","Ověřit přístup k hudbě, stav přehrávače a detekci projekce. Vysvětlit, co zkontrolovat ve SmartLinku."],
  ["stations","TANK ONO","Oblíbené stanice","Připnout často používané pobočky na začátek seznamu."],
  ["fuel","TANK ONO","Moje palivo","Zapamatovat si druh paliva a skrýt stanice, které ho nenabízejí."],
- ["prices","TANK ONO","Porovnání cen","Seřadit pobočky podle ceny nebo vzdálenosti a označit neaktuální údaje."],
+ ["prices","TANK ONO","Porovnání cen","Společnou cenu ukázat jednou, označit výjimky a řadit podle vzdálenosti nebo ceny."],
  ["litres","TANK ONO","Kolik zaplatím u stojanu","Spočítat cenu zadaného množství paliva u jednotlivých stanic."],
  ["maps","Cesta","Výběr navigace","Předat cíl z Cockpitu do Google Maps, Waze nebo Mapy.com podle volby řidiče."],
  ["route","Cesta","Počasí po cestě","Porovnat předpověď na začátku, ve zvolených zastávkách a v cíli podle času příjezdu."],

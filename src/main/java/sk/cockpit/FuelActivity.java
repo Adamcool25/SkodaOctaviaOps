@@ -82,6 +82,7 @@ public final class FuelActivity extends Activity {
         scroll.addView(content);
         label(content,"TANK ONO",28).setTextColor(0xff75edac);
         fetch=action(content,getString(R.string.fetch_prices),true,this::fetchPrices);
+        fuelControls(content);
         choose=action(content,getString(R.string.choose_station),false,()->{});
         choose.setVisibility(View.GONE);
         priceSummary=label(content,"",17);
@@ -118,6 +119,7 @@ public final class FuelActivity extends Activity {
     private void fetchPrices(){
         fetch.setEnabled(false);
         currentPrices=null;
+        refreshBoard();
         choose.setVisibility(View.GONE);
         priceSummary.setVisibility(View.VISIBLE);
         priceSummary.setText(R.string.prices_loading);
@@ -131,16 +133,9 @@ public final class FuelActivity extends Activity {
                     String stamp=getString(data.stale?R.string.prices_stale:R.string.prices_fetched,time);
                     if(data.stations.isEmpty()) showPrices(stamp,"",data.rows);
                     else {
-                        String[] names=data.stations.keySet().toArray(new String[0]);
-                        String title=getString(R.string.valid_from,data.validFrom)+" · "+stamp;
-                        priceSummary.setText(title);
                         currentPrices=data;
-                        priceTitle=title;
-                        showNearestPrice();
-                        choose.setVisibility(View.VISIBLE);
-                        choose.setOnClickListener(v->new android.app.AlertDialog.Builder(this)
-                            .setTitle(R.string.choose_station).setItems(names,(dialog,i)->
-                                showPrices(title,names[i],data.stations.get(names[i]))).show());
+                        priceTitle=getString(R.string.valid_from,data.validFrom)+" · "+stamp;
+                        refreshBoard();
                     }
                     fetch.setEnabled(true);
                 });
@@ -154,9 +149,98 @@ public final class FuelActivity extends Activity {
         });
     }
 
-    private void showNearestPrice(){
-        if(currentPrices!=null && nearestName!=null && currentPrices.stations.containsKey(nearestName))
-            showPrices(priceTitle,nearestName,currentPrices.stations.get(nearestName));
+    private final Map<String,Double> distances=new HashMap<>();
+    private boolean byPrice,availableOnly=true;
+    private Button productButton,sortButton,filterButton,favButton;
+    private String product;
+    private Set<String> favorites;
+    private String lang(String sk,String cs){
+        return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs")?cs:sk;
+    }
+    private void fuelControls(LinearLayout content){
+        var prefs=Library.prefs(this);
+        product=prefs.getString("onoProduct","Nafta");
+        favorites=new HashSet<>(prefs.getStringSet("onoStars",Collections.emptySet()));
+        productButton=action(content,"",false,()->{
+            Set<String> fuels=new LinkedHashSet<>(Arrays.asList("Nafta","Nafta Plus","Natural 95","Natural 95 Plus","Natural 98","LPG","AdBlue"));
+            if(currentPrices!=null)currentPrices.stations.values().forEach(row->fuels.addAll(row.keySet()));
+            String[] options=fuels.toArray(new String[0]);
+            new android.app.AlertDialog.Builder(this).setTitle("Moje palivo")
+                .setSingleChoiceItems(options,Arrays.asList(options).indexOf(product),(d,index)->{
+                    product=options[index];
+                    prefs.edit().putString("onoProduct",product).apply();
+                    d.dismiss();
+                    refreshBoard();
+                }).show();
+        });
+        favButton=action(content,"",false,()->{
+            TreeSet<String> all=new TreeSet<>(favorites);
+            if(currentPrices!=null)all.addAll(currentPrices.stations.keySet());
+            try{for(Station s:Station.bundled(this,0,0).stations)all.add(s.name);}
+            catch(java.io.IOException ignored){}
+            String[] names=all.toArray(new String[0]);
+            boolean[] selected=new boolean[names.length];
+            for(int i=0;i<names.length;i++)selected[i]=favorites.contains(names[i]);
+            new android.app.AlertDialog.Builder(this).setTitle(lang("Obľúbené stanice","Oblíbené stanice"))
+                .setMultiChoiceItems(names,selected,(d,i,on)->selected[i]=on)
+                .setNegativeButton(android.R.string.cancel,null).setPositiveButton("OK",(d,i)->{
+                    favorites.clear();
+                    for(int n=0;n<names.length;n++)if(selected[n])favorites.add(names[n]);
+                    prefs.edit().putStringSet("onoStars",new HashSet<>(favorites)).apply();
+                    refreshBoard();
+                }).show();
+        });
+        sortButton=action(content,"",false,()->{byPrice=!byPrice;refreshBoard();});
+        filterButton=action(content,"",false,()->{availableOnly=!availableOnly;refreshBoard();});
+        refreshBoard();
+    }
+    private void refreshBoard(){
+        productButton.setText("Moje palivo  ·  "+product+"  ▾");
+        favButton.setText("★  "+lang("Obľúbené stanice","Oblíbené stanice")+"  ·  "+favorites.size());
+        boolean loaded=currentPrices!=null&&!currentPrices.stations.isEmpty();
+        sortButton.setVisibility(loaded&&!distances.isEmpty()?View.VISIBLE:View.GONE);
+        filterButton.setVisibility(View.GONE);
+        if(!loaded)return;
+        FuelBoard board=new FuelBoard(currentPrices.stations,product,favorites,distances,byPrice||distances.isEmpty(),availableOnly);
+        sortButton.setText(byPrice?lang("Zoradené podľa ceny","Řazení podle ceny"):lang("Zoradené podľa vzdialenosti","Řazení podle vzdálenosti"));
+        if(board.missing>0){
+            filterButton.setVisibility(View.VISIBLE);
+            filterButton.setText(availableOnly?lang("Ukázať aj bez ceny","Ukázat i bez ceny")+" · "+board.missing:
+                lang("Skryť stanice bez ceny","Skrýt stanice bez ceny"));
+        }
+        String header=product+"  ·  "+(board.common==null?
+            (board.prices.isEmpty()?lang("Bez ceny","Cena chybí"):lang("Ceny podľa stanice","Ceny podle stanice")):board.common+" Kč/l");
+        StringBuilder text=new StringBuilder(header).append("\n").append(priceTitle);
+        if(board.missing>0)text.append("\n").append("Stanice s cenou").append(" · ")
+            .append(board.prices.size()).append("/").append(currentPrices.stations.size());
+        List<String> labels=new ArrayList<>();
+        for(String name:board.names){
+            String price=board.prices.get(name);
+            String line=(favorites.contains(name)?"★ ":"")+name;
+            if(distances.containsKey(name))line+=String.format(Locale.getDefault()," · %.1f km",distances.get(name));
+            if(price==null)line+=" · "+"bez ceny";
+            else if(!price.equals(board.common))line+=" · "+price+" Kč/l";
+            labels.add(line);
+            if(favorites.contains(name)||name.equals(nearestName)||(price!=null&&board.common!=null&&!price.equals(board.common)))
+                text.append("\n").append(line);
+        }
+        priceSummary.setText(text.append("\n").append(getString(R.string.price_notice)));
+        choose.setVisibility(board.names.isEmpty()?View.GONE:View.VISIBLE);
+        choose.setText(getString(R.string.choose_station)+"  ·  "+board.names.size());
+        choose.setOnClickListener(v->new android.app.AlertDialog.Builder(this).setTitle(header)
+            .setItems(labels.toArray(new String[0]),(dialog,i)->{
+                String name=board.names.get(i);
+                StringBuilder details=new StringBuilder(priceTitle);
+                currentPrices.stations.get(name).forEach((fuel,amount)->details.append("\n").append(fuel).append("    ").append(amount).append(" Kč/l"));
+                var info=new android.app.AlertDialog.Builder(this).setTitle(name).setMessage(details)
+                    .setNegativeButton(android.R.string.cancel,null);
+                try {
+                    for(Station s:Station.bundled(this,0,0).stations)
+                        if(s.name.equals(name))info.setPositiveButton(lang("Navigovať","Navigovat"),
+                            (a,n)->Navigation.open(this,s.coordinates(),true));
+                } catch(java.io.IOException ignored){}
+                info.show();
+            }).setNegativeButton(android.R.string.cancel,null).show());
     }
 
     private void showPrices(String stamp,String station,Map<String,String> rows){
@@ -233,6 +317,8 @@ public final class FuelActivity extends Activity {
         cancel();
         int request=generation;
         nearestName=null;
+        distances.clear();
+        refreshBoard();
         results.removeAllViews();
         LocationManager manager=getSystemService(LocationManager.class);
         message.setText(R.string.locating);
@@ -290,14 +376,15 @@ public final class FuelActivity extends Activity {
             String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
             if(bundled){
                 nearestName=data.stations.get(0).name;
-                showNearestPrice();
+                for(Station s:data.stations)distances.put(s.name,s.km(lat,lon));
+                refreshBoard();
             }
             int status=bundled?R.string.station_snapshot:data.stale?R.string.station_stale:R.string.station_stamp;
             message.setText(getString(status,time));
             for(int i=0;i<Math.min(3,data.stations.size());i++){
                 Station s=data.stations.get(i);
                 String text=getString(R.string.station_distance,s.name,s.km(lat,lon));
-                action(results,text,i==0,()->open("https://www.google.com/maps/dir/?api=1&destination="+s.coordinates()));
+                action(results,text,i==0,()->Navigation.open(this,s.coordinates(),true));
             }
         });
     }
