@@ -8,3 +8,4 @@
 - TANK ONO vyžaduje web dostupný pri stiahnutí. Zmena ikon alebo formátu tabuľky môže znemožniť načítanie niektorých palív. Cenník je v Kč/l a nepokrýva balený tovar. Aplikácia nerozhoduje, či je pumpa otvorená. Vzdialenosť je vzdušnou čiarou. Súradnice mapových odkazov sú orientačné, zoznam je súčasťou APK. Pri poškodení súboru môže zlyhať aj sieťová záloha Overpass.
 - Web zobrazuje stav zverejnený v repozitári, nečíta súkromné konverzácie ani živú činnosť agenta. Samotný web sa nedá spustiť ako prehrávač Android Auto.
 - Android Auto vyžaduje kompatibilný telefón. T20S môže po úspešnej inštalácii slúžiť ako samostatný prehrávač. Bluetooth zvuk v aute zatiaľ nebol overený.
+- Cloudové ADB nevidí USB počítača používateľa. Cockpit-S24.cmd treba spustiť na lokálnom Windows. Pri zákaze inštalácie správcom vyžiadať schválenie.

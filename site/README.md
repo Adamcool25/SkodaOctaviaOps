@@ -12,7 +12,7 @@ Návrat k hudbě bez překvapení
 
 Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.
 
-- Přidat kontrolu pro Galaxy S24 Ultra vedle instalátoru pro T20S.
+- Sjednotit diagnostiku obou instalátorů pro Galaxy S24 Ultra a T20S.
 - Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby.
 
 Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem.
@@ -40,6 +40,10 @@ Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbýv
 ## Na čem pracuji
 
 Stav k 16. 12. 2026
+
+**Instalace na Galaxy S24 Ultra** · Čeká na test
+
+Rozbal ZIP ve Windows, připoj odemčený telefon datovým kabelem a spusť Cockpit-S24.cmd. Potvrď ladění a instalaci. Při chybě stačí sdílet kód. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.8.3.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 

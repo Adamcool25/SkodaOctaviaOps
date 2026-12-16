@@ -28,4 +28,4 @@ Pre 0.8.3 v zaparkovanom aute zapnúť pokračovanie aj pauzu po odpojení. Odpo
 
 Ak telefón nepovoľuje inštaláciu, zistiť presné hlásenie. Na spravovanom zariadení postupovať so správcom podľa IT_REVIEW.md. Druhý kompatibilný telefón musí sám prevádzkovať Android Auto aj Cockpit. Web ani DHU neprenesú aplikáciu do auta bez telefónu.
 
-Najbližší návrh 0.8.4 rozšíri diagnostiku Windows o Galaxy S24 Ultra. Zachovať samostatnú kontrolu modelu T20S a nevypisovať identifikátory zariadení.
+Overiť Cockpit-S24.cmd na fyzickom Galaxy S24 Ultra a v 0.8.4 zjednotiť diagnostiku Windows. Zachovať samostatnú kontrolu modelu T20S a nevypisovať identifikátory zariadení.

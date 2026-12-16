@@ -6,7 +6,7 @@
     {
       "version":"0.8.4","stage":"Nejbližší krok","title":"Instalace bez hádání",
       "summary":"Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.",
-      "features":["Přidat kontrolu pro Galaxy S24 Ultra vedle instalátoru pro T20S.","Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."],
+      "features":["Sjednotit diagnostiku obou instalátorů pro Galaxy S24 Ultra a T20S.","Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."],
       "check":"Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem."
     },
     {
@@ -24,6 +24,7 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
+    ["Čeká na test","Instalace na Galaxy S24 Ultra","Rozbal ZIP ve Windows, připoj odemčený telefon datovým kabelem a spusť Cockpit-S24.cmd. Potvrď ladění a instalaci. Při chybě stačí sdílet kód.","Cockpit-S24-USB-0.8.3.zip","Stáhnout pro Galaxy S24 Ultra"],
     ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.8.3.zip","Instalátor pro Windows"],
     ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],

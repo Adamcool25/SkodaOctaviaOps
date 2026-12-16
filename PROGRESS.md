@@ -37,3 +37,5 @@ Dodatočné testy 0.8.1 potvrdili srdce aj pri nepretržitom prehrávaní na API
 
 Web #work zobrazuje tri plánované verzie a kritériá pre 1.0. Sekcia #tablet vysvetľuje použitie T20S. Prešli build.py --check a lokálny Chromium test pri šírkach 320, 390, 768 a 1280 px vrátane filtra histórie, rozbalenia plánu a navigácie. Fyzické zariadenia zostávajú neoverené.
 Gradle offline testDebugUnitTest lintDebug assembleRelease prešlo (4 úlohy vykonané, 73 aktuálnych).
+
+Cockpit-S24-USB-0.8.3.zip je na builds. Windows CI 49800490798 overilo archív, nástroje Google, simulované modely a chybu nedostatku miesta bez úniku detailov. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné (4 vykonané, 73 aktuálnych). Web build.py --check a Chromium na štyroch šírkach prešli. ADB v cloude nenašlo zariadenia. Inštalácia ani spustenie na fyzickom telefóne neboli overené.
