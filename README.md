@@ -6,9 +6,11 @@ Aktualizace přímo v Cockpitu
 
 [**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.4.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
-## Plán dalších verzí
+[Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
-### 0.8.5 · Instalace bez hádání (Nejbližší krok)
+## Návrhy dalších verzí
+
+### 0.8.5 · Instalace bez hádání (Ke schválení)
 
 Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.
 
@@ -17,7 +19,7 @@ Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky dopor
 
 Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem.
 
-### 0.9.0 · Oblíbené stanice TANK ONO (V plánu)
+### 0.9.0 · Oblíbené stanice TANK ONO (Ke schválení)
 
 Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v celém seznamu.
 
@@ -26,7 +28,7 @@ Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v ce
 
 Porovnat údaje s oficiálním ceníkem a vyzkoušet režim bez internetu i bez povolené polohy.
 
-### 0.10.0 · Hlasový přehled před cestou (Návrh)
+### 0.10.0 · Hlasový přehled před cestou (Ke schválení)
 
 Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.
 
