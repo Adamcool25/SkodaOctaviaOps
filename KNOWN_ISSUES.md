@@ -1,4 +1,4 @@
-# Obmedzenia 0.13.0
+# Obmedzenia 0.14.0
 - Režim Jazda zjednodušuje hlavný panel. Nezisťuje pohyb vozidla a nemení obrazovku auta, samostatne otvorenú mapu, TANK ONO ani iné aplikácie. Bez projekcie ho pred cestou zapnite ručne. Na malých obrazovkách so zväčšeným písmom sa text môže skrátiť.
 - Všeobecnú chybu inštalácie verzií 0.6.0 a 0.7.0 na fyzickom tablete s Androidom 13 sa nepodarilo zopakovať na emulátore. Skutočná príčina zostáva neznáma. Na Androidoch 8 a 9 sa nepoužíva načítanie miniatúr albumov cez loadThumbnail.
 - Katalóg bol zobrazený v Octavii IV. Zvuk, volant, spotrebu a aktualizáciu 0.13.0 treba overiť na hardvéri. Službu a zobrazenú obrazovku vyberá hostiteľ. Panel sleduje projekciu počas zobrazenia, prehrávač počas života služby. Nezisťujeme zapaľovanie. Názov pripojeného audio výstupu nie je jednoznačné ID vozidla. Pri pripojení po viac než 12 sekundách sa obnova môže preskočiť. Systémové Play funguje nezávisle od prepínača.
@@ -16,3 +16,4 @@
 - Dostupnosť lokálneho rozpoznávača v Androide 12+ nezaručuje dostupnosť českého či slovenského modelu. Offline režim sa týka rozpoznávania. Prehľad načítava počasie a ceny zo siete, iba ceny majú zálohu do 24 hodín. Vplyv dočasného zvukového fokusu na hudbu a hlasitosť treba zmerať na telefóne.
 - ReplayGain je predvolene vypnutý. Závisí od sprístupnenia metadát prehrávačom a neanalyzuje samotný zvuk. Tichšie nahrávky nezosilňuje. Pri rovnako pomenovaných albumoch sa skladby rôznych interpretov môžu zobraziť spolu. Uloženie frontu ako playlist zachová prvý výskyt každej skladby.
 - Profily neslúžia na oddelenie súkromných údajov. DHU zobrazuje Android Auto z pripojeného telefónu. Spárované ADB vo Windows a server hlavnej jednotky na telefóne vyžadujú samostatné zapnutie. Kým sa nepripojí telefón, samotný DHU nevytvorí používateľské rozhranie Android Auto.
+- Sprievodca potrebuje prístup k serverom Google a GitHub. Odlišný hash po aktualizácii Platform Tools zastaví postup. Ak Windows nehlási pri rozpoznanom zariadení chýbajúci ovládač a ADB nič nevidí, softvér nerozlíši kábel, port, vypnuté ladenie a ovládač. Príznak projekcie nerozlišuje DHU od Octavie a nepotvrdzuje zvuk.

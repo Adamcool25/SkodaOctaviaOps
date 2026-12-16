@@ -1,3 +1,13 @@
+# 0.14.0
+
+- Všetkých 104 miestnych testov prešlo bez vynechaní. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overená prenosnosť a obmedzenie zálohy, odmietnutie chybných hodnôt bez čiastočného zápisu a pamäť projekcie po odpojení.
+- Balíček sk.cockpit, versionCode 18, 4 139 645 bajtov. Overené zipalign, podpisy v2/v3, pôvodný certifikát a zhoda APK, latest.json a sprievodcu stiahnutých z GitHubu. SHA-256 APK `c0313c9e334fdade562aaa46be420423afae00fe7e595e99325ff7e6b831e857`.
+- Stránka prešla generovaním, kontrolou rozhodnutí, simulovaným odoslaním voľby a kontrolou histórie, odkazu na sprievodcu a príkazu pre Wi-Fi pri šírkach 320, 390, 768 a 1280 px.
+- Bez fyzického testu zostáva párovanie, pripojenie a inštalácia cez sprievodcu na S24 Ultra a T20S, obnovenie zálohy medzi zariadeniami, živé DHU a zvuk v aute.
+- [GitHub CI](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49887274335) a [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49887278752) prešli vrátane overenia stiahnutého balíka a 7 simulovaných prípadov ADB (mDNS, IP, USB, nesprávny režim, chýbajúce povolenie, offline, dve zariadenia).
+- [Inštalácie a spustenie API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49887284297) a [cez správcu súborov Androidu 13](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49887290136) prešli na emulátoroch.
+- [Aktualizácia 0.13.0 → 0.14.0 na API 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49887271860) cez ADB zachovala oprávnenie na hudbu. Pauza 9 300 ms, obnovenie 9 325 ms.
+
 # 0.13.0
 
 - Všetkých 99 miestnych testov prešlo bez vynechaní. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overené hranice času cez polnoc, zachovanie projekcie pri zmene panelu, pôvodné nastavenia vodiča, zmazané playlisty a ochrana aktívneho profilu.

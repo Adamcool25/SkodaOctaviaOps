@@ -46,3 +46,6 @@ Overiť posledné albumy a playlisty na S24 Ultra a v katalógu Android Auto. Pr
 
 ## Skúška 0.13.0
 V nastaveniach pri parkovaní vytvoriť druhý profil, zmeniť jazyk a náhodné prehrávanie, vrátiť pôvodný profil a porovnať nastavenia. Skúsiť začiatok a koniec noci cez aktuálnu minútu. Podľa scripts/dhu/CTI-ME.txt vyskúšať W so spárovaným počítačom. Zobrazenie hudobného katalógu v Octavii už doložené, ostáva overiť zvuk, ovládanie a obnovu prehrávania. Nezverejňovať osobné snímky.
+
+## Skúška 0.14.0
+Vyskúšať priebeh W a A na spárovanom S24 Ultra, pri možnosti aj U bez inštalácie. Po skúške vypnúť ladenie. V novom profile obnoviť vlastnú zálohu nastavení a overiť jazyk, noc a hlas. Skontrolovať Pred pripojením pred a po návšteve SmartLinku. Zaznamenať iba výsledok, bez adries a identifikátorov.
