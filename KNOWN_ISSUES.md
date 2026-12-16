@@ -1,4 +1,4 @@
-# Obmedzenia 0.11.0
+# Obmedzenia 0.12.0
 - Režim Jazda zjednodušuje hlavný panel. Nezisťuje pohyb vozidla a nemení obrazovku auta, samostatne otvorenú mapu, TANK ONO ani iné aplikácie. Bez projekcie ho pred cestou zapnite ručne. Na malých obrazovkách so zväčšeným písmom sa text môže skrátiť.
 - Všeobecnú chybu inštalácie verzií 0.6.0 a 0.7.0 na fyzickom tablete s Androidom 13 sa nepodarilo zopakovať na emulátore. Skutočná príčina zostáva neznáma. Na Androidoch 8 a 9 sa nepoužíva načítanie miniatúr albumov cez loadThumbnail.
 - Aktualizácia na 0.8.4, zvuk, volant, spotreba aj viditeľnosť na Android Auto čakajú na hardvér. Službu a zobrazenú obrazovku vyberá hostiteľ. Panel sleduje projekciu počas zobrazenia, prehrávač počas života služby. Nezisťujeme zapaľovanie. Názov pripojeného audio výstupu nie je jednoznačné ID vozidla. Pri pripojení po viac než 12 sekundách sa obnova môže preskočiť. Systémové Play funguje nezávisle od prepínača.
@@ -14,3 +14,4 @@
 - Prijatie cieľa konkrétnou verziou Mapy.com, Waze alebo Google Maps treba overiť na telefóne. Mapa môže vyžadovať výber výsledku. Chýbajúca cena paliva sama osebe nedokazuje jeho nedostupnosť.
 - Časy zastávok zadáva vodič. Výpočet nepozná premávku a používa prvú zhodu názvu mesta. Výstrahy sa načítajú na požiadanie a popis udalosti môže byť anglicky. Pri parkovaní môže byť poloha nepresná, najmä v garáži a pri približnom povolení. Potvrdené miesto je v telefóne až do prepísania alebo odstránenia.
 - Dostupnosť lokálneho rozpoznávača v Androide 12+ nezaručuje dostupnosť českého či slovenského modelu. Offline režim sa týka rozpoznávania. Prehľad načítava počasie a ceny zo siete, iba ceny majú zálohu do 24 hodín. Vplyv dočasného zvukového fokusu na hudbu a hlasitosť treba zmerať na telefóne.
+- ReplayGain je predvolene vypnutý. Závisí od sprístupnenia metadát prehrávačom a neanalyzuje samotný zvuk. Tichšie nahrávky nezosilňuje. Pri rovnako pomenovaných albumoch sa skladby rôznych interpretov môžu zobraziť spolu. Uloženie frontu ako playlist zachová prvý výskyt každej skladby.

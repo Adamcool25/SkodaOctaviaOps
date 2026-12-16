@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.11.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.12.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -55,3 +55,8 @@ Z 17 schválených zostáva 9: brief, offline, alias, chat, recent, queue, volum
 
 ## 0.11.0
 Doplnené brief, offline, alias a chat. Spolu 12 zo 17 schválených, zostáva recent, queue, volume, night, profiles. Spoločná cena TANK ONO platí aj pre prehľad pred cestou. Pri konkrétnej stanici sa číta len cena z jej riadku. V miestnom režime vyžaduje rozpoznávanie Android 12+, príslušný model a povolenie mikrofónu. Overenie na S24 Ultra a v skutočnej Octavii zostáva otvorené. Pred ďalšou implementáciou skontrolovať GitHub Issues a chat.
+
+## 0.12.0
+Implementované recent, queue a volume. Spolu 15 zo 17 schválených, zostáva night a profiles. História obsahuje maximálne 12 albumov a playlistov. Ručne zmenené poradie sa uloží oddelene od pôvodného playlistu. ReplayGain je voliteľný a iba znižuje hlasitosť. Stále chýba overenie na S24 Ultra a v skutočnej Octavii IV. Pred ďalšou implementáciou skontrolovať GitHub Issues a chat.
+
+Aktualizácia podľa fotografií z Octavie IV potvrdzuje zobrazenie katalógu Android Auto. Nové rozhodnutia vlastníka v Issues 1 a 2 dopĺňajú wifi, usb, backup, check, litres, book a layout. Celkom 24 schválených, samostatný návrh tablet zamietnutý.

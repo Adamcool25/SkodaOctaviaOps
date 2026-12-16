@@ -1,3 +1,13 @@
+# 0.12.0
+
+- Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Všetkých 93 miestnych testov prešlo, bez vynechaní. Lint 0 chýb, 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overená história vrátane limitu a odstránených playlistov, zmena poradia, odmietnutie presunu pri zmene skladby, obnovenie ručného poradia a spracovanie hodnôt ReplayGain vrátane ID3 a Vorbis.
+- Balíček sk.cockpit, versionCode 16, 4 131 453 bajtov. Overené zipalign, podpisy v2/v3, pôvodný certifikát a zhoda APK a latest.json stiahnutých z GitHubu. SHA-256 `97bce9956e0f3e634367c5c68a43d2df7acda55367d472efd456f5f148b5fad8`.
+- Prešlo generovanie stránky, kontroly rozhodnutí, simulované odoslanie voľby a overenie histórie, plánu a príkazu pre Wi-Fi pri šírkach 320, 390, 768 a 1280 px.
+- Bez fyzického testu zostáva počuteľná úroveň zvuku s rôznymi značkami, vlastná knižnica používateľa, Galaxy S24 Ultra, T20S, DHU a skutočná Octavia IV.
+- [GitHub CI](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817224996) a [Windows bez telefónu](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817229351) úspešné. Na emulátoroch prešli [inštalácie API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817234910) aj [inštalácia cez správcu súborov Androidu 13](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817242623).
+- [Aktualizácia 0.11.0 → 0.12.0 na API 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817223542) prešla, pauza 9 408 ms, obnovenie 9 430 ms. [Čistá vývojová inštalácia a MediaBrowser](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49817249460) po opakovaní prípravy nástrojov overila aj položku recent. MediaBrowser nekontroluje výsledné rozloženie obrazovky Android Auto.
+- Používateľ doložil v Octavii IV zobrazenie katalógu Cockpitu cez Android Auto vrátane skladieb, interpretov, priečinkov a playlistov. Verzia APK, ovládanie z volantu a zvuk nie sú zo snímok určiteľné. Snímky ani obsah knižnice nezverejňujeme.
+
 # 0.11.0
 
 - Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Všetkých 86 miestnych testov prešlo, bez vynechaní. Lint 0 chýb, 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Robolectric overil žiadosť o mikrofón a odmietnutie bez otvorenia externej služby, spracovanie skratiek, výber cesty a ručný návrat po ChatGPT. Testy pokrývajú obe poradia čítania, samostatné časti a spoločnú aj chýbajúcu cenu.

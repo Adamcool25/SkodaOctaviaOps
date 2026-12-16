@@ -40,3 +40,6 @@ Pri parkovaní v 0.9.0 vyskúšať obľúbené stanice, zmenu paliva, skrytie ci
 
 ## Skúška hlasu 0.11.0
 Pri parkovaní overiť na S24 Ultra hlasové modely češtiny aj slovenčiny. V režime Iba v zariadení zamietnuť mikrofón, potom povoliť a v režime lietadlo skúsiť pauzu, pokračovanie a vlastnú skratku. Overiť zrušenie posluchu a čítania pri odchode z panelu. Porovnať prehľad s cenníkom a hodinou príjazdu. Overiť návrat z ChatGPT s ručným obnovením skladby aj po ukončení služby.
+
+## Hudba 0.12.0
+Overiť posledné albumy a playlisty na S24 Ultra a v katalógu Android Auto. Pri parkovaní presunúť tretiu skladbu na druhú pozíciu, uložiť playlist a overiť poradie po reštarte. Porovnať pri nízkej hlasitosti rovnakú nahrávku bez značky a so značkou −6 dB, vypnúť ReplayGain a skontrolovať úroveň po hovore.
