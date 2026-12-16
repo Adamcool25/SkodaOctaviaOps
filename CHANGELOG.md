@@ -1,3 +1,6 @@
+# 0.8.4
+V nastaveniach pribudla kontrola aktualizácií s prehľadom zmien. Cockpit pred odovzdaním APK Androidu overí SHA-256, podpis, balíček aj verziu. Počas projekcie Android Auto a v režime Jazda sa aktualizácia nedá spustiť.
+
 # 0.8.3
 Otvorenie ChatGPT z Cockpitu zruší aj čakajúce obnovenie hudby po odpojení. Časovače prehrávania sa počas pauzy zastavia.
 

@@ -143,10 +143,13 @@ public final class Dashboard extends ComponentActivity {
         super.onStart();
         bindPlayer(Music.activePlayer().getValue());
         scan();
+        if(!ui.quiet() && Math.abs(System.currentTimeMillis()-prefs.getLong("updateTime",0))>=86400000L)
+            checkUpdate(false);
 
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
     @Override public void onStop(){
+        if(updateProgress!=null)updateProgress.dismiss();
         if(player!=null)player.removeListener(listener);
         player=null;
         weatherId++; forecastVoice.stop(); timer.removeCallbacksAndMessages(null); super.onStop(); }
@@ -532,10 +535,93 @@ public final class Dashboard extends ComponentActivity {
             }});
         });
     }
+    private AlertDialog updateProgress;
+    private boolean czech(){return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs");}
+    private String tr(String sk,String cs){return czech()?cs:sk;}
+    private String updateLabel(){
+        return tr("Aktualizácie","Aktualizace")+(prefs.getInt("updateCode",0)>BuildConfig.VERSION_CODE?" •":"");
+    }
+    private void checkUpdate(boolean manual){
+        boolean cs=czech();
+        AlertDialog progress=manual?dialog().setMessage(tr("Overujem verziu…","Ověřuji verzi…"))
+                .setNegativeButton(android.R.string.cancel,null).show():null;
+        if(manual)updateProgress=progress;
+        io.execute(()->{
+            try {
+                Updates release=Updates.latest(cs);
+                prefs.edit().putLong("updateTime",System.currentTimeMillis()).putInt("updateCode",release.code)
+                        .putString("updateName",release.version).apply();
+                if(manual)runOnUiThread(()->{
+                    if(!visible(progress))return;
+                    progress.dismiss();
+                    if(!release.newer()){
+                        dialog().setTitle("Cockpit "+BuildConfig.VERSION_NAME)
+                            .setMessage(tr("Máte aktuálnu verziu.","Máte aktuální verzi.")).setPositiveButton("OK",null).show();
+                        return;
+                    }
+                    dialog().setTitle("Cockpit "+BuildConfig.VERSION_NAME+" → "+release.version)
+                        .setMessage(release.notes+"\n\n"+tr("Pokračujte iba pri parkovaní. Inštaláciu potvrdíte v Androide.",
+                            "Pokračujte jen při parkování. Instalaci potvrdíte v Androidu."))
+                        .setNegativeButton(R.string.later,null)
+                        .setPositiveButton(tr("Parkujem • stiahnuť","Parkuji • stáhnout"),(d,i)->prepareUpdate(release)).show();
+                });
+            } catch(Exception e){
+                if(manual)updateError(progress,false);
+            }
+        });
+    }
+    private boolean visible(AlertDialog progress){
+        return !isFinishing() && !isDestroyed() && !ui.quiet() && progress.isShowing()
+            && getLifecycle().getCurrentState()==androidx.lifecycle.Lifecycle.State.RESUMED;
+    }
+    private void updateError(AlertDialog progress,boolean invalid){
+        runOnUiThread(()->{
+            if(!visible(progress))return;
+            progress.dismiss();
+            notice(invalid?tr("Overenie APK zlyhalo. Inštalácia zastavená.","Ověření APK selhalo. Instalace zastavena."):
+                tr("Aktualizácia nedostupná. Skontrolujte internet a voľné miesto.","Aktualizace nedostupná. Zkontrolujte internet a volné místo."));
+        });
+    }
+    private void prepareUpdate(Updates release){
+        if(ui.quiet())return;
+        AlertDialog progress=dialog().setMessage(tr("Sťahujem a overujem podpis…","Stahuji a ověřuji podpis…"))
+            .setNegativeButton(android.R.string.cancel,null).show();
+        updateProgress=progress;
+        io.execute(()->{
+            try {
+                java.io.File file=Updates.download(getApplicationContext(),release);
+                runOnUiThread(()->{
+                    if(!visible(progress))return;
+                    progress.dismiss();
+                    if(!getPackageManager().canRequestPackageInstalls()){
+                        dialog().setTitle(updateLabel()).setMessage(tr(
+                            "Android vyžaduje povolenie inštalácie z Cockpitu. Ak je povolená správcom, po návrate znova vyberte Aktualizácie.",
+                            "Android vyžaduje povolení instalace z Cockpitu. Pokud ji správce dovoluje, po návratu znovu vyberte Aktualizace."))
+                            .setNegativeButton(R.string.later,null)
+                            .setPositiveButton(R.string.settings,(d,i)->openInstaller(new Intent(
+                                android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())))).show();
+                        return;
+                    }
+                    Uri uri=androidx.core.content.FileProvider.getUriForFile(this,"sk.cockpit.updates",file);
+                    openInstaller(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+                });
+            } catch(Exception e){updateError(progress,e instanceof SecurityException);}
+        });
+    }
+    private void openInstaller(Intent intent){
+        if(ui.quiet())return;
+        try {startActivity(intent);}
+        catch(ActivityNotFoundException|SecurityException e){notice(tr("Android nepovolil otvorenie inštalátora.","Android nepovolil otevření instalátoru."));}
+    }
+
     private void settings(){
         String[] flags={"auto","stop","cz","readWeather"};
         boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false),prefs.getBoolean("readWeather",false)};
-        dialog().setTitle(getString(R.string.settings))
+        String title=getString(R.string.settings);
+        if(prefs.getInt("updateCode",0)>BuildConfig.VERSION_CODE)title+=" • Cockpit "+prefs.getString("updateName","");
+        dialog().setTitle(title)
+            .setNegativeButton(updateLabel(),(d,i)->checkUpdate(true))
             .setMultiChoiceItems(new String[]{getString(R.string.resume),getString(R.string.stop),getString(R.string.voice_cs),getString(R.string.read_weather)},state,
                 (d,i,on)->{
                     var change=prefs.edit().putBoolean(flags[i],on);

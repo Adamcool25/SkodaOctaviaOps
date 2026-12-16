@@ -1,10 +1,10 @@
 {
   "updated":"2026-12-16",
-  "tests":61,
-  "tested":"0.8.3",
+  "tests":66,
+  "tested":"0.8.4",
   "roadmap":[
     {
-      "version":"0.8.4","stage":"Nejbližší krok","title":"Instalace bez hádání",
+      "version":"0.8.5","stage":"Nejbližší krok","title":"Instalace bez hádání",
       "summary":"Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.",
       "features":["Sjednotit diagnostiku obou instalátorů pro Galaxy S24 Ultra a T20S.","Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."],
       "check":"Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem."
@@ -24,13 +24,14 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Čeká na test","Instalace na Galaxy S24 Ultra","Rozbal ZIP ve Windows, připoj odemčený telefon datovým kabelem a spusť Cockpit-S24.cmd. Potvrď ladění a instalaci. Při chybě stačí sdílet kód.","Cockpit-S24-USB-0.8.3.zip","Stáhnout pro Galaxy S24 Ultra"],
-    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.8.3.zip","Instalátor pro Windows"],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Pro první přechod na 0.8.4 otevři nové APK nebo použij adb install -r. Balíček pro Windows je určený pro USB.","Cockpit-S24-USB-0.8.4.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.8.4.zip","Instalátor pro Windows"],
     ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],
   "releases":[
+    ["0.8.4","2026-12-16","Aktualizace přímo v Cockpitu","V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.","Cockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná."],
     ["0.8.3","2026-12-15","Návrat k hudbě bez překvapení","Otevření ChatGPT z Cockpitu zruší automatické spuštění hudby po opětovném připojení auta.","Při pauze se zastaví časovače pro ukládání pozice a posuvník."],
     ["0.8.2","2026-12-15","Přístup k hudební knihovně","Systémový přehrávač už může načíst alba a skladby. Cockpit kontroluje oprávnění až ve chvíli, kdy zná připojenou aplikaci."],
     ["0.8.1","2026-12-15","Správná skladba na panelu","Panel čte stav přímo z přehrávače. Po návratu do aplikace odpovídá název i srdce právě přehrávané skladbě."],
