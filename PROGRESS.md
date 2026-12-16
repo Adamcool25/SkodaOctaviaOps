@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.14.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.15.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -67,3 +67,6 @@ Spúšťač Google DHU vo Windows podporuje W cez spárované ADB a U cez USB. P
 
 ## 0.14.0
 Doplnené wifi, usb, backup a check. Spolu 21 z 24 schválených, zostáva litres, book a layout. Pred implementáciou a vydaním znovu skontrolovať GitHub Issues a chat. Spoločný sprievodca Windows v scripts/windows/connect je viazaný na konkrétnu verziu a SHA-256 APK. Pri zmene verzie upraviť aj archív, odkaz v site/status.json a test vo windows.yml. Stále chýba fyzický test na Galaxy a v aute okrem doloženého zobrazenia katalógu.
+
+## 0.15.0
+Doplnené litres, book, layout. 24 z 24 schválených funkcií implementovaných. Samostatný panel pre tablet zostáva zamietnutý. Pred ďalšou prácou načítať rozhodnutia GitHub Issues a chat. Majiteľ potvrdil zobrazenie katalógu a počuteľnú hudbu v Octavii IV na skoršej inštalácii. Presné číslo tejto verzie neuviedol. Volant a návrat po odpojení ešte neskúšal. Živý DHU a posledná verzia na Galaxy a v aute zatiaľ neoverené. Kontrolný postup je na webe v časti #drive-test. Nevydávať verziu 1.0 na základe výsledku emulátora.

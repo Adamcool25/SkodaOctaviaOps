@@ -12,3 +12,6 @@ Overené nástroje v tejto inštancii zahŕňajú platform-tools 37.0.3, emulato
 
 ## Desktop Head Unit 2.1
 Balík Android SDK extras;google;auto, revízia 2.1, ponúka priame USB cez -u aj transport ADB s predvoleným portom 5277. Overené cez --help. V Linuxe bez monitora sa s SDL_VIDEODRIVER=dummy a SDL_RENDER_DRIVER=software podarilo spustiť --headless --adb=5277 s config/default_720p.ini až po pokus o spojenie. Závislosti libc++ a libc++abi boli doplnené do dočasného priečinka. AOSP obraz bez pripojeného telefónu neposkytuje server hlavnej jednotky. Na Windows spúšťač overuje konkrétny archív Google pred rozbalením, neobsahuje binárne súbory Googlu.
+
+## Rozhranie auta a telefónu v 0.15.0
+Kontrola zdrojov zostaveného APK pomocou aapt2 a aapt potvrdila v xml/auto kategóriu media. Pozorovaný údaj Media App Type MBS aj rozloženie v Octavii zodpovedajú prehliadaniu hudobnej služby. Hostiteľ vytvára záložky a položku Ďalšie podľa rozmerov obrazovky. Zmena poradia kariet v aktivite Dashboard sa na projekciu nevzťahuje. Overenie služby cez MediaBrowser ani snímka mobilnej aktivity nedokazuje výslednú podobu v DHU. Pri skúške širokého profilu Google cez ADB je potrebný server hlavnej jednotky na pripojenom telefóne. K dispozícii je spúšťač pre Windows, ktorý po skončení DHU odstráni vlastné presmerovanie portu.

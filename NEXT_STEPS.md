@@ -49,3 +49,7 @@ V nastaveniach pri parkovaní vytvoriť druhý profil, zmeniť jazyk a náhodné
 
 ## Skúška 0.14.0
 Vyskúšať priebeh W a A na spárovanom S24 Ultra, pri možnosti aj U bez inštalácie. Po skúške vypnúť ladenie. V novom profile obnoviť vlastnú zálohu nastavení a overiť jazyk, noc a hlas. Skontrolovať Pred pripojením pred a po návšteve SmartLinku. Zaznamenať iba výsledok, bez adries a identifikátorov.
+
+## Najbližší test 0.15.0
+Na S24 Ultra aktualizovať cez Cockpit-Connect.cmd (W, A pre spárovaný PC), po teste vypnúť ladenie. Skontrolovať vlastný profil a playlisty. Vyskúšať pri parkovaní výpočet pre 40 litrov, prepnutie dvoch označených nahrávok, návrat o 15 s a zmenu poradia kariet. Počas projekcie sa má zachovať jednoduchý režim Jazda.
+Katalóg a hudba v aute už boli potvrdené na skoršej verzii. Majiteľ zatiaľ neskúšal volant ani nové pripojenie. V zaparkovanej Octavii otestovať ďalšiu a predchádzajúcu skladbu, hlasitosť a pripojenie po odpojení pri hraní aj po ručnej pauze. Zapísať verziu, typ pripojenia a výsledky bez identifikátorov. Doplniť meranie spotreby, prerušenia a hlas podľa úvodného zoznamu.

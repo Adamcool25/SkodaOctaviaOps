@@ -17,7 +17,7 @@
     ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.15.0.zip","Stáhnout pro Galaxy S24 Ultra"],
     ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.15.0.zip","Instalátor pro Windows"],
     ["Hotovo","Přehrávání v Octavii IV","V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Číslo testované verze není známé."],
-    ["Čeká na test","Volant a návrat hudby","V Octavii se zobrazil katalog a hudba hrála. Zbývá ověřit volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
+    ["Čeká na test","Volant a návrat hudby","V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],

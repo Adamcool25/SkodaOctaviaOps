@@ -3,10 +3,10 @@
 Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níže uvedenou soukromou aplikaci a případně ji zpřístupnit přes firemní katalog nebo jiné schválené testovací prostředí. Nežádám o vypnutí bezpečnostních pravidel. Projekt není oficiálním produktem Škoda Auto.
 
 ## Identifikace
-- Škoda AI Cockpit 0.14.0, soubor Cockpit-0.14.0.apk, balíček sk.cockpit, versionCode 18, minimum API 26, cílové API 35.
-- SHA-256 souboru `c0313c9e334fdade562aaa46be420423afae00fe7e595e99325ff7e6b831e857`
+- Škoda AI Cockpit 0.15.0, soubor Cockpit-0.15.0.apk, balíček sk.cockpit, versionCode 19, minimum API 26, cílové API 35.
+- SHA-256 souboru `912e7d3ca94744c5d0c4e5395a69a6e2c1fb3701dd4c6726346bc6980f46e2ac`
 - SHA-256 osobního podpisového certifikátu APK v3 `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`
-- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.14.0.apk`. Soukromý klíč není k posouzení potřeba.
+- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.15.0.apk`. Soukromý klíč není k posouzení potřeba.
 
 ## Funkce a data
 - Kontrola dostupné verze čte latest.json z raw.githubusercontent.com při otevření panelu nebo na vyžádání. Stahování APK zahájí uživatel. REQUEST_INSTALL_PACKAGES umožní požádat o instalaci, kterou potvrzuje uživatel v Androidu. Ověřuje se hash, podpis, balíček a číslo verze. Instalátor dostane pouze čtení URI staženého souboru.
@@ -17,7 +17,7 @@ Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níž
 - Externí aplikace obsluhují navigaci (Google Maps, Waze, Mapy.com), systémové rozpoznávání řeči a oficiální aplikaci ChatGPT. Jejich přenosy dat a přihlášení se řídí pravidly příslušných služeb. Výchozí rozpoznávání preferuje offline režim, může však použít síť. Při testu nepoužívat firemní údaje.
 
 ## Rozsah ověření
-Lokální sestavení, podpis, statická analýza a 104 místních automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.
+Lokální sestavení, podpis, statická analýza a 111 místních automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.
 
 ## Změny 0.10.0
 Volba Uložit zde požádá o polohu při používání aplikace. Přesná poloha je volitelná. Cockpit ukládá jediný potvrzený bod s časem a přesností v soukromých předvolbách telefonu, bez zálohování. Pěší navigace předá souřadnice Google Maps po potvrzení uživatelem. Uložené cesty mohou obsahovat adresy, města, názvy, výběr playlistu a stanice. Při načítání předpovědi odcházejí do Open-Meteo názvy měst a jejich souřadnice. Aktuální poloha pro počasí se zaokrouhluje na dvě desetinná místa. Výstrahy z feeds.meteoalarm.org používají pouze výběr země.
@@ -33,3 +33,6 @@ Názvy profilů a předvolby jsou uloženy v soukromých datech aplikace. Profil
 
 ## Přenos předvoleb 0.14.0
 Přenosný soubor JSON do 8 KiB vybírá uživatel přes systémový dialog. Import kontroluje názvy, typy a rozsahy a vyžaduje potvrzení. Místní příznak zaznamená zjištěnou projekci bez identifikace auta. Bez dalších oprávnění. Volitelný průvodce pro Windows ověřuje SHA-256 nástrojů Google a konkrétního APK. Kontrola ovladače využívá místní seznam zařízení systému Windows. ADB se používá pouze na povoleném zařízení po potvrzení uživatelem.
+
+## Personalizace 0.15.0
+Aplikace ukládá pořadí a viditelnost karet a pozice označených nahrávek lokálně. Objem paliva zůstává v paměti obrazovky. Výpočet ceny probíhá lokálně bez nových oprávnění. Přenos předvoleb nezahrnuje záložky nahrávek ani názvy souborů.

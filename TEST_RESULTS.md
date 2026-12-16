@@ -1,3 +1,15 @@
+# 0.15.0
+
+- Používateľ potvrdil na skoršej inštalácii zobrazenie katalógu a prehrávanie hudby v reálnej Octavii IV. Volant a obnovenie po odpojení zatiaľ neskúšal. Presná verzia APK pri skúške neznáma. Na Galaxy a v aute ostáva overiť aktuálnu verziu. Živý obraz DHU stále chýba.
+- Všetkých 111 miestnych testov prešlo bez vynechaní. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overené desatinné hodnoty a zaokrúhľovanie, samostatné záložky, návrat po prepnutí skladby a zachovanie pevného režimu Jazda pri skrytých kartách.
+- Balíček sk.cockpit, versionCode 19, 4 147 837 bajtov. Overené zipalign, podpisy v2/v3, pôvodný certifikát a zhoda APK, latest.json a sprievodcu stiahnutých z GitHubu. SHA-256 APK `912e7d3ca94744c5d0c4e5395a69a6e2c1fb3701dd4c6726346bc6980f46e2ac`.
+- Prešlo generovanie webu, kontrola rozhodnutí, simulované odoslanie voľby a overenie histórie, odkazu na sprievodcu a príkazu pre Wi-Fi pri šírkach 320, 390, 768 a 1280 px.
+- [Živý cenník TANK ONO](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49889022551) z 16. 12. 2026 sa spároval so všetkými 47 stanicami. Pri každom zo siedmich produktov bola jedna cena na staniciach, ktoré ju uvádzali. Nafta 37,50 Kč/l a Natural 95 35,90 Kč/l na 47 staniciach. Ide o ceny z času overenia.
+- [Počasie](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49889029228) pre Prahu, Bratislavu a Brno aj spracovanie zdrojov MeteoAlarm pre SR a ČR úspešné.
+- [GitHub CI](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888837208) a [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888841006) prešli vrátane kontroly sťahovania a simulovaných stavov ADB.
+- [Inštalácie a spustenie API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888846865) prešli na emulátoroch. Príprava API 33 sa musela zopakovať pred inštaláciou. [Otvorenie APK cez správcu súborov Androidu 13](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888856997) tiež prešlo.
+- [Aktualizácia 0.14.0 → 0.15.0 cez ADB na Androide 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888835773) zachovala prístup k hudbe. Pôvodná aj obnovená pozícia 10 117 ms. [Čistá inštalácia vývojovej zostavy a prehliadanie katalógu MediaBrowser](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49888862259) úspešné.
+
 # 0.14.0
 
 - Všetkých 104 miestnych testov prešlo bez vynechaní. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overená prenosnosť a obmedzenie zálohy, odmietnutie chybných hodnôt bez čiastočného zápisu a pamäť projekcie po odpojení.

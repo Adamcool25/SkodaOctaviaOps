@@ -26,3 +26,6 @@ Katalóg povoľuje vlastnú aplikáciu, dôveryhodné systémové ovládače a A
 
 ## 0.8.3
 Úspešné otvorenie oficiálnej aplikácie ChatGPT zruší čakajúcu obnovu aj vtedy, keď sa už hudba pozastavila pri odpojení. Príznak pending zostáva platný počas čakania na výstup a čítania knižnice. Zruší ho zahájenie prehrávania, odvolanie voľby, otvorenie ChatGPT, vypršanie času alebo chyba obnovy. Táto logika nesleduje rozhovor ani iné aplikácie. Priebežný zápis pozície sa plánuje iba počas prehrávania. Sekundová aktualizácia posuvníka sa plánuje iba pri prehrávaní v zobrazenom prehľade.
+
+## 0.15.0
+Objem paliva a cenu spracujeme desatinnou aritmetikou, zaokrúhli sa až konečná suma. Pri neznámej cene výpočet chýba. Individuálne záložky sú opt-in pre označené nahrávky. Ostatné skladby nemenia spôsob prehrávania. Poradie kariet platí pre normálne zobrazenie telefónu a nijako nerozširuje ponuku počas jazdy. Tým ostanú ovládacie prvky v predvídateľnej polohe aj po prepnutí profilu.

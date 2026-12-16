@@ -47,7 +47,7 @@ V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Č
 
 **Volant a návrat hudby** · Čeká na test
 
-V Octavii se zobrazil katalog a hudba hrála. Zbývá ověřit volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
+V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
 
 **Přehled vývoje a návod do auta** · Hotovo
 
