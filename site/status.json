@@ -1,6 +1,6 @@
 {
   "updated":"2026-12-16",
-  "tests":66,
+  "tests":68,
   "tested":"0.8.4",
   "roadmap":[
     {
@@ -24,7 +24,7 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Pro první přechod na 0.8.4 otevři nové APK nebo použij adb install -r. Balíček pro Windows je určený pro USB.","Cockpit-S24-USB-0.8.4.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.8.4.zip","Stáhnout pro Galaxy S24 Ultra"],
     ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.8.4.zip","Instalátor pro Windows"],
     ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],

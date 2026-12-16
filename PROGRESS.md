@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.3. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.4. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -39,3 +39,6 @@ Web #work zobrazuje tri plánované verzie a kritériá pre 1.0. Sekcia #tablet 
 Gradle offline testDebugUnitTest lintDebug assembleRelease prešlo (4 úlohy vykonané, 73 aktuálnych).
 
 Cockpit-S24-USB-0.8.3.zip je na builds. Windows CI 49800490798 overilo archív, nástroje Google, simulované modely a chybu nedostatku miesta bez úniku detailov. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné (4 vykonané, 73 aktuálnych). Web build.py --check a Chromium na štyroch šírkach prešli. ADB v cloude nenašlo zariadenia. Inštalácia ani spustenie na fyzickom telefóne neboli overené.
+
+0.8.4 pridáva kontrolu aktualizácií, overenie podpisu, verzie a SHA-256 a systémové potvrdenie. Používateľ potvrdil funkčný Cockpit 0.8.3 na S24 Ultra cez bezdrôtové ADB. USB hlásilo USB_CHYBA. Prešlo 68 lokálnych testov, lint a zostavenie, kontroly Windows a stiahnutie APK a latest.json z GitHubu. Testy telefónu s 0.8.4 a auta zostávajú otvorené.
+Na API 35 prešla aktualizácia 0.8.3 → 0.8.4 cez ADB aj prehrávanie. Používateľ hlási pri 0.8.4 neúspešný systémový inštalátor, navrhnutá aktualizácia cez Wi-Fi. Web obsahuje návod v #wifi.

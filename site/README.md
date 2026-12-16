@@ -43,7 +43,7 @@ Stav k 16. 12. 2026
 
 **Aktualizace na Galaxy S24 Ultra** · Čeká na test
 
-Instalace 0.8.3 přes Wi-Fi se povedla. Pro první přechod na 0.8.4 otevři nové APK nebo použij adb install -r. Balíček pro Windows je určený pro USB. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.8.4.zip)
+Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.8.4.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 
@@ -61,7 +61,7 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
 
-Verze 0.8.4 prošla 66 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.8.4 prošla 68 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 

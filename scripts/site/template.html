@@ -46,6 +46,13 @@
 <div id="tablet"><h3>Funguje Android Auto na tabletu T20S?</h3>
 <p>Pro připojení k Octavii přes Android Auto vyžaduje Google <a href="https://support.google.com/androidauto/answer/6348019?hl=cs">kompatibilní telefon</a>. Tablet T20S s Androidem 13 splňuje požadavek Cockpitu na verzi systému. Instalaci na tomto modelu ještě ověřujeme.</p>
 <p>Pokud se instalace podaří, můžeš Cockpit používat přímo na tabletu. V zaparkovaném autě ho zkus spárovat přes Bluetooth a jako zdroj médií vyber tablet. Pokud ho auto přijme, uslyšíš hudbu v reproduktorech. Obraz zůstane na tabletu.</p></div>
+<details id="wifi"><summary>Jak aktualizovat přes Wi-Fi z Windows? <span style="margin-left:auto">＋</span></summary>
+<div class="body">Na vlastním telefonu s povoleným laděním zapni Bezdrátové ladění. Telefon a počítač připoj ke stejné důvěryhodné Wi-Fi. V příkazovém řádku otevři složku s <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform Tools</a>.
+<p>Spusť <code>adb devices</code>. Pokud už vidíš jediný telefon se stavem <code>device</code>, pokračuj rovnou aktualizací. Jinak u spárovaného telefonu zadej <code>adb connect IP:PORT</code> s aktuální adresou a portem z hlavní obrazovky Bezdrátového ladění.</p>
+<p>Nový počítač nejprve spáruj volbou Párovat zařízení pomocí párovacího kódu. Zadej <code>adb pair IP:PORT</code> podle párovacího okna. Kód zadej jen do svého počítače. Připojovací port se liší od párovacího.</p>
+<p>Ulož <a id="wifiApk">podepsané APK</a> do složky s adb. Znovu ověř připojení jediného telefonu a spusť tento příkaz.</p>
+<code id="wifiCommand" style="overflow-wrap:anywhere"></code>
+<p>Po hlášení Success otevři Cockpit. Při chybě si poznamenej pouze kód INSTALL_… Původní aplikaci neodinstalovávej. Po testu vypni bezdrátové ladění.</p></div></details>
 <details><summary>Na telefonu nejde nainstalovat APK <span style="margin-left:auto">＋</span></summary>
 <div class="body">Pokud instalaci omezuje správce, požádej ho o schválení a instalaci povolenou cestou. <a href="https://github.com/Adamcool25/SkodaOctaviaOps/blob/main/IT_REVIEW.md">Podklady pro správce ↗</a>
 <p>Pokud schválení není možné, použij jiný kompatibilní telefon s Android Auto, na který můžeš Cockpit nainstalovat. Do auta připoj právě tento telefon. Tablet, tento web ani samotný USB disk ho nenahradí.</p>
@@ -67,6 +74,8 @@ const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('cs-CZ',{day:'numeric
 const link=(v,zip=false)=>raw+'Cockpit-'+(zip?'source-':'')+encodeURIComponent(v)+(zip?'.zip':'.apk');
 function render(data){
  const [v,d,title]=data.releases[0];
+ el('wifiApk').href=link(v);
+ el('wifiCommand').textContent='adb install -r Cockpit-'+v+'.apk';
  el('plans').innerHTML=data.roadmap.map(item=>
    '<article class="card plan"><div class="row"><b>'+esc(item.version)+'</b><span class="stage">'+esc(item.stage)+'</span></div>'+
    '<h3>'+esc(item.title)+'</h3><p>'+esc(item.summary)+'</p><details><summary>Podrobnosti'+down+'</summary><ul>'+

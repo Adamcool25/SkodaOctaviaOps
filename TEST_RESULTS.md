@@ -1,3 +1,10 @@
+# 0.8.4
+- [Android 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49806551041) na emulátore úspešne aktualizoval podpísanú 0.8.3 na 0.8.4 cez ADB. Prístup k hudbe zostal povolený, prešli aj skúšky prehrávania. Používateľ hlási zlyhanie bežného inštalátora na telefóne, príčinu zatiaľ nepoznáme.
+
+- Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. 68 testov bez zlyhaní a vynechaní. Lint 0 chýb, 2 upozornenia (ExportedService a ViewConstructor).
+- Testy pokrývajú kontrolu verzie a podpisu, odlišný balíček, chybný formát údajov, výpočet SHA-256, jazyk, označenie aktualizácie v nastaveniach a obmedzenie URI na priečinok aktualizácií. APK a latest.json z raw.githubusercontent.com sú identické s lokálnymi súbormi. Zipalign, podpisy v2/v3 a zhodný pôvodný certifikát overené. Verzia 12, 4 102 725 bajtov, SHA-256 `22eca6d9137781ec560768ed81889620b31c6243edcbc3d55f3b54669cb7e87d`.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49806556452) overilo oba balíčky a simulované zariadenia. Používateľ potvrdil 0.8.3 na S24 Ultra cez ADB po Wi-Fi. Test 0.8.4 na fyzickom telefóne a v Octavii, DHU aj úplný prechod cez nové tlačidlo na ďalšie vydanie zostávajú otvorené.
+
 # 0.8.3
 
 - Pred opravou simulovaný návrat projekcie po otvorení ChatGPT znovu zapol prehrávanie napriek očakávanej pauze. Po oprave prešlo všetkých 61 lokálnych testov bez zlyhaní a vynechaní. Medzi novými testami sú návrat po odpojení, ručná pauza, vypnutá automatika, nedostupný výstup, otvorenie ChatGPT po odpojení a zrušenie obnovy počas čakania. Robolectric volá obsluhu pripojenia služby a simuluje cieľovú aplikáciu. Nejde o fyzické pripojenie ani hovor cez ChatGPT Voice.

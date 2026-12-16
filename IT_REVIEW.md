@@ -3,12 +3,13 @@
 Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níže uvedenou soukromou aplikaci a případně ji zpřístupnit přes firemní katalog nebo jiné schválené testovací prostředí. Nežádám o vypnutí bezpečnostních pravidel. Projekt není oficiálním produktem Škoda Auto.
 
 ## Identifikace
-- Škoda AI Cockpit 0.8.3, soubor Cockpit-0.8.3.apk, balíček sk.cockpit, versionCode 11, minimum API 26, cílové API 35.
-- SHA-256 souboru `9fb60c8c33f139e9319a6b935fdf727563e8255d4469a65381af22ac90b601f3`
+- Škoda AI Cockpit 0.8.4, soubor Cockpit-0.8.4.apk, balíček sk.cockpit, versionCode 12, minimum API 26, cílové API 35.
+- SHA-256 souboru `22eca6d9137781ec560768ed81889620b31c6243edcbc3d55f3b54669cb7e87d`
 - SHA-256 osobního podpisového certifikátu APK v3 `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`
-- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.8.3.apk`. Soukromý klíč není k posouzení potřeba.
+- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.8.4.apk`. Soukromý klíč není k posouzení potřeba.
 
 ## Funkce a data
+- Kontrola dostupné verze čte latest.json z raw.githubusercontent.com při otevření panelu nebo na vyžádání. Stahování APK zahájí uživatel. REQUEST_INSTALL_PACKAGES umožní požádat o instalaci, kterou potvrzuje uživatel v Androidu. Ověřuje se hash, podpis, balíček a číslo verze. Instalátor dostane pouze čtení URI staženého souboru.
 - Místní přehrávač Media3 pro Android Auto. Exportovaná MediaLibraryService a přijímač ovládání médií. Bez úprav vozidla. Android Auto může omezit dostupnost podle zdroje instalace a profilu.
 - Oprávnění APK zahrnují READ_MEDIA_AUDIO, READ_EXTERNAL_STORAGE do API 32, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK, INTERNET, ACCESS_NETWORK_STATE, ACCESS_COARSE_LOCATION a vlastní podpisové oprávnění pro interní přijímače. Volitelný přístup ke složkám přes systémový výběr. Aplikace sama nevyžaduje oprávnění RECORD_AUDIO ani polohu na pozadí.
 - Místně se ukládají předvolby, identifikátory skladeb, zvolené složky, volitelně adresa domova, město, název výstupu, mezipaměť cen a stanic a posledních 50 diagnostických událostí. Export diagnostiky a zálohu playlistů spouští uživatel. Nešifrovaná záloha může obsahovat názvy souborů.
@@ -16,4 +17,4 @@ Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níž
 - Externí aplikace obsluhují navigaci a Mapy Google, systémové rozpoznávání řeči a oficiální aplikaci ChatGPT. Jejich přenosy dat a přihlášení se řídí pravidly příslušných služeb. Rozpoznávání preferuje offline režim, může však použít síť. Při testu nepoužívat firemní údaje.
 
 ## Rozsah ověření
-Lokální sestavení, podpis, statická analýza a 61 místních automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.
+Lokální sestavení, podpis, statická analýza a 68 místních automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.

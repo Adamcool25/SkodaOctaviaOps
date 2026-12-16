@@ -19,6 +19,27 @@ import static org.junit.Assert.*;
 @Config(sdk=35)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
+    @Test public void updateNoticeOnlyAppearsInsideSettings(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).putString("language","cs")
+            .putLong("updateTime",System.currentTimeMillis()).putInt("updateCode",BuildConfig.VERSION_CODE+1)
+            .putString("updateName","5.0.0").commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard activity=controller.get();
+            assertNull(ShadowAlertDialog.getLatestAlertDialog());
+            tap(activity,R.string.settings);
+            AlertDialog settings=ShadowAlertDialog.getLatestAlertDialog();
+            assertEquals("Aktualizace •",settings.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
+            assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        }
+    }
+    @Test public void installerUriCannotShareOtherCachedFiles(){
+        var app=RuntimeEnvironment.getApplication();
+        File cache=app.getCacheDir();
+        var uri=androidx.core.content.FileProvider.getUriForFile(app,"sk.cockpit.updates",new File(cache,"updates/test.apk"));
+        assertEquals("content://sk.cockpit.updates/release/test.apk",uri.toString());
+        assertThrows(IllegalArgumentException.class,()->androidx.core.content.FileProvider.getUriForFile(
+            app,"sk.cockpit.updates",new File(cache,"private.txt")));
+    }
     @Test public void projectionForcesQuietModeAndRestoresManualPreference(){
         var app=RuntimeEnvironment.getApplication();
         var panel=new CockpitPanel(app,false,()->null,event->{});
