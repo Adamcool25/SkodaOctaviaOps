@@ -9,6 +9,6 @@ SHA-256 podpisového certifikátu všetkých šestnástich zostáv je `dbf71b4e5
 
 [Pomocník pre vlastný tablet T20S a Windows](Cockpit-T20S-USB-0.12.0.zip) obsahuje český návod, kontrolný skript a podpísané APK 0.12.0. Vyžaduje internet na PC pre nástroje Google. [Zdroj skriptu](https://github.com/Adamcool25/SkodaOctaviaOps/blob/main/scripts/windows/Cockpit-USB.cmd).
 
-[Android Auto na PC cez USB pre Windows x64](Cockpit-DHU-Windows.zip) obsahuje český návod a voliteľný [spúšťač](https://github.com/Adamcool25/SkodaOctaviaOps/tree/main/scripts/dhu). Po súhlase stiahne overovaný nástroj Google DHU 2.1. Potrebuje telefón s Android Auto a dátový kábel. Inštalácia APK do tabletu je samostatná.
+[Android Auto na PC cez Wi-Fi alebo USB pre Windows x64](Cockpit-DHU-Windows.zip) obsahuje český návod a voliteľný [spúšťač](https://github.com/Adamcool25/SkodaOctaviaOps/tree/main/scripts/dhu). Po súhlase stiahne overovaný nástroj Google DHU 2.1. Potrebuje telefón s Android Auto a spárované ADB alebo dátový kábel. Inštalácia APK do tabletu je samostatná.
 
 [Windows USB pre Galaxy S24 Ultra](Cockpit-S24-USB-0.12.0.zip) · Rozbaľte archív a spustite Cockpit-S24.cmd.

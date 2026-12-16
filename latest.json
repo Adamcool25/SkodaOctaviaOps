@@ -1,7 +1,7 @@
 {
-  "version": "0.12.0",
-  "code": 16,
-  "sha256": "97bce9956e0f3e634367c5c68a43d2df7acda55367d472efd456f5f148b5fad8",
-  "sk": "V katalógu telefónu aj Android Auto nájdete naposledy hrané albumy a playlisty. Pri parkovaní môžete presunúť nasledujúce skladby a uložiť front ako playlist. Voliteľný ReplayGain stíši hlasnejšie skladby so značkou REPLAYGAIN_TRACK_GAIN.",
-  "cs": "Naposledy hraná alba a playlisty najdeš v katalogu na telefonu i v Android Auto. Při parkování otevři frontu, přesuň další skladby nebo ulož pořadí jako nový playlist.\nV Nastavení můžeš zapnout ReplayGain. U skladeb s podporovanou značkou ztlumí hlasitější nahrávky. Hlasitost telefonu zůstane stejná."
+  "version": "0.13.0",
+  "code": 17,
+  "sha256": "2af029e172996d59384c1e332369dbda220d91ea95b62ac29f52906a96363048",
+  "sk": "V nastaveniach telefónu si zvoľte profil vodiča a čas automatického nočného režimu. Každý profil si pamätá jazyk, vzhľad a hudobné predvoľby. V Android Auto ostáva hudobný katalóg. Na PC ho môžete vyskúšať cez Google DHU s Wi-Fi alebo USB.",
+  "cs": "V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.\nHudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB."
 }
