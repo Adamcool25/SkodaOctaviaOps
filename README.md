@@ -2,11 +2,13 @@
 
 Návrat k hudbě bez překvapení
 
+[Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
+
 [**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.3.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 ## Na čem pracuji
 
-Stav k 15. 12. 2026
+Stav k 16. 12. 2026
 
 **Instalace na tabletu T20S** · Čeká na test
 
@@ -15,6 +17,10 @@ Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu 
 **Android Auto v Octavii IV** · Čeká na test
 
 Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
+
+**Přehled vývoje a návod do auta** · Hotovo
+
+Na webu najdeš změny v jednotlivých verzích, aktuální úkoly a postup pro připojení k Octavii.
 
 **Hudba po odpojení** · Hotovo
 
