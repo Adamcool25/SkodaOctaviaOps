@@ -2,10 +2,31 @@
   "updated":"2026-12-16",
   "tests":61,
   "tested":"0.8.3",
+  "roadmap":[
+    {
+      "version":"0.8.4","stage":"Nejbližší krok","title":"Instalace bez hádání",
+      "summary":"Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.",
+      "features":["Přidat kontrolu pro Galaxy S24 Ultra vedle instalátoru pro T20S.","Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."],
+      "check":"Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem."
+    },
+    {
+      "version":"0.9.0","stage":"V plánu","title":"Oblíbené stanice TANK ONO",
+      "summary":"Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v celém seznamu.",
+      "features":["Připnout oblíbené stanice a zapamatovat si vybrané palivo.","Řadit podle ceny nebo vzdálenosti. Ukázat stáří cen a označit stanice bez dostupné ceny."],
+      "check":"Porovnat údaje s oficiálním ceníkem a vyzkoušet režim bez internetu i bez povolené polohy."
+    },
+    {
+      "version":"0.10.0","stage":"Návrh","title":"Hlasový přehled před cestou",
+      "summary":"Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.",
+      "features":["Vybrat si v telefonu, které informace se mají přečíst a v jakém pořadí.","Přidat český a slovenský povel. Při výpadku sítě upozornit na stáří údajů."],
+      "check":"Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy."
+    }
+  ],
+  "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
     ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.8.3.zip","Instalátor pro Windows"],
     ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
-    ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš změny v jednotlivých verzích, aktuální úkoly a postup pro připojení k Octavii."],
+    ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],
   "releases":[

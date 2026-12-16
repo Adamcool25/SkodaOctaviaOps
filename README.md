@@ -6,6 +6,37 @@ Návrat k hudbě bez překvapení
 
 [**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.3.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
+## Plán dalších verzí
+
+### 0.8.4 · Instalace bez hádání (Nejbližší krok)
+
+Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.
+
+- Přidat kontrolu pro Galaxy S24 Ultra vedle instalátoru pro T20S.
+- Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby.
+
+Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem.
+
+### 0.9.0 · Oblíbené stanice TANK ONO (V plánu)
+
+Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v celém seznamu.
+
+- Připnout oblíbené stanice a zapamatovat si vybrané palivo.
+- Řadit podle ceny nebo vzdálenosti. Ukázat stáří cen a označit stanice bez dostupné ceny.
+
+Porovnat údaje s oficiálním ceníkem a vyzkoušet režim bez internetu i bez povolené polohy.
+
+### 0.10.0 · Hlasový přehled před cestou (Návrh)
+
+Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.
+
+- Vybrat si v telefonu, které informace se mají přečíst a v jakém pořadí.
+- Přidat český a slovenský povel. Při výpadku sítě upozornit na stáří údajů.
+
+Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy.
+
+Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie. Pořadí i obsah verzí se mohou změnit.
+
 ## Na čem pracuji
 
 Stav k 16. 12. 2026
@@ -20,7 +51,7 @@ Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z 
 
 **Přehled vývoje a návod do auta** · Hotovo
 
-Na webu najdeš změny v jednotlivých verzích, aktuální úkoly a postup pro připojení k Octavii.
+Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii.
 
 **Hudba po odpojení** · Hotovo
 
