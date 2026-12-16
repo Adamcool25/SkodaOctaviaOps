@@ -5,8 +5,8 @@ set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 cd /d "%SystemRoot%\System32" || exit /b 1
 set "CHECK=0"
 if /i "%~1"=="--self-check" set "CHECK=1"
-set "VERSION=0.14.0"
-set "HASH=c0313c9e334fdade562aaa46be420423afae00fe7e595e99325ff7e6b831e857"
+set "VERSION=0.15.0"
+set "HASH=912e7d3ca94744c5d0c4e5395a69a6e2c1fb3701dd4c6726346bc6980f46e2ac"
 echo Cockpit %VERSION% - Windows x64
 if "%CHECK%"=="1" goto prepare
 echo Jen pro vlastni zarizeni pri parkovani. Odpoj ostatni telefony i emulatory.

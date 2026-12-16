@@ -131,7 +131,7 @@ public final class FuelActivity extends Activity {
                     if(official(Uri.parse(data.page))) pricePage=data.page;
                     String time=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(data.fetched));
                     String stamp=getString(data.stale?R.string.prices_stale:R.string.prices_fetched,time);
-                    if(data.stations.isEmpty()) showPrices(stamp,"",data.rows);
+                    if(data.stations.isEmpty()){currentPrices=data;priceTitle=stamp;refreshBoard();}
                     else {
                         currentPrices=data;
                         priceTitle=getString(R.string.valid_from,data.validFrom)+" · "+stamp;
@@ -153,6 +153,25 @@ public final class FuelActivity extends Activity {
     private boolean byPrice,availableOnly=true;
     private Button productButton,sortButton,filterButton,favButton;
     private String product;
+    private Button amount;
+    private java.math.BigDecimal litres;
+    private void enterLitres(){
+        EditText field=new EditText(this);
+        field.setHint("40,5");
+        field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        if(litres!=null)field.setText(litres.toPlainString());
+        new android.app.AlertDialog.Builder(this).setTitle(lang("Množstvo v litroch","Množství v litrech"))
+            .setView(field).setPositiveButton("OK",(d,i)->{
+                var value=FillCost.litres(field.getText().toString());
+                if(value==null){
+                    Toast.makeText(this,lang("Zadajte 0,001 až 999,999 l","Zadej 0,001 až 999,999 l"),Toast.LENGTH_LONG).show();
+                    return;
+                }
+                litres=value;
+                refreshBoard();
+            }).setNegativeButton(android.R.string.cancel,null)
+            .setNeutralButton(lang("Vymazať","Vymazat"),(d,i)->{litres=null;refreshBoard();}).show();
+    }
     private Set<String> favorites;
     private String lang(String sk,String cs){
         return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs")?cs:sk;
@@ -190,6 +209,7 @@ public final class FuelActivity extends Activity {
                     refreshBoard();
                 }).show();
         });
+        amount=action(content,"",false,this::enterLitres);
         sortButton=action(content,"",false,()->{byPrice=!byPrice;refreshBoard();});
         filterButton=action(content,"",false,()->{availableOnly=!availableOnly;refreshBoard();});
         refreshBoard();
@@ -197,6 +217,9 @@ public final class FuelActivity extends Activity {
     private void refreshBoard(){
         productButton.setText("Moje palivo  ·  "+product+"  ▾");
         favButton.setText("★  "+lang("Obľúbené stanice","Oblíbené stanice")+"  ·  "+favorites.size());
+        amount.setVisibility(currentPrices==null?View.GONE:View.VISIBLE);
+        amount.setText(litres==null?lang("Koľko zaplatím?","Kolik zaplatím?"):litres.toPlainString().replace('.',',')+" l  ▾");
+        if(currentPrices!=null&&currentPrices.stations.isEmpty())showPrices(priceTitle,"",currentPrices.rows);
         boolean loaded=currentPrices!=null&&!currentPrices.stations.isEmpty();
         sortButton.setVisibility(loaded&&!distances.isEmpty()?View.VISIBLE:View.GONE);
         filterButton.setVisibility(View.GONE);
@@ -209,7 +232,7 @@ public final class FuelActivity extends Activity {
                 lang("Skryť stanice bez ceny","Skrýt stanice bez ceny"));
         }
         String header=product+"  ·  "+(board.common==null?
-            (board.prices.isEmpty()?lang("Bez ceny","Cena chybí"):lang("Ceny podľa stanice","Ceny podle stanice")):board.common+" Kč/l");
+            (board.prices.isEmpty()?lang("Bez ceny","Cena chybí"):lang("Ceny podľa stanice","Ceny podle stanice")):board.common+" Kč/l"+FillCost.total(litres,board.common));
         StringBuilder text=new StringBuilder(header).append("\n").append(priceTitle);
         if(board.missing>0)text.append("\n").append("Stanice s cenou").append(" · ")
             .append(board.prices.size()).append("/").append(currentPrices.stations.size());
@@ -219,7 +242,7 @@ public final class FuelActivity extends Activity {
             String line=(favorites.contains(name)?"★ ":"")+name;
             if(distances.containsKey(name))line+=String.format(Locale.getDefault()," · %.1f km",distances.get(name));
             if(price==null)line+=" · "+"bez ceny";
-            else if(!price.equals(board.common))line+=" · "+price+" Kč/l";
+            else if(!price.equals(board.common))line+=" · "+price+" Kč/l"+FillCost.total(litres,price);
             labels.add(line);
             if(favorites.contains(name)||name.equals(nearestName)||(price!=null&&board.common!=null&&!price.equals(board.common)))
                 text.append("\n").append(line);
@@ -231,7 +254,7 @@ public final class FuelActivity extends Activity {
             .setItems(labels.toArray(new String[0]),(dialog,i)->{
                 String name=board.names.get(i);
                 StringBuilder details=new StringBuilder(priceTitle);
-                currentPrices.stations.get(name).forEach((fuel,amount)->details.append("\n").append(fuel).append("    ").append(amount).append(" Kč/l"));
+                currentPrices.stations.get(name).forEach((fuel,amount)->details.append("\n").append(fuel).append("    ").append(amount).append(" Kč/l").append(FillCost.total(litres,amount)));
                 var info=new android.app.AlertDialog.Builder(this).setTitle(name).setMessage(details)
                     .setNegativeButton(android.R.string.cancel,null);
                 try {
@@ -246,7 +269,7 @@ public final class FuelActivity extends Activity {
     private void showPrices(String stamp,String station,Map<String,String> rows){
         StringBuilder summary=new StringBuilder(stamp);
         if(!station.isEmpty()) summary.append("\n\n").append(station);
-        rows.forEach((name,price)->summary.append("\n").append(name).append("    ").append(price).append(" Kč/l"));
+        rows.forEach((name,price)->summary.append("\n").append(name).append("    ").append(price).append(" Kč/l").append(FillCost.total(litres,price)));
         priceSummary.setText(summary.append("\n").append(getString(R.string.price_notice)).toString());
     }
 

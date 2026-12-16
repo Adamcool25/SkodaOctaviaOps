@@ -687,4 +687,19 @@ public class DashboardTest {
         c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
         assertTrue(prefs.getBoolean("seenProjection",false));
     }
+
+    @Test public void markedRecordingResumesAfterChangingTracks(){
+        songs();
+        var c=service.get();
+        var items=Library.scan(c);
+        var books=new Bookmarks(c);
+        var player=c.getSessions().get(0).getPlayer();
+        player.setMediaItems(items,0,32000);
+        books.mark(items.get(0).mediaId,32000);
+        player.seekToDefaultPosition(1);
+        player.seekToDefaultPosition(0);
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals(32000,player.getCurrentPosition());
+        assertFalse(books.has(items.get(1).mediaId));
+    }
 }

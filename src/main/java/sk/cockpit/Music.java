@@ -21,6 +21,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     private static final androidx.lifecycle.MutableLiveData<Player> active=new androidx.lifecycle.MutableLiveData<>();
     static androidx.lifecycle.LiveData<Player> activePlayer(){return active;}
     private ExoPlayer player;
+    private Bookmarks books;
     private SharedPreferences prefs;
     private final Handler timer=new Handler(Looper.getMainLooper());
     private final ListeningExecutorService io=MoreExecutors.listeningDecorator(java.util.concurrent.Executors.newSingleThreadExecutor());
@@ -41,6 +42,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     @Override public void onCreate() {
         super.onCreate();
         prefs=Library.prefs(this);
+        books=new Bookmarks(this);
         player=new ExoPlayer.Builder(this).setAudioAttributes(AudioAttributes.DEFAULT,true)
             .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_LOCAL).build();
         player.setShuffleModeEnabled(prefs.getBoolean("shuffle",false));
@@ -55,6 +57,17 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
             }
             @Override public void onRepeatModeChanged(int mode){
                 prefs.edit().putInt("repeat",mode).apply();
+            }
+            @Override public void onPositionDiscontinuity(Player.PositionInfo old,Player.PositionInfo next,int reason){
+                if(old.mediaItem!=null && (next.mediaItem==null||!old.mediaItem.mediaId.equals(next.mediaItem.mediaId))){
+                    String id=old.mediaItem.mediaId;
+                    books.remember(id,reason==Player.DISCONTINUITY_REASON_AUTO_TRANSITION?0:old.positionMs,C.TIME_UNSET);
+                }
+            }
+            @Override public void onMediaItemTransition(MediaItem item,int reason){
+                if(destroyed||item==null||reason==Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT)return;
+                long bookmark=books.start(item.mediaId,0);
+                if(bookmark>0&&player.getCurrentPosition()==0)player.seekTo(bookmark);
             }
             @Override public void onPlayerError(PlaybackException error){
                 Events.record(Music.this,Events.Event.PLAYER_ERROR);
@@ -90,6 +103,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     };
     private void save(){
         MediaItem t=player.getCurrentMediaItem();
+        if(t!=null)books.remember(t.mediaId,player.getCurrentPosition(),player.getDuration());
         if(t!=null) prefs.edit().putString("last",t.mediaId).putLong("position",player.getCurrentPosition()).apply();
     }
     void onConnection(int type){
@@ -200,7 +214,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
                 if(query!=null ? Rules.clean(t.mediaMetadata.title+" "+t.mediaMetadata.artist).contains(Rules.clean(query)) :
                         id.isEmpty() || id.equals(t.mediaId)){
                     prefs.edit().putString("queue",songs==all?"all":group).apply();
-                    return new MediaItemsWithStartPosition(songs,i,position);
+                    return new MediaItemsWithStartPosition(songs,i,books.start(t.mediaId,position));
                 }
             }
             songs=all;

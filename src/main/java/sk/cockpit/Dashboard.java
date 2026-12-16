@@ -86,6 +86,10 @@ public final class Dashboard extends ComponentActivity {
             case "location" -> locate();
             case "fuel" -> startActivity(new Intent(this,FuelActivity.class));
             case "queue" -> queue();
+            case "back15" -> {
+                if(player!=null&&player.isCurrentMediaItemSeekable())
+                    player.seekTo(Bookmarks.back(player.getCurrentPosition()));
+            }
             case "home" -> {
                 if(prefs.getString("home","").isEmpty())
                     input("Adresa domova","",s->prefs.edit().putString("home",s.trim()).apply());
@@ -113,7 +117,16 @@ public final class Dashboard extends ComponentActivity {
             names[i]=item.mediaMetadata.title+" · "+item.mediaMetadata.artist;
             ids[i]=item.mediaId;
         }
+        MediaItem current=player.getCurrentMediaItem();
+        if(current==null)return;
+        Bookmarks books=new Bookmarks(this);
         dialog().setTitle(R.string.queue_title)
+            .setNegativeButton(books.has(current.mediaId)?tr("Zrušiť záložku","Zrušit záložku"):tr("Audiokniha","Audiokniha"),(d,n)->{
+                if(inDrive()||player==null||!current.equals(player.getCurrentMediaItem()))return;
+                if(books.has(current.mediaId))books.remove(current.mediaId);
+                else books.mark(current.mediaId,player.getCurrentPosition());
+                update();
+            })
             .setNeutralButton(tr("Poradie","Pořadí"),(d,n)->editQueue(names,ids))
             .setPositiveButton(R.string.new_playlist,(d,n)->{
                 if(count==0){notice(getString(R.string.empty));return;}
@@ -126,7 +139,8 @@ public final class Dashboard extends ComponentActivity {
             })
             .setSingleChoiceItems(names,player.getCurrentMediaItemIndex(),(d,i)->{
                 if(!ui.quiet() && i<player.getMediaItemCount() && ids[i].equals(player.getMediaItemAt(i).mediaId)){
-                    player.seekToDefaultPosition(i);
+                    if(books.has(ids[i]))player.seekTo(i,books.start(ids[i],0));
+                    else player.seekToDefaultPosition(i);
                     player.play();
                 }
                 d.dismiss();
@@ -284,6 +298,7 @@ public final class Dashboard extends ComponentActivity {
         ui.heart.setVisibility(t!=null && !ui.quiet()?View.VISIBLE:View.GONE);
         ui.cover.setVisibility(View.GONE);
         ui.nextUp.setVisibility(View.GONE);
+        ui.back15.setVisibility(t!=null&&!ui.quiet()&&new Bookmarks(this).has(t.mediaId)?View.VISIBLE:View.GONE);
         if(t==null){
             art="";
             ui.cover.setImageDrawable(null);
@@ -799,7 +814,8 @@ public final class Dashboard extends ComponentActivity {
         String[] themes={"Noc","Deň","Systém"};
         dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace"),tr("Hlasové povely","Hlasové povely"),
             tr("Automatická noc","Automatická noc"),tr("Profily vodičov","Profily řidičů"),
-            tr("Pred pripojením","Před připojením"),tr("Záloha predvolieb","Záloha předvoleb")},(d,i)->{
+            tr("Pred pripojením","Před připojením"),tr("Záloha predvolieb","Záloha předvoleb"),tr("Karty panela","Karty panelu")},(d,i)->{
+            if(i==16)new PanelOrder(prefs).edit(this);
             if(i==14)carCheck();
             if(i==15)settingsFile();
             if(i==12)drivers.night();

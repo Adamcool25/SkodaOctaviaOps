@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: 54ed2d008c5192dc2278338c4eb1bd0a666b5655
+          ref: 2863dc258f02379e1ed7a15f881ea3c58ecf3218
           path: signed-apks
           persist-credentials: false
       - uses: actions/setup-java@v5
@@ -64,7 +64,7 @@ jobs:
           adb shell wm dismiss-keyguard || true
           adb shell wm size 1920x1200
           adb shell wm density 240
-          apk=signed-apks/Cockpit-0.14.0.apk
+          apk=signed-apks/Cockpit-0.15.0.apk
           if [[ "${{ inputs.file_manager }}" == true && "${{ matrix.api }}" == 33 ]]; then
             python3 scripts/installer-ui.py "$(basename "$apk")"
           else
@@ -74,7 +74,7 @@ jobs:
             }
           fi
           adb shell dumpsys package sk.cockpit >build/tablet/package.txt
-          grep -F 'versionName=0.14.0' build/tablet/package.txt
+          grep -F 'versionName=0.15.0' build/tablet/package.txt
           adb shell am start -W -n sk.cockpit/.Dashboard
           sleep 5
           adb exec-out screencap -p >build/tablet/first.png
@@ -87,11 +87,11 @@ jobs:
           echo "::notice::Signed APK installed and launched on tablet API ${{ matrix.api }}"
           if [[ "${{ matrix.api }}" == 33 ]]; then
             adb uninstall sk.cockpit
-            if adb install --no-incremental signed-apks/Cockpit-0.13.0.apk >build/tablet/old.log 2>&1; then
-              echo "::notice::0.13.0 clean install also succeeded"
+            if adb install --no-incremental signed-apks/Cockpit-0.14.0.apk >build/tablet/old.log 2>&1; then
+              echo "::notice::0.14.0 clean install also succeeded"
               adb install --no-incremental -r "$apk"
             else
-              echo "::warning::0.13.0 clean install failed $(tail -1 build/tablet/old.log)"
+              echo "::warning::0.14.0 clean install failed $(tail -1 build/tablet/old.log)"
             fi
           fi
       - if: always()

@@ -17,7 +17,8 @@ final class CockpitPanel {
     final TextView title,detail,status,weather,caption;
     final ImageView cover;
     final Timeline timeline;
-    final Button toggle,returnMusic,nextUp,heart;
+    final Button toggle,returnMusic,nextUp,heart,back15;
+    private Runnable arrange;
     private final Button drive,settings;
     private final Context c;
     private final int ink,muted,accent,panel,tile;
@@ -197,6 +198,8 @@ final class CockpitPanel {
         playIcon(false);
         Button next=key(transport,"",0,60,0,"next");
         glyph(next,R.drawable.ic_next,ink,32,R.string.next);
+        back15=key(lower,"↶  15 s",0,48,0,"back15");
+        back15.setVisibility(View.GONE);
         nextUp=key(lower,"",0,48,0,"queue");
         nextUp.setVisibility(View.GONE);
         nextUp.setSingleLine(true);
@@ -244,6 +247,25 @@ final class CockpitPanel {
         key(pair,"TANK ONO",R.drawable.ic_fuel,78,0,"fuel").setContentDescription(c.getString(R.string.fuel));
         key(pair,c.getString(R.string.go_home),R.drawable.ic_home,78,0,"home");
         key(shortcuts,c.getString(R.string.journeys),R.drawable.ic_journey,56,0,"journeys");
+        PanelOrder layout=new PanelOrder(Library.prefs(c));
+        arrange=()->{
+            left.removeAllViews();
+            right.removeAllViews();
+            // The drive layout stays fixed even when the parked panel is customized.
+            int index=0;
+            for(String id:quiet?PanelOrder.CARDS:layout.order){
+                LinearLayout card=switch(id){
+                    case "player"->player;
+                    case "tools"->tools;
+                    case "weather"->sky;
+                    default->shortcuts;
+                };
+                if(!quiet&&layout.hidden.contains(id)){card.setVisibility(View.GONE);continue;}
+                card.setVisibility(quiet&&(card==tools||card==shortcuts)?View.GONE:View.VISIBLE);
+                (index++<2?left:right).addView(card);
+            }
+            right.setVisibility(!quiet&&index<=2?View.GONE:View.VISIBLE);
+        };
         manual=Library.prefs(c).getBoolean("quiet",false);
         connection(false);
     }
@@ -294,12 +316,14 @@ final class CockpitPanel {
         if(wide){drive.setText(mode);lineIcon(drive,symbol,accent);}
         else glyph(drive,symbol,accent,26,mode);
         for(View v:new View[]{tools,shortcuts,forecastActions,settings}) v.setVisibility(quiet?View.GONE:View.VISIBLE);
+        arrange.run();
         forecastLayout();
         weather.setTextSize(quiet && wide?22:18);
         if(quiet){
             heart.setVisibility(View.GONE);
             cover.setVisibility(View.GONE);
             nextUp.setVisibility(View.GONE);
+            back15.setVisibility(View.GONE);
         }
         hero.setBackground(quiet?shape(0xff122c2a,0):new PassArtwork(panel==0xffffffff));
         hero.setMinimumHeight(dp(shortScreen?110:wide?205:145));

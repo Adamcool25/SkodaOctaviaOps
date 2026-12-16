@@ -1,3 +1,6 @@
+# 0.15.0
+V TANK ONO po načítaní cien zadajte počet litrov a uvidíte odhad celkovej sumy. Vo fronte označte nahrávku ako audioknihu pre zapamätanie pozície a návrat o 15 sekúnd. V Nastaveniach → Ďalšie → Karty panela zmeňte poradie a viditeľnosť kariet telefónu.
+
 # 0.14.0
 V Nastaveniach → Ďalšie skontrolujte pred pripojením hudbu a prehrávač alebo preneste predvoľby bez adries. Sprievodca pre Windows podporuje párovanie a inštaláciu cez Wi-Fi aj kontrolu pripojenia USB.
 
