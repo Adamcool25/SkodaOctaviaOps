@@ -45,6 +45,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
             .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_LOCAL).build();
         player.setShuffleModeEnabled(prefs.getBoolean("shuffle",false));
         player.setRepeatMode(prefs.getInt("repeat",Player.REPEAT_MODE_OFF));
+        prefs.registerOnSharedPreferenceChangeListener(gainListener);
         session=new MediaLibrarySession.Builder(this,player,this).build();
         addSession(session);
         active.setValue(player);
@@ -70,11 +71,23 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
                 timer.removeCallbacks(checkpoint);
                 if(playing && !destroyed)timer.postDelayed(checkpoint,5000);
             }
-            @Override public void onEvents(Player p,Player.Events events){save();}
+            @Override public void onEvents(Player p,Player.Events events){
+                if(destroyed)return;
+                if(events.contains(Player.EVENT_TRACKS_CHANGED) && prefs.getBoolean("gain",false))
+                    ReplayGain.apply(p,true);
+                if(p.isPlaying() && p.getCurrentMediaItem()!=null &&
+                        events.containsAny(Player.EVENT_IS_PLAYING_CHANGED,Player.EVENT_MEDIA_ITEM_TRANSITION)){
+                    Recent.played(Music.this,p.getCurrentMediaItem(),prefs.getString("queue","all"));
+                }
+                save();
+            }
         });
         car=new CarConnection(this);
         car.getType().observeForever(connection);
     }
+    private final SharedPreferences.OnSharedPreferenceChangeListener gainListener=(p,key)->{
+        if(!destroyed && "gain".equals(key))ReplayGain.apply(player,p.getBoolean("gain",false));
+    };
     private void save(){
         MediaItem t=player.getCurrentMediaItem();
         if(t!=null) prefs.edit().putString("last",t.mediaId).putLong("position",player.getCurrentPosition()).apply();
@@ -203,6 +216,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     }
     @Override public void onDestroy(){
         destroyed=true;
+        prefs.unregisterOnSharedPreferenceChangeListener(gainListener);
         car.getType().removeObserver(connection);
         timer.removeCallbacksAndMessages(null);
         save();

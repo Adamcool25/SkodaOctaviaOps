@@ -70,7 +70,7 @@ public final class BrowserCheck extends Instrumentation {
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
             connect();
             var root=list("root");
-            for(String section:List.of("all","album","artist","dir","playlists"))named(root,section,true);
+            for(String section:List.of("all","album","artist","dir","playlists","recent"))named(root,section,true);
             var all=list("all");
             for(int tone:new int[]{440,660,770,880})named(all,"Cockpit "+tone,false);
             named(list("album"),"album:Cockpit demo",true);

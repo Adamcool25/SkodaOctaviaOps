@@ -10,9 +10,9 @@ android {
  defaultConfig {
   minSdk 26
   targetSdk 35
-  versionCode 15
+  versionCode 16
   testInstrumentationRunner "sk.cockpit.BrowserCheck"
-  versionName "0.11.0"
+  versionName "0.12.0"
  }
 }
 dependencies {

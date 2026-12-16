@@ -45,6 +45,12 @@ final class PlaylistStore {
         editor.putStringSet(key,new HashSet<>(items)).putString("order:"+key,new JSONArray(items).toString());
     }
 
+    static void saveQueue(Context c,List<String> items){
+        SharedPreferences.Editor editor=Library.prefs(c).edit().putString("queue","manualQueue");
+        stage(editor,"manualQueue",items);
+        editor.apply();
+    }
+
     static void save(Context c,String key,List<String> items){
         if(!Playlists.names(c).containsKey(key)) throw new IllegalArgumentException();
         SharedPreferences.Editor editor=Library.prefs(c).edit();

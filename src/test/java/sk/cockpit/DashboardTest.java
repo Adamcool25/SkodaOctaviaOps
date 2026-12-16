@@ -595,4 +595,86 @@ public class DashboardTest {
             assertEquals("Brno",list.getItemAtPosition(1));
         }
     }
+
+    @Test public void recentListsExistingAlbumsAndPlaylistsOnce() throws Exception {
+        songs();
+        var c=service.get();
+        var tracks=Library.scan(c);
+        Playlists.create(c,"Trip");
+        PlaylistStore.save(c,"list/Trip",java.util.List.of(tracks.get(0).mediaId));
+        Recent.played(c,tracks.get(1),"all");
+        Recent.played(c,tracks.get(0),"list/Trip");
+        Recent.played(c,tracks.get(0),"list/Trip");
+        songs();
+        var folders=c.onGetChildren(null,null,"recent",0,10,null).get(5,java.util.concurrent.TimeUnit.SECONDS).value;
+        assertEquals(3,folders.size());
+        assertEquals("list/Trip",folders.get(0).mediaId);
+        assertEquals("album:Blue",folders.get(1).mediaId);
+        assertTrue(folders.get(1).mediaMetadata.isBrowsable);
+        Playlists.remove(c,"list/Trip");
+        assertEquals(1,Recent.folders(c,tracks.subList(1,2)).size());
+    }
+    @Test public void recentKeepsTwelveNewestAlbums(){
+        var c=service.get();
+        var items=new java.util.ArrayList<androidx.media3.common.MediaItem>();
+        for(int i=0;i<15;i++){
+            var item=new androidx.media3.common.MediaItem.Builder().setMediaId("song"+i)
+                .setMediaMetadata(new androidx.media3.common.MediaMetadata.Builder().setAlbumTitle("album"+i).build()).build();
+            items.add(item);
+            Recent.played(c,item,"all");
+        }
+        var result=Recent.folders(c,items);
+        assertEquals(12,result.size());
+        assertEquals("album:album14",result.get(0).mediaId);
+    }
+    @Test public void manualOrderSurvivesPlaybackResumption() throws Exception {
+        songs();
+        var c=service.get();
+        var tracks=Library.scan(c);
+        PlaylistStore.saveQueue(c,java.util.List.of(tracks.get(1).mediaId,tracks.get(0).mediaId));
+        Library.prefs(c).edit().putString("last",tracks.get(0).mediaId).putLong("position",3100).commit();
+        songs();
+        var q=c.onPlaybackResumption(null,null).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(1,q.startIndex);
+        assertEquals(3100,q.startPositionMs);
+        assertEquals(tracks.get(1).mediaId,q.mediaItems.get(0).mediaId);
+    }
+    @Test public void editOnlyUpcoming(){moveUpcoming(false);}
+    @Test public void rejectMoveAfterTrackChanges(){moveUpcoming(true);}
+    private void moveUpcoming(boolean advance){
+        songs();
+        var c=service.get();
+        var items=Library.scan(c);
+        items.add(items.get(1).buildUpon().setMediaId("third").build());
+        var player=c.getSessions().get(0).getPlayer();
+        Library.prefs(c).edit().putBoolean("intro",true).commit();
+        try(var activity=Robolectric.buildActivity(Dashboard.class).setup()){
+            player.setMediaItems(items,0,500);
+            var main=Shadows.shadowOf(android.os.Looper.getMainLooper());
+            main.idle();
+            tap(activity.get(),R.string.queue_title);
+            ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+            main.idle();
+            Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(1);
+            main.idle();
+            if(advance)player.seekToDefaultPosition(1);
+            Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(0);
+            main.idle();
+            assertEquals(advance?items.get(1).mediaId:"third",player.getMediaItemAt(1).mediaId);
+            assertEquals(advance?1:0,player.getCurrentMediaItemIndex());
+            assertFalse(player.getPlayWhenReady());
+        }
+    }
+    @Test public void replayGainUnderstandsVorbisAndId3(){
+        var vorbis=new androidx.media3.extractor.metadata.vorbis.VorbisComment("REPLAYGAIN_TRACK_GAIN","-6.02 dB");
+        var id3=new androidx.media3.extractor.metadata.id3.TextInformationFrame("TXXX","replaygain_track_gain",java.util.List.of("-6,02 db"));
+        assertEquals(0.5f,ReplayGain.volume(new androidx.media3.common.Metadata(vorbis)),0.001f);
+        assertEquals(0.5f,ReplayGain.volume(new androidx.media3.common.Metadata(id3)),0.001f);
+    }
+    @Test public void replayGainRejectsBadTagsAndNeverAmplifies(){
+        assertEquals(1f,ReplayGain.volume(null),0f);
+        for(String tag:new String[]{"","+9 dB","NaN","-9 percent","-6 dB extra"})
+            assertEquals(1f,ReplayGain.level(tag),0f);
+        assertTrue(ReplayGain.level("-90 dB")>0.06f);
+    }
 }

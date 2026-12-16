@@ -114,6 +114,16 @@ public final class Dashboard extends ComponentActivity {
             ids[i]=item.mediaId;
         }
         dialog().setTitle(R.string.queue_title)
+            .setNeutralButton(tr("Poradie","Pořadí"),(d,n)->editQueue(names,ids))
+            .setPositiveButton(R.string.new_playlist,(d,n)->{
+                if(count==0){notice(getString(R.string.empty));return;}
+                input(getString(R.string.new_playlist),"",name->{
+                    if(inDrive()||!sameQueue(ids))return;
+                    if(!Playlists.create(this,name)){notice(getString(R.string.invalid_name));return;}
+                    PlaylistStore.save(this,"list/"+name.trim(),Arrays.asList(ids));
+                    notice(getString(R.string.created));
+                });
+            })
             .setSingleChoiceItems(names,player.getCurrentMediaItemIndex(),(d,i)->{
                 if(!ui.quiet() && i<player.getMediaItemCount() && ids[i].equals(player.getMediaItemAt(i).mediaId)){
                     player.seekToDefaultPosition(i);
@@ -121,6 +131,39 @@ public final class Dashboard extends ComponentActivity {
                 }
                 d.dismiss();
             }).show();
+    }
+
+    private boolean sameQueue(String[] ids){
+        if(player==null||player.getMediaItemCount()!=ids.length)return false;
+        for(int i=0;i<ids.length;i++)if(!ids[i].equals(player.getMediaItemAt(i).mediaId))return false;
+        return true;
+    }
+    private void editQueue(String[] names,String[] ids){
+        if(inDrive()||!sameQueue(ids))return;
+        if(player.getShuffleModeEnabled()){
+            notice(tr("Najprv vypnite náhodné prehrávanie","Nejprve vypni náhodné přehrávání"));return;
+        }
+        int start=player.getCurrentMediaItemIndex()+1;
+        if(start<1||start+1>=ids.length){
+            notice(tr("Potrebujete dve ďalšie skladby","Potřebuješ dvě další skladby"));return;
+        }
+        String[] upcoming=Arrays.copyOfRange(names,start,names.length);
+        dialog().setTitle(tr("Presunúť skladbu","Přesunout skladbu")).setItems(upcoming,(d,i)->{
+            String[] positions=new String[upcoming.length];
+            for(int j=0;j<positions.length;j++)positions[j]=(j+1)+". "+upcoming[j];
+            dialog().setTitle(tr("Na pozíciu","Na pozici")).setItems(positions,(a,j)->{
+                if(inDrive()||!sameQueue(ids)||player.getShuffleModeEnabled()||player.getCurrentMediaItemIndex()+1!=start){
+                    notice(tr("Front sa zmenil","Fronta se změnila"));return;
+                }
+                if(i!=j){
+                    player.moveMediaItem(start+i,start+j);
+                    List<String> order=new ArrayList<>();
+                    for(int k=0;k<ids.length;k++)order.add(player.getMediaItemAt(k).mediaId);
+                    PlaylistStore.saveQueue(this,order);
+                }
+                queue();
+            }).show();
+        }).show();
     }
 
     @Override protected void attachBaseContext(Context base){
@@ -230,6 +273,7 @@ public final class Dashboard extends ComponentActivity {
         if(!ui.quiet()){
             int next=player.getNextMediaItemIndex();
             ui.nextUp.setText(next>=0?getString(R.string.next_up,player.getMediaItemAt(next).mediaMetadata.title):getString(R.string.queue_title));
+            ui.nextUp.setContentDescription(next>=0?getString(R.string.queue_title)+" · "+ui.nextUp.getText():ui.nextUp.getText());
             ui.nextUp.setVisibility(View.VISIBLE);
         }
         if(!art.equals(t.mediaId)){
@@ -638,13 +682,13 @@ public final class Dashboard extends ComponentActivity {
     }
 
     private void settings(){
-        String[] flags={"auto","stop","cz","readWeather"};
-        boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false),prefs.getBoolean("readWeather",false)};
+        String[] flags={"auto","stop","cz","readWeather","gain"};
+        boolean[] state={prefs.getBoolean("auto",false),prefs.getBoolean("stop",true),prefs.getBoolean("cz",false),prefs.getBoolean("readWeather",false),prefs.getBoolean("gain",false)};
         String title=getString(R.string.settings);
         if(prefs.getInt("updateCode",0)>BuildConfig.VERSION_CODE)title+=" • Cockpit "+prefs.getString("updateName","");
         dialog().setTitle(title)
             .setNegativeButton(updateLabel(),(d,i)->checkUpdate(true))
-            .setMultiChoiceItems(new String[]{getString(R.string.resume),getString(R.string.stop),getString(R.string.voice_cs),getString(R.string.read_weather)},state,
+            .setMultiChoiceItems(new String[]{getString(R.string.resume),getString(R.string.stop),getString(R.string.voice_cs),getString(R.string.read_weather),tr("Vyrovnať hlasitosť • ReplayGain","Vyrovnat hlasitost • ReplayGain")},state,
                 (d,i,on)->{
                     var change=prefs.edit().putBoolean(flags[i],on);
                     if(!on && (i==0 || i==1)) change.remove("pending");

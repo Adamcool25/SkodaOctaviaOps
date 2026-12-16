@@ -45,7 +45,10 @@ final class Library {
     }
     static List<MediaItem> children(Context c,List<MediaItem> tracks,String id) {
         if(id.equals("root")) return Arrays.asList(folder("all","Skladby"),
-            folder("album","Albumy"),folder("artist",Language.context(c).getString(R.string.artists)),folder("dir",Language.context(c).getString(R.string.directories)),folder("playlists","Playlisty"));
+            folder("album","Albumy"),folder("artist",Language.context(c).getString(R.string.artists)),folder("dir",Language.context(c).getString(R.string.directories)),folder("playlists","Playlisty"),
+            folder("recent",Language.context(c).getString(R.string.recent)));
+        if(id.equals("recent"))return Recent.folders(c,tracks);
+        if(id.equals("manualQueue"))return PlaylistStore.tracks(c,id,tracks);
         if(id.equals("playlists")){
             List<MediaItem> folders=new ArrayList<>();
             Playlists.names(c).forEach((key,name)->folders.add(folder(key,name)));

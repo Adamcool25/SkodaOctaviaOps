@@ -144,4 +144,5 @@
     <string name="now_playing">PREHRÁVA SA</string>
     <string name="paused">POZASTAVENÉ</string>
     <string name="buffer">NAČÍTAVAM</string>
+    <string name="recent">Naposledy hrané</string>
 </resources>

@@ -1,3 +1,6 @@
+# 0.12.0
+V katalógu telefónu aj Android Auto nájdete naposledy hrané albumy a playlisty. Pri parkovaní môžete presunúť nasledujúce skladby a uložiť front ako playlist. Voliteľný ReplayGain stíši hlasnejšie skladby so značkou REPLAYGAIN_TRACK_GAIN.
+
 # 0.11.0
 Pred cestou si vypočujte počasie v cieli a cenu paliva TANK ONO vo zvolenom poradí. Nastavte si vlastné hlasové skratky a na podporovanom Androide 12+ aj rozpoznávanie iba v zariadení. Po návrate z ChatGPT je ručné pokračovanie v hudbe nad skratkami.
 
