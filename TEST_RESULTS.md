@@ -1,4 +1,5 @@
 # 0.8.4
+- 16. 12. 2026 na revízii fa77233 prešli štyri integračné skúšky so živými zdrojmi. [TANK ONO](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49808871271) priradil všetkých 47 staníc k cenníku platnému od 15. 12. 2026 bez chýbajúcich názvov. [Open-Meteo](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49808877649) vrátilo českú predpoveď pre Prahu podľa názvu a slovenskú pre Bratislavu podľa súradníc. Testy bežali cez Robolectric v GitHub Actions.
 - [Android 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49806551041) na emulátore úspešne aktualizoval podpísanú 0.8.3 na 0.8.4 cez ADB. Prístup k hudbe zostal povolený, prešli aj skúšky prehrávania. Používateľ hlási zlyhanie bežného inštalátora na telefóne, príčinu zatiaľ nepoznáme.
 - [Android 13 cez správcu súborov](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49807319448) prešiel po oprave testu, ktorý pôvodne vybral 0.8.3. [Inštalácie na API 26, 33 a 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49807825552) tiež prešli. Výsledok neurčuje príčinu odmietnutia APK na Samsungu.
 
