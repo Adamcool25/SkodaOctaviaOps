@@ -1,10 +1,10 @@
-# Škoda AI Cockpit · 0.8.4
+# Škoda AI Cockpit · 0.9.0
 
 [**Prehľad vývoja a história verzií v češtine**](https://adamcool25.github.io/SkodaOctaviaOps/) · [Spustenie v aute](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[Stiahnuť APK 0.8.4](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.4.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
+[Stiahnuť APK 0.9.0](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.9.0.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
 
-Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Verzia 0.8.4 ešte čaká na test na Galaxy S24 Ultra a v Octavii IV. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
+Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Verzia 0.9.0 ešte čaká na test na Galaxy S24 Ultra a v Octavii IV. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
 ## Prehľad a Jazda
 Pri parkovaní klepnite na srdce pre pridanie alebo odobratie obľúbenej skladby. Riadok pod prehrávačom otvorí aktuálny zoznam skladieb. Klepnutím na počasie rozbalíte štyri hodiny vrátane pravdepodobnosti zrážok. Na šírku sa na väčších displejoch zobrazia dva stĺpce.
@@ -15,7 +15,7 @@ Pred cestou zapnite režim **Jazda** ikonou auta. Ostane čas, pripojenie, aktu�
 Snímky z Robolectric používajú ukážkovú skladbu, čas a predpoveď.
 
 ## Inštalácia
-1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.8.4.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
+1. Na spravovanom telefóne požiadajte správcu o schválenie testovacieho balíka Cockpit-0.9.0.apk a inštaláciu firemným kanálom. [Podklady pre správcu](IT_REVIEW.md). Na súkromnom zariadení, kde je inštalácia povolená, otvorte podpísané APK v správcovi súborov.
 2. Otvorte aplikáciu a povoľte prístup k hudbe. Do Music skopírujte aspoň dve lokálne nahrávky. Stiahnuté skladby chránené Spotify nie sú samostatné hudobné súbory. V knižnici vyberte album, interpreta, priečinok alebo skladbu. MP3, AAC a FLAC závisia aj od kodeku. Obal sa zobrazí pri dostupnej miniatúre od Androidu 10.
 3. Počas prehrávania pridajte skladbu do Obľúbených alebo Môjho mixu. Nastavenia → Ďalšie umožňujú zvoliť playlist pri prvom stlačení ▶ v prázdnom prehrávači, vzhľad, adresu domova a zdieľať diagnostický súhrn.
 4. Pripojte telefón k Android Auto. Medzi médiami hľadajte Škoda AI Cockpit. Ak chýba, skontrolujte prispôsobenie spúšťača. Android Auto môže APK mimo Play skryť. Pre vývojársky test médií podľa dostupnosti otvorte nastavenia Android Auto, opakovane klepnite na verziu, potvrďte vývojársky režim a v jeho ponuke skontrolujte Neznáme zdroje. Povoľujte iba na kontrolovaný test dôveryhodného APK. Táto voľba je oddelená od inštalácie v telefóne. Bezpečnostné obmedzenia jazdy ponechajte aktívne.
@@ -24,11 +24,11 @@ Snímky z Robolectric používajú ukážkovú skladbu, čas a predpoveď.
 7. Pre predpoveď zadajte mesto, prázdna hodnota zruší aktualizácie. Aktualizuje sa po otvorení a každých 30 minút pri zobrazení. Moja poloha jednorazovo použije približnú sieťovú polohu na Android 11+. Mesto alebo súradnice dostáva [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Domáca adresa sa pri navigácii odovzdá mapovej aplikácii.
 
 ### Ak sa zobrazuje „Aplikace se nenainstalovala“
-Na vlastnom zariadení otvorte [podpísané APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.4.apk) zo súborov v priečinku Stažené. Skontrolujte veľkosť 4102725 bajtov. Archív zdrojov ani nepodpísaný výstup CI nie sú inštalátory. Overte voľné miesto v internom úložisku a skontrolujte, či nie je nainštalovaná iná zostava Cockpitu. Nemažte údaje. Pri pravidlách správcu kontaktujte správcu.
+Na vlastnom zariadení otvorte [podpísané APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.9.0.apk) zo súborov v priečinku Stažené. Skontrolujte veľkosť 4106821 bajtov. Archív zdrojov ani nepodpísaný výstup CI nie sú inštalátory. Overte voľné miesto v internom úložisku a skontrolujte, či nie je nainštalovaná iná zostava Cockpitu. Nemažte údaje. Pri pravidlách správcu kontaktujte správcu.
 
-Pre **T20S s Windows 10 alebo 11** je pripravený [balíček s českým návodom](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.8.4.zip). Rozbaľte ho celý, prečítajte `CTI-ME.txt` a použite `Cockpit-USB.cmd` na dôveryhodnom PC. Skript overí priložené APK a nástroje Google podľa SHA-256. Pri zmene oficiálnej verzie nástrojov sa zastaví. Kontroluje model a po súhlase spustí `adb -d install -r` cez USB. Pri neúspechu pošlite len kód chyby, nie celý výpis. Po teste vypnite ladenie USB. Na spravovanom zariadení postupujte podľa správcu.
+Pre **T20S s Windows 10 alebo 11** je pripravený [balíček s českým návodom](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.9.0.zip). Rozbaľte ho celý, prečítajte `CTI-ME.txt` a použite `Cockpit-USB.cmd` na dôveryhodnom PC. Skript overí priložené APK a nástroje Google podľa SHA-256. Pri zmene oficiálnej verzie nástrojov sa zastaví. Kontroluje model a po súhlase spustí `adb -d install -r` cez USB. Pri neúspechu pošlite len kód chyby, nie celý výpis. Po teste vypnite ladenie USB. Na spravovanom zariadení postupujte podľa správcu.
 
-Ak máte vlastný tablet už autorizovaný cez USB na dôveryhodnom PC s [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), v priečinku s adb a APK možno skúsiť aktualizáciu príkazom `./adb install -r Cockpit-0.8.4.apk`. Nechajte pripojené len testovacie zariadenie. Pre diagnostiku stačí kód `INSTALL_FAILED_…` alebo `INSTALL_PARSE_FAILED_…`, bez logov alebo identifikátorov. Pri `UPDATE_INCOMPATIBLE` skontrolujte pôvod a podpis staršej inštalácie. Pri `INSUFFICIENT_STORAGE` uvoľnite internú pamäť. Pri `USER_RESTRICTED` skontrolujte pravidlá zariadenia. Nevypínajte ochranu zariadenia.
+Ak máte vlastný tablet už autorizovaný cez USB na dôveryhodnom PC s [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), v priečinku s adb a APK možno skúsiť aktualizáciu príkazom `./adb install -r Cockpit-0.9.0.apk`. Nechajte pripojené len testovacie zariadenie. Pre diagnostiku stačí kód `INSTALL_FAILED_…` alebo `INSTALL_PARSE_FAILED_…`, bez logov alebo identifikátorov. Pri `UPDATE_INCOMPATIBLE` skontrolujte pôvod a podpis staršej inštalácie. Pri `INSUFFICIENT_STORAGE` uvoľnite internú pamäť. Pri `USER_RESTRICTED` skontrolujte pravidlá zariadenia. Nevypínajte ochranu zariadenia.
 
 ### Návrat po odpojení
 Ak zapnete pokračovanie aj pauzu po odpojení, Cockpit pri návrate projekcie obnoví predtým spustenú hudbu. Ručná pauza sa zachová. Ak po odpojení otvoríte ChatGPT z Cockpitu, automatické pokračovanie sa zruší aj počas čakania na zvukový výstup. Po rozhovore použite tlačidlo Pokračovať v hudbe alebo ▶. Cockpit nevie sledovať koniec rozhovoru. Samostatný príkaz Play z Android Auto alebo iného ovládača môže hudbu spustiť.
@@ -40,7 +40,7 @@ Prvé ▶ spustí prvú dostupnú skladbu, prípadne zvolený playlist. Pri preh
 
 ## Aktualizácie v telefóne
 
-Prvý prechod z 0.8.3 urobte podpísaným APK cez Android alebo na už spárovanom PC pomocou `adb install -r Cockpit-0.8.4.apk`. Neodinštalujte pôvodnú aplikáciu. Po teste vypnite ladenie. Používateľ potvrdil inštaláciu a spustenie 0.8.3 na Galaxy S24 Ultra cez bezdrôtové ADB.
+Z 0.8.4 použite Nastavenia → Aktualizácie. Z 0.8.3 alebo pri neúspechu systémovej inštalácie môžete na už spárovanom PC aktualizovať pomocou `adb install -r Cockpit-0.9.0.apk`. Neodinštalujte pôvodnú aplikáciu. Po teste vypnite ladenie. Používateľ potvrdil inštaláciu a spustenie 0.8.3 na Galaxy S24 Ultra cez bezdrôtové ADB.
 
 Pri otvorení panelu mimo režimu Jazda sa raz za 24 hodín od poslednej úspešnej kontroly načíta malý súbor latest.json z raw.githubusercontent.com. V Nastaveniach sa pri novej verzii objaví jej číslo. Tlačidlo Aktualizácie vykoná kontrolu ihneď. Po zaparkovaní potvrďte stiahnutie. Pri prvom použití môže Android vyžiadať povolenie inštalácie z Cockpitu. Potom znovu otvorte Aktualizácie a potvrďte inštaláciu v systéme. Ak to pravidlá zariadenia nedovoľujú, kontaktujte správcu. Počas projekcie a v režime Jazda je ponuka skrytá. Parkovanie potvrdzuje vodič, aplikácia nezisťuje rýchlosť auta.
 
@@ -71,24 +71,29 @@ Pred aktualizáciou od 0.3.0 je možné vybrať **Zálohovať playlisty**. Ulož
 **Obnoviť playlisty** načíta súbor a po potvrdení zlúči zoznamy. Pri rovnakom názve ponechá miestne poradie a na koniec pridá chýbajúce skladby zo zálohy. Zoznamy s odlišným názvom vytvorí. Na novom zariadení nemusia identifikátory skladieb súhlasiť. Po reinštalácii znova povoľte hudbu a vyberte rovnaké priečinky. Načítanie zálohy samo neudeľuje žiadne oprávnenia na čítanie hudby. Formát má limity 8 MiB, 1000 zoznamov a 100 000 položiek celkom.
 
 ## Kontrola na emulátore
-V GitHub Actions otvorte [Android 15 emulator](https://github.com/Adamcool25/SkodaOctaviaOps/actions/workflows/emulator.yml) a vyberte **Run workflow**. Predvolene sa testuje nová vývojová zostava. Voľba `signed_upgrade` overí kontrolné súčty archívu z vetvy builds a otestuje aktualizáciu podpísanej verzie 0.8.3 na 0.8.4 vrátane zachovania prístupu k hudbe. Používa uložené APK bez prístupu k podpisovému kľúču. Snímky obrazovky a výpisy Androidu nájdete v artefakte `Android-15-check`.
+V GitHub Actions otvorte [Android 15 emulator](https://github.com/Adamcool25/SkodaOctaviaOps/actions/workflows/emulator.yml) a vyberte **Run workflow**. Predvolene sa testuje nová vývojová zostava. Voľba `signed_upgrade` overí kontrolné súčty archívu z vetvy builds a otestuje aktualizáciu podpísanej verzie 0.8.4 na 0.9.0 vrátane zachovania prístupu k hudbe. Používa uložené APK bez prístupu k podpisovému kľúču. Snímky obrazovky a výpisy Androidu nájdete v artefakte `Android-15-check`.
 
 Pre vývojárov je pripravený skript `scripts/emulator-smoke.sh`. Vyžaduje čistý testovací AVD Android 15 (API 35), adb, ffmpeg, Python 3 a Bash. Spúšťajte až po dokončení štartu. Vytvorí dve skúšobné MP3, FLAC a AAC v M4A, udelí prístup k hudbe v AVD a ponechá testovacie dáta v emulátore. Uveďte skutočný identifikátor testovacieho emulátora. Druhé APK je voliteľná staršia verzia na kontrolu aktualizácie.
 
 ```sh
-ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.8.4.apk /workspace/Cockpit-0.8.3.apk
+ANDROID_SERIAL=emulator-5554 scripts/emulator-smoke.sh /workspace/Cockpit-0.9.0.apk /workspace/Cockpit-0.8.4.apk
 ```
+
+## Palivo a navigácia v 0.9.0
+V **Moje palivo** vyberte produkt (predvolená je Nafta). Cez ★ vyberte stanice a potvrďte OK. Výber zostane uložený v telefóne. Po načítaní cien uvidíte spoločnú cenu raz. Platí pre pobočky s uvedenou cenou okrem označených výnimiek. Ak žiadna suma neprevažuje, uvidíte ceny jednotlivo. Stanice bez ceny možno zobraziť samostatným prepínačom. Obľúbené sú v zozname prvé. Po vyhľadaní polohy môžete prepínať medzi radením podľa ceny a vzdialenosti. Bez polohy sa používa cena.
+
+V **Nastavenia → Ďalšie → Navigácia** vyberte Google Maps, Waze alebo Mapy.com. Týka sa to adresy domova a jednotlivých pobočiek. Pri chýbajúcej aplikácii sa Cockpit pokúsi otvoriť systémový výber. Pred jazdou skontrolujte cieľ v navigácii.
 
 ## TANK ONO od verzie 0.4.0
 Na telefóne pri parkovaní otvorte **TANK ONO · ceny a stanice**. Použiť môžete aj hlasové povely „Ceník Tank ONO“ a „Kde je nejbližší Tank ONO?“. Modul nie je položkou v hudobnom katalógu Android Auto.
 
 - Cenník otvára [stránku prevádzkovateľa](https://www.tank-ono.cz/cz/index.php?page=cenik) cez zabudované webové zobrazenie bez JavaScriptu a bez lokálnej cache stránok. Aktuálnosť a platnosť pre konkrétnu pobočku overte na webe. Ak sa rozloženie alebo adresa zmení, otvorte oficiálny web a zvoľte Ceník. Modul nepriraďuje celoštátnu cenu najbližšej pobočke.
-- **Nájsť najbližšiu stanicu** použije približnú polohu. Aplikácia v telefóne zoradí 47 staníc podľa vzdušnej vzdialenosti a zobrazí prvé tri. Klepnutím na stanicu otvoríte trasu v Mapách Google. Pri zamietnutí polohy môžete otvoriť mapové vyhľadávanie.
+- **Nájsť najbližšiu stanicu** použije približnú polohu. Aplikácia v telefóne zoradí 47 staníc podľa vzdušnej vzdialenosti a zobrazí prvé tri. Klepnutím na stanicu odovzdáte cieľ do vybranej navigácie. Pri zamietnutí polohy môžete otvoriť mapové vyhľadávanie.
 - Súradnice pochádzajú z odkazov na mapy v oficiálnom zozname TANK ONO z 15. 12. 2026. Stred mapy sa môže líšiť od skutočného vjazdu. Zoradenie funguje bez pripojenia, pokiaľ Android poskytne polohu. Nové stanice vyžadujú aktualizáciu zoznamu. Pri chybe súboru je zálohou Overpass s pevnou oblasťou Česka a 24-hodinovým ukladaním dát [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
 - [Snímka českého rozhrania](docs/fuel.png) pochádza z Robolectric. Pri nedostupnosti mapových dát môžete otvoriť [oficiálny zoznam staníc](https://www.tank-ono.cz/cz/index.php?page=pumpy).
 
 ### Ceny podľa stanice od verzie 0.6.0
-Tlačidlo **Načítať ceny palív** alebo hlasový povel „Ceník Tank ONO“ otvorí prehľad. Po načítaní klepnite na **Vybrať stanicu** a zvoľte pobočku. Zobrazí sa dátum platnosti z webu aj čas stiahnutia. Aplikácia spracúva známe ikony palív v korunovej tabuľke. Vynechá chýbajúce ceny a neznáme produkty. Ak ste použili aj vyhľadanie najbližšej stanice, pri presnej zhode názvu sa zobrazí jej cenník automaticky. Inú pobočku môžete vybrať ručne.
+Tlačidlo **Načítať ceny palív** alebo hlasový povel „Ceník Tank ONO“ otvorí prehľad. Po načítaní klepnite na **Vybrať stanicu** a zvoľte pobočku. Zobrazí sa dátum platnosti z webu aj čas stiahnutia. Aplikácia spracúva známe ikony palív v korunovej tabuľke. Vynechá chýbajúce ceny a neznáme produkty. Ak ste použili aj vyhľadanie najbližšej stanice, v prehľade sa pri presnej zhode názvu objaví jej názov, ak zodpovedá filtru. Inú pobočku môžete vybrať ručne.
 
 Ak zlyhá sieť alebo sa údaje nedajú spoľahlivo prečítať, aplikácia môže ukázať označené staršie údaje najviac 24 hodín od posledného úspešného načítania. Potom ponúkne otvorenie webu bez zobrazovania starých cien. Tlačidlo **Otvoriť cenník TANK ONO** zostáva dostupné aj bez uložených údajov.
 

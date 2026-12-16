@@ -1,4 +1,4 @@
-# Obmedzenia 0.8.4
+# Obmedzenia 0.9.0
 - Režim Jazda zjednodušuje hlavný panel. Nezisťuje pohyb vozidla a nemení obrazovku auta, samostatne otvorenú mapu, TANK ONO ani iné aplikácie. Bez projekcie ho pred cestou zapnite ručne. Na malých obrazovkách so zväčšeným písmom sa text môže skrátiť.
 - Všeobecnú chybu inštalácie verzií 0.6.0 a 0.7.0 na fyzickom tablete s Androidom 13 sa nepodarilo zopakovať na emulátore. Skutočná príčina zostáva neznáma. Na Androidoch 8 a 9 sa nepoužíva načítanie miniatúr albumov cez loadThumbnail.
 - Aktualizácia na 0.8.4, zvuk, volant, spotreba aj viditeľnosť na Android Auto čakajú na hardvér. Službu a zobrazenú obrazovku vyberá hostiteľ. Panel sleduje projekciu počas zobrazenia, prehrávač počas života služby. Nezisťujeme zapaľovanie. Názov pripojeného audio výstupu nie je jednoznačné ID vozidla. Pri pripojení po viac než 12 sekundách sa obnova môže preskočiť. Systémové Play funguje nezávisle od prepínača.
@@ -11,3 +11,4 @@
 - Cloudové ADB nevidí USB počítača používateľa. Cockpit-S24.cmd treba spustiť na lokálnom Windows. Pri zákaze inštalácie správcom vyžiadať schválenie.
 - Prvý prechod z 0.8.3 je manuálny. Aktualizácie v aplikácii vyžadujú internet a súhlas Androidu so zdrojom. Stav parkovania potvrdzuje vodič. Aplikácia nevie rozpoznať pohyb auta bez projekcie. Pri zmene podpisu je automatická aktualizácia zablokovaná.
 - GitHub Pages ukladá koncept do lokálneho prehliadača. Potvrdenie cez GitHub je verejné a vyžaduje Create issue. Bez prístupu k rozhraniu GitHubu možno voľby skopírovať do chatu. /goal ich kontroluje pri ďalšej práci.
+- Prijatie cieľa konkrétnou verziou Mapy.com, Waze alebo Google Maps treba overiť na telefóne. Mapa môže vyžadovať výber výsledku. Chýbajúca cena paliva sama osebe nedokazuje jeho nedostupnosť.

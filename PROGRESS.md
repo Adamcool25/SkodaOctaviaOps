@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.8.4. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.9.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -44,3 +44,7 @@ Cockpit-S24-USB-0.8.3.zip je na builds. Windows CI 49800490798 overilo archív, 
 Na API 35 prešla aktualizácia 0.8.3 → 0.8.4 cez ADB aj prehrávanie. Používateľ hlási pri 0.8.4 neúspešný systémový inštalátor, navrhnutá aktualizácia cez Wi-Fi. Web obsahuje návod v #wifi.
 
 Web #review obsahuje 25 návrhov, miestny koncept a odovzdanie cez GitHub alebo chat. /goal používa node scripts/site/decisions.cjs. Prešli testy čítačky, načítanie živých Issues bez hlasov a simulované rozhodnutia v prehliadači. Nebolo vytvorené žiadne skúšobné verejné issue.
+
+## 0.9.0
+Používateľ schválil v chate 17 funkcií. V 0.9.0 sú stations, fuel, prices a maps. Spoločná cena sa zobrazuje raz pre zvolený produkt, rozdiely sa označujú a chýbajúce ceny sa nedopĺňajú. Predvolená je Nafta, dá sa zmeniť. Prešlo 73 testov, zostavenie, podpis, porovnanie stiahnutého APK a overenie webu.
+Zostáva 13 schválených položiek: route, alerts, parking, trip, brief, offline, alias, chat, recent, queue, volume, night, profiles. Pred implementáciou načítať prípadné zmeny rozhodnutí. Ďalších 8 funkcií nemá schválenie. Hardvérové skúšky na S24 Ultra a v Octavii zostávajú otvorené.

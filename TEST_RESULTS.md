@@ -1,3 +1,13 @@
+# 0.9.0
+
+- Lokálne prešlo 73 testov, žiadne preskočené. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint hlási 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overená zhodná identita podpisu, zipalign, v2/v3, verzia 13 a SHA-256 `9c68d687e8552aa8553a6d2a4928952e0e836d01f1493d6daa4e6fa9f2ee1a77`. Stiahnuté APK je identické s lokálnou zostavou.
+- Testy pokrývajú spoločnú cenu, výnimky, chýbajúcu cenu, radenie s obľúbenými, zobrazenie uloženého výberu, formát odovzdávania adries a súradníc. Prijatie cieľov vo Waze, Google Maps a Mapy.com, inštalácia cez tlačidlo aktualizácií, skutočný telefón a vozidlo ešte čakajú na overenie.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810044402) a [inštalácia v emulátoroch API 26, 33 a 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810050293) prešli. Web overený v Chromiu od 320 po 1280 px. Otestované uloženie miestneho konceptu aj simulovaná synchronizácia.
+- [Živý cenník](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810058693) s platnosťou od 15. 12. 2026 sa priradil všetkým 47 pobočkám. Prvý pokus rozšíreného testu nedostal úplnú tabuľku cien. Dostupnosť webu sa môže meniť.
+- [Opakovaný test](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810329196) potvrdil jednu cenu pre každý zo siedmich produktov. Počet staníc s cenou bol 47 pre Naftu a Natural 95, 44 pre Natural 98, 40 pre Naftu Plus, 39 pre AdBlue, 12 pre LPG a 4 pre Natural 95 Plus.
+- [Inštalátor správcu súborov API 33](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810054235) prijal podpísané APK.
+- [Aktualizácia 0.8.4 → 0.9.0 na API 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49810038327) prešla cez adb install -r vrátane kontroly zachovania oprávnenia k hudbe a prehrávania. Pauza aj obnovenie pozície boli na 9 237 ms.
+
 # 0.8.4
 - 16. 12. 2026 na revízii fa77233 prešli štyri integračné skúšky so živými zdrojmi. [TANK ONO](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49808871271) priradil všetkých 47 staníc k cenníku platnému od 15. 12. 2026 bez chýbajúcich názvov. [Open-Meteo](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49808877649) vrátilo českú predpoveď pre Prahu podľa názvu a slovenskú pre Bratislavu podľa súradníc. Testy bežali cez Robolectric v GitHub Actions.
 - [Android 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49806551041) na emulátore úspešne aktualizoval podpísanú 0.8.3 na 0.8.4 cez ADB. Prístup k hudbe zostal povolený, prešli aj skúšky prehrávania. Používateľ hlási zlyhanie bežného inštalátora na telefóne, príčinu zatiaľ nepoznáme.
