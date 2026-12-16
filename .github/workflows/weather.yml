@@ -7,6 +7,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Verify public weather warning sources
+        shell: python
+        run: |
+          import urllib.request as web, xml.etree.ElementTree as xml
+          for country in ("czechia","czech-republic","slovakia"):
+              try:
+                  with web.urlopen("https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-"+country, timeout=15) as page:
+                      feed=xml.fromstring(page.read(4000000))
+                  entries=feed.findall("{*}entry")
+                  print("::notice::"+country+" "+str((feed.findtext("{*}title"),feed.findtext("{*}updated"),len(entries))))
+                  if entries:
+                      print("::notice::"+str([(e.tag.split('}')[-1],(e.text or '')[:60]) for e in entries[0]])[:900].replace('%','%25'))
+              except Exception as exc:
+                  print("::warning::"+country+" "+str(exc)[:90])
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
