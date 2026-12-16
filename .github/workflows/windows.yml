@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: signed-apks
-          ref: f1eab7da96c72ac830e3092124b52e2bc96d99da
+          ref: 28715ed3e8b50842da0a75f264151fd686cf250c
           persist-credentials: false
       - name: Check APK and official Windows tools without connecting a device
         shell: pwsh
@@ -78,3 +78,22 @@ jobs:
           $result = & ".\scripts\dhu\Cockpit-DHU.cmd" --self-check
           if ($LASTEXITCODE -ne 0 -or $result -notcontains 'DHU_USB_SUPPORTED') { throw "DHU check failed $result" }
           Write-Host "::notice::Verified Google DHU 2.1 Windows archive and USB option"
+      - name: Check packaged Galaxy installer and simulated USB responses
+        shell: pwsh
+        run: |
+          Expand-Archive signed-apks/Cockpit-S24-USB-0.8.3.zip 'Test Galaxy'
+          $cmd = 'Test Galaxy/Cockpit-S24.cmd'
+          if ((Get-Content -Raw $cmd).Replace("`r`n","`n") -cne (Get-Content -Raw scripts/windows/s24/Cockpit-S24.cmd).Replace("`r`n","`n")) { throw 'Galaxy script mismatch' }
+          & ".\Test Galaxy\Cockpit-S24.cmd" --self-check
+          if ($LASTEXITCODE -ne 0) { throw 'Galaxy self-check failed' }
+          $env:ADB = "$pwd/test-device.exe"
+          $env:APK = "$pwd/Test Galaxy/Cockpit-0.8.3.apk"
+          $calls = Get-Content $cmd | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
+          foreach ($model in 'T20S','SM-S921B','SM-S928B','SM-S928U1') {
+            $env:TEST_MODEL=$model
+            & cmd.exe /d /c $calls[0]
+            if (($LASTEXITCODE -eq 0) -ne ($model -like 'SM-S928*')) { throw 'Model gate failed' }
+          }
+          $output = & cmd.exe /d /c $calls[1]
+          if ($LASTEXITCODE -ne 1 -or $output[0] -ne 'KOD INSTALL_FAILED_INSUFFICIENT_STORAGE' -or "$output" -match 'private information') { throw 'Error filtering failed' }
+          exit 0

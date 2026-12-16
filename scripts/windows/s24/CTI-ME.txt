@@ -1,0 +1,6 @@
+Galaxy S24 Ultra • Cockpit 0.8.3 • Windows 10/11 s internetem
+Rozbal celý ZIP. Připoj jen svůj odemčený telefon datovým kabelem a nech ho připojený až do konce.
+Spusť Cockpit-S24.cmd jako běžný uživatel. Stáhne nástroje Google a ověří kontrolní součty.
+Potvrď ladění jen na svém počítači. Po kontrole telefonu potvrď instalaci klávesou A, nebo ji zruš klávesou N.
+Pokud správce instalaci zakázal, požádej ho o schválení. Při chybě sdílej jen kód.
+Po testu vypni ladění USB. Instalace nezaručuje dostupnost v Android Auto.
