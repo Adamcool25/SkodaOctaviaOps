@@ -19,6 +19,24 @@ import static org.junit.Assert.*;
 @Config(sdk=35)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
+    @Test public void parkingMenuIsManualAndAllowsRemoval(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard a=controller.get();
+            var point=a.getSharedPreferences("parking",0);
+            point.edit().putString("point","50.0,14.4").putInt("accuracy",50).commit();
+            tap(a,R.string.journeys);
+            Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(0);
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            AlertDialog parking=ShadowAlertDialog.getLatestAlertDialog();
+            assertTrue(parking.isShowing());
+            assertEquals(2,parking.getListView().getCount());
+            Shadows.shadowOf(parking).clickOnItem(1);
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            assertFalse(point.contains("point"));
+            assertNull(Shadows.shadowOf(a).getNextStartedActivity());
+        }
+    }
     @Test public void updateNoticeOnlyAppearsInsideSettings(){
         Library.prefs(service.get()).edit().putBoolean("intro",true).putString("language","cs")
             .putLong("updateTime",System.currentTimeMillis()).putInt("updateCode",BuildConfig.VERSION_CODE+1)

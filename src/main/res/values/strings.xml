@@ -1,4 +1,5 @@
 <resources>
+    <string name="journeys">Cesty a parkovanie</string>
     <string name="music">"Vaša hudba"</string>
     <string name="loading">"Načítavam knižnicu…"</string>
     <string name="prev">"Predchádzajúca"</string>

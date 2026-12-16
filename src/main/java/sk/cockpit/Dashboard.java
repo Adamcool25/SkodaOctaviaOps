@@ -42,8 +42,8 @@ public final class Dashboard extends ComponentActivity {
     private String art="";
     private final ForecastVoice forecastVoice=new ForecastVoice();
     private final String audio=Build.VERSION.SDK_INT>=33?"android.permission.READ_MEDIA_AUDIO":"android.permission.READ_EXTERNAL_STORAGE";
-    private void notice(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
-    private AlertDialog.Builder dialog(){
+    void notice(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
+    AlertDialog.Builder dialog(){
         return new AlertDialog.Builder(this){
             @Override public AlertDialog show(){
                 AlertDialog result=create();
@@ -55,11 +55,21 @@ public final class Dashboard extends ComponentActivity {
             }
         };
     }
+    private Parking parking;
+    private Journeys journeys;
+    boolean inDrive(){return ui.quiet()||isFinishing()||isDestroyed();}
+    void tripMusic(String key){
+        if(inDrive())return;
+        List<MediaItem> list=Library.children(this,tracks,key);
+        if(list.isEmpty())notice(getString(R.string.empty));
+        else play(list.get(0),key);
+    }
     private void action(String event){
         if(ui.quiet() && !java.util.Arrays.asList("drive","toggle","previous","next").contains(event))return;
         switch(event){
             case "drive" -> {ui.changeMode(); update();}
             case "toggle" -> command(wantsPlayback()?"pause":"play");
+            case "journeys" -> journeys.show();
             case "settings" -> settings();
             case "heart" -> toggleFavorite();
             case "lists" -> {if(player==null || player.getCurrentMediaItem()==null) manageLists(); else lists();}
@@ -120,9 +130,12 @@ public final class Dashboard extends ComponentActivity {
         boolean light=theme.equals("Deň") || (theme.equals("Systém") && (getResources().getConfiguration().uiMode&48)==16);
         ui=new CockpitPanel(this,light,()->player,this::action);
 
+        parking=new Parking(this);
+        journeys=new Journeys(this,parking,io);
         setContentView(ui.root);
         new CarConnection(this).getType().observe(this,t->{
             ui.connection(t==CarConnection.CONNECTION_TYPE_PROJECTION);
+            if(ui.quiet()){parking.cancel();journeys.cancel();}
             if(ui.quiet() && popup!=null) popup.dismiss();
             update();
         });
@@ -149,6 +162,7 @@ public final class Dashboard extends ComponentActivity {
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
     @Override public void onStop(){
+        parking.cancel();journeys.cancel();
         if(updateProgress!=null)updateProgress.dismiss();
         if(player!=null)player.removeListener(listener);
         player=null;
@@ -504,21 +518,21 @@ public final class Dashboard extends ComponentActivity {
             manager.getCurrentLocation(LocationManager.NETWORK_PROVIDER,null,getMainExecutor(),loc->{
                 if(isDestroyed() || request!=weatherId) return;
                 if(loc==null) ui.showWeather(getString(R.string.no_location));
-                else load(()->Weather.forecast(getString(R.string.location),loc.getLatitude(),loc.getLongitude(),isCzech()),false);
+                else load(()->Weather.forecast(getString(R.string.location),Math.round(loc.getLatitude()*100)/100.0,Math.round(loc.getLongitude()*100)/100.0,isCzech()),false);
             });
         } else notice(getString(R.string.choose_city));
     }
     @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){
         super.onRequestPermissionsResult(code,permissions,grants);
         if(grants.length==0 || grants[0]!=0){ notice(getString(R.string.denied)); return; }
-        if(code==1) scan(); else if(code==2) locate();
+        if(code==1) scan(); else if(code==2) locate(); else if(code==10) parking.locate();
     }
     private void refresh(){
         String city=prefs.getString("city","");
         if(!city.isEmpty()) load(()->Weather.city(city,isCzech()),false);
         else { weatherId++; ui.showWeather(getString(R.string.location_prompt)); }
     }
-    private boolean isCzech(){
+    boolean isCzech(){
         return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs");
     }
     private void load(Callable<String> task,boolean speak){
@@ -536,7 +550,7 @@ public final class Dashboard extends ComponentActivity {
     }
     private AlertDialog updateProgress;
     private boolean czech(){return getResources().getConfiguration().getLocales().get(0).getLanguage().equals("cs");}
-    private String tr(String sk,String cs){return czech()?cs:sk;}
+    String tr(String sk,String cs){return czech()?cs:sk;}
     private String updateLabel(){
         return tr("Aktualizácie","Aktualizace")+(prefs.getInt("updateCode",0)>BuildConfig.VERSION_CODE?" •":"");
     }

@@ -1,14 +1,8 @@
 {
   "updated":"2026-12-16",
-  "tests":73,
-  "tested":"0.9.0",
+  "tests":81,
+  "tested":"0.10.0",
   "roadmap":[
-    {
-      "version":"0.10.0","stage":"Schváleno","title":"Cesta a parkování",
-      "summary":"Uložíš místo parkování nebo připravíš oblíbenou cestu.",
-      "features":["Pěší návrat k zaparkovanému autu.","Předpověď na trase a výstrahy pro Česko a Slovensko."],
-      "check":"Ověřit předání cíle a fungování bez povolené polohy."
-    },
     {
       "version":"0.11.0","stage":"Schváleno","title":"Hlasový přehled před cestou",
       "summary":"Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.",
@@ -16,22 +10,29 @@
       "check":"Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy."
     },
     {
-      "version":"0.12.0","stage":"Schváleno","title":"Hudba a profily",
-      "summary":"Naposledy hrané, úprava fronty a vlastní nastavení pro jednotlivé řidiče.",
-      "features":["Vyrovnat hlasitost u skladeb s ReplayGain.","Nastavit čas pro noční režim."],
-      "check":"Ověřit oddělení profilů, návrat do fronty a hlasitost během přerušení."
+      "version":"0.12.0","stage":"Schváleno","title":"Hudba a fronta",
+      "summary":"Naposledy hrané, úprava fronty a vyrovnání hlasitosti skladeb.",
+      "features":["Vyrovnat hlasitost u skladeb s ReplayGain.","Uložit frontu jako playlist."],
+      "check":"Ověřit návrat do fronty a hlasitost během přerušení."
+    },
+    {
+      "version":"0.13.0","stage":"Schváleno","title":"Profily a noční režim",
+      "summary":"Každý řidič si nastaví vlastní jazyk, vzhled a hudební předvolby.",
+      "features":["Automaticky ztlumit panel v nastavenou dobu.","Přepínat uložené profily."],
+      "check":"Ověřit oddělení profilů a přepnutí nočního režimu přes půlnoc."
     }
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Hotovo","První 4 ze 17 schválených funkcí","V 0.9.0 najdeš oblíbené stanice, výběr paliva, porovnání cen a výběr navigace. Dalších osm návrhů čeká na rozhodnutí."],
-    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.9.0.zip","Stáhnout pro Galaxy S24 Ultra"],
-    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.9.0.zip","Instalátor pro Windows"],
+    ["Hotovo","Prvních 8 ze 17 schválených funkcí","Po TANK ONO a výběru navigace přibyly cesty, parkování, předpověď na trase a výstrahy. Devět dalších funkcí je schválených."],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.10.0.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.10.0.zip","Instalátor pro Windows"],
     ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],
   "releases":[
+    ["0.10.0","2026-12-16","Cesty a parkování","Připrav si cestu s cílem, playlistem a čerpací stanicí. Ulož si po zaparkování polohu auta pro pěší návrat.","Při odjezdu můžeš porovnat počasí ve městech na trase podle časů příjezdu a zobrazit výstrahy MeteoAlarm pro Česko a Slovensko."],
     ["0.9.0","2026-12-16","Moje palivo a oblíbené stanice","TANK ONO si pamatuje palivo i oblíbené stanice. Společnou cenu uvidíš jednou, výjimky přímo u poboček.","V Nastavení → Další → Navigace vybereš Google Maps, Waze nebo Mapy.com pro cestu domů i k čerpací stanici."],
     ["0.8.4","2026-12-16","Aktualizace přímo v Cockpitu","V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.","Cockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná."],
     ["0.8.3","2026-12-15","Návrat k hudbě bez překvapení","Otevření ChatGPT z Cockpitu zruší automatické spuštění hudby po opětovném připojení auta.","Při pauze se zastaví časovače pro ukládání pozice a posuvník."],

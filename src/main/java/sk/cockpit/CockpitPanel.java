@@ -237,6 +237,7 @@ final class CockpitPanel {
         pair=group(shortcuts,true,0,0,0);
         key(pair,"TANK ONO",R.drawable.ic_fuel,78,0,"fuel").setContentDescription(c.getString(R.string.fuel));
         key(pair,c.getString(R.string.go_home),R.drawable.ic_home,78,0,"home");
+        key(shortcuts,c.getString(R.string.journeys),R.drawable.ic_journey,56,0,"journeys");
         returnMusic=key(shortcuts,c.getString(R.string.resume_music),0,52,0,"play");
         returnMusic.setVisibility(Library.prefs(c).getBoolean("chatPaused",false)?View.VISIBLE:View.GONE);
         manual=Library.prefs(c).getBoolean("quiet",false);

@@ -1,3 +1,6 @@
+# 0.10.0
+Cesty a parkovanie uložia na požiadanie miesto auta aj pripravenú cestu s cieľom, playlistom a čerpacou stanicou. Pri odchode môžete porovnať predpoveď pre mestá na trase a zobraziť výstrahy MeteoAlarm pre Česko a Slovensko.
+
 # 0.9.0
 TANK ONO si pamätá palivo aj obľúbené stanice. Spoločná cena sa zobrazuje raz, výnimky pri pobočkách. V ďalších nastaveniach si vyberte Google Maps, Waze alebo Mapy.com pre cestu domov a k stanici.
 

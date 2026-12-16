@@ -1,23 +1,14 @@
-# Škoda AI Cockpit · 0.9.0
+# Škoda AI Cockpit · 0.10.0
 
-Moje palivo a oblíbené stanice
+Cesty a parkování
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.9.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.10.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
 ## Návrhy dalších verzí
-
-### 0.10.0 · Cesta a parkování (Schváleno)
-
-Uložíš místo parkování nebo připravíš oblíbenou cestu.
-
-- Pěší návrat k zaparkovanému autu.
-- Předpověď na trase a výstrahy pro Česko a Slovensko.
-
-Ověřit předání cíle a fungování bez povolené polohy.
 
 ### 0.11.0 · Hlasový přehled před cestou (Schváleno)
 
@@ -28,14 +19,23 @@ Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u o
 
 Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy.
 
-### 0.12.0 · Hudba a profily (Schváleno)
+### 0.12.0 · Hudba a fronta (Schváleno)
 
-Naposledy hrané, úprava fronty a vlastní nastavení pro jednotlivé řidiče.
+Naposledy hrané, úprava fronty a vyrovnání hlasitosti skladeb.
 
 - Vyrovnat hlasitost u skladeb s ReplayGain.
-- Nastavit čas pro noční režim.
+- Uložit frontu jako playlist.
 
-Ověřit oddělení profilů, návrat do fronty a hlasitost během přerušení.
+Ověřit návrat do fronty a hlasitost během přerušení.
+
+### 0.13.0 · Profily a noční režim (Schváleno)
+
+Každý řidič si nastaví vlastní jazyk, vzhled a hudební předvolby.
+
+- Automaticky ztlumit panel v nastavenou dobu.
+- Přepínat uložené profily.
+
+Ověřit oddělení profilů a přepnutí nočního režimu přes půlnoc.
 
 Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie. Pořadí i obsah verzí se mohou změnit.
 
@@ -43,17 +43,17 @@ Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbýv
 
 Stav k 16. 12. 2026
 
-**První 4 ze 17 schválených funkcí** · Hotovo
+**Prvních 8 ze 17 schválených funkcí** · Hotovo
 
-V 0.9.0 najdeš oblíbené stanice, výběr paliva, porovnání cen a výběr navigace. Dalších osm návrhů čeká na rozhodnutí.
+Po TANK ONO a výběru navigace přibyly cesty, parkování, předpověď na trase a výstrahy. Devět dalších funkcí je schválených.
 
 **Aktualizace na Galaxy S24 Ultra** · Čeká na test
 
-Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.9.0.zip)
+Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.10.0.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 
-Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.9.0.zip)
+Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.10.0.zip)
 
 **Android Auto v Octavii IV** · Čeká na test
 
@@ -67,11 +67,20 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
 
-Verze 0.9.0 prošla 73 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.10.0 prošla 81 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 
-<details open><summary><b>0.9.0 · Moje palivo a oblíbené stanice</b>  —  16. 12. 2026</summary>
+<details open><summary><b>0.10.0 · Cesty a parkování</b>  —  16. 12. 2026</summary>
+
+- Připrav si cestu s cílem, playlistem a čerpací stanicí. Ulož si po zaparkování polohu auta pro pěší návrat.
+- Při odjezdu můžeš porovnat počasí ve městech na trase podle časů příjezdu a zobrazit výstrahy MeteoAlarm pro Česko a Slovensko.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.10.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.10.0.zip)
+
+</details>
+
+<details><summary><b>0.9.0 · Moje palivo a oblíbené stanice</b>  —  16. 12. 2026</summary>
 
 - TANK ONO si pamatuje palivo i oblíbené stanice. Společnou cenu uvidíš jednou, výjimky přímo u poboček.
 - V Nastavení → Další → Navigace vybereš Google Maps, Waze nebo Mapy.com pro cestu domů i k čerpací stanici.
