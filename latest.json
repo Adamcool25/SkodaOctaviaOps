@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0",
-  "code": 13,
-  "sha256": "9c68d687e8552aa8553a6d2a4928952e0e836d01f1493d6daa4e6fa9f2ee1a77",
-  "sk": "TANK ONO si pamätá palivo aj obľúbené stanice. Spoločná cena sa zobrazuje raz, výnimky pri pobočkách. V ďalších nastaveniach si vyberte Google Maps, Waze alebo Mapy.com pre cestu domov a k stanici.",
-  "cs": "TANK ONO si pamatuje palivo i oblíbené stanice. Společnou cenu uvidíš jednou, výjimky přímo u poboček.\nV Nastavení → Další → Navigace vybereš Google Maps, Waze nebo Mapy.com pro cestu domů i k čerpací stanici."
+  "version": "0.10.0",
+  "code": 14,
+  "sha256": "58eb24b0463a6eba1566ff809abffc934cded793fb385a7fad5ffcb7eda673f6",
+  "sk": "Cesty a parkovanie uložia na požiadanie miesto auta aj pripravenú cestu s cieľom, playlistom a čerpacou stanicou. Pri odchode môžete porovnať predpoveď pre mestá na trase a zobraziť výstrahy MeteoAlarm pre Česko a Slovensko.",
+  "cs": "Připrav si cestu s cílem, playlistem a čerpací stanicí. Ulož si po zaparkování polohu auta pro pěší návrat.\nPři odjezdu můžeš porovnat počasí ve městech na trase podle časů příjezdu a zobrazit výstrahy MeteoAlarm pro Česko a Slovensko."
 }
