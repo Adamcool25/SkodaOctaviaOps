@@ -1,5 +1,5 @@
 """Install a verified APK through the system file browser on a fresh CI emulator."""
-import os, re, subprocess, time, sys
+import json, os, re, subprocess, time, sys
 
 def on_error(kind,value,trace):
     print("::error::"+kind.__name__+" "+str(value).replace("\n"," ")[:380])
@@ -32,7 +32,7 @@ def tap(step,labels):
         if step in ("installer","notice") and any(n.get("text","").lower()==apk.lower() for n in nodes):
             if _==3: break
             if _==1:
-                tap("downloads",[apk.lower(),"cockpit-0.8.3"])
+                tap("downloads",[apk.lower(),Path(apk).stem.lower()])
             continue
         for n in nodes:
             if n.get("text","").lower() in labels and n.get("enabled")=="true":
@@ -49,7 +49,9 @@ def tap(step,labels):
     print("::error::"+step+" "+str([(n.get("text"),n.get("content-desc")) for n in nodes if n.get("text") or n.get("content-desc")])[:450])
     raise RuntimeError(step)
 
-apk="Cockpit-0.8.3.apk"
+feed=json.loads(Path("signed-apks/latest.json").read_text())
+apk=sys.argv[1]
+if apk!="Cockpit-"+feed["version"]+".apk": raise RuntimeError("Release mismatch")
 target="/sdcard/Download/"+apk
 source=Path("signed-apks")/apk
 if not source.is_file(): raise RuntimeError("Missing APK "+str(source.resolve()))
@@ -63,8 +65,8 @@ else:
 shell("am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file://"+target)
 print("::notice::"+shell("am","start","-W","-a","android.intent.action.VIEW","-d","content://com.android.externalstorage.documents/document/primary%3ADownload","-t","vnd.android.document/directory").replace("\n"," "))
 time.sleep(3)
-tap("downloads",[apk.lower(),"cockpit-0.8.3"])
-if shell("sha256sum",target).split()[0]!="9fb60c8c33f139e9319a6b935fdf727563e8255d4469a65381af22ac90b601f3":
+tap("downloads",[apk.lower(),Path(apk).stem.lower()])
+if shell("sha256sum",target).split()[0]!=feed["sha256"]:
     raise RuntimeError("Unexpected APK digest")
 tap("notice",["continue"])
 tap("installer",["install"])

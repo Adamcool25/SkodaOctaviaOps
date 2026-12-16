@@ -66,7 +66,7 @@ jobs:
           adb shell wm density 240
           apk=signed-apks/Cockpit-0.8.4.apk
           if [[ "${{ inputs.file_manager }}" == true && "${{ matrix.api }}" == 33 ]]; then
-            python3 scripts/installer-ui.py
+            python3 scripts/installer-ui.py "$(basename "$apk")"
           else
             adb install --no-incremental "$apk" 2>&1 | tee build/tablet/install.log || {
             echo "::error::$(tail -1 build/tablet/install.log)"
