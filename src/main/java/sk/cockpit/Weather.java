@@ -6,6 +6,24 @@ import java.io.*;
 import java.util.*;
 
 final class Weather {
+    static String arrival(String city,long epoch,boolean cs) throws Exception {
+        JSONObject place=get("https://geocoding-api.open-meteo.com/v1/search?count=1&language="+(cs?"cs":"sk")+"&name="+URLEncoder.encode(city,"UTF-8"))
+            .getJSONArray("results").getJSONObject(0);
+        JSONObject hourly=get("https://api.open-meteo.com/v1/forecast?timezone=auto&timeformat=unixtime&forecast_days=3&hourly=temperature_2m,precipitation_probability&latitude="+place.getDouble("latitude")+"&longitude="+place.getDouble("longitude")).getJSONObject("hourly");
+        return place.getString("name")+", "+place.optString("country_code")+" · "+hourAt(hourly,epoch,cs);
+    }
+    static String hourAt(JSONObject hours,long epoch,boolean cs)throws JSONException{
+        JSONArray times=hours.getJSONArray("time");
+        for(int i=0;i<times.length();i++){
+            long start=times.getLong(i);
+            if(start<=epoch && epoch<start+3600){
+                JSONArray temp=hours.getJSONArray("temperature_2m"),rain=hours.getJSONArray("precipitation_probability");
+                if(temp.isNull(i)||rain.isNull(i))throw new JSONException("Incomplete weather");
+                return temp.getDouble(i)+" °C · "+(cs?"srážky ":"zrážky ")+rain.getInt(i)+" %";
+            }
+        }
+        throw new JSONException("No forecast at arrival");
+    }
     private static JSONObject get(String url) throws Exception {
         HttpURLConnection conn=(HttpURLConnection)new URL(url).openConnection();
         conn.setConnectTimeout(7000);

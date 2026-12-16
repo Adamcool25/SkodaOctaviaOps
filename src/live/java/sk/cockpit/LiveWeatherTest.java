@@ -21,4 +21,15 @@ public class LiveWeatherTest {
         assertFalse(text.contains("null"));
         System.out.println("WeatherCheck "+text.replace('\n',' '));
     }
+    @Test public void arrival() throws Exception {
+        String result=Weather.arrival("Brno",System.currentTimeMillis()/1000+7200,true);
+        assertTrue(result.contains("Brno") && result.contains("srážky"));
+        System.out.println("WeatherCheck "+result);
+    }
+    @Test public void warnings() throws Exception {
+        for(boolean sk:new boolean[]{false,true}){
+            var feed=Warnings.load(sk);
+            System.out.println("WeatherCheck "+(sk?"SK":"CZ")+" areas "+feed.areas.size()+" at "+feed.updated);
+        }
+    }
 }
