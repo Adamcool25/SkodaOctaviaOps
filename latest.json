@@ -1,7 +1,7 @@
 {
-  "version": "0.15.0",
-  "code": 19,
-  "sha256": "912e7d3ca94744c5d0c4e5395a69a6e2c1fb3701dd4c6726346bc6980f46e2ac",
-  "sk": "V TANK ONO po načítaní cien zadajte počet litrov a uvidíte odhad celkovej sumy. Vo fronte označte nahrávku ako audioknihu pre zapamätanie pozície a návrat o 15 sekúnd. V Nastaveniach → Ďalšie → Karty panela zmeňte poradie a viditeľnosť kariet telefónu.",
-  "cs": "V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.\nVe frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog."
+  "version": "0.16.0",
+  "code": 20,
+  "sha256": "d5f448f83deef5d8b47625e51479317bee78552cf65e28ec360090414a42f72f",
+  "sk": "Cockpit ONO je samostatná služba pre body záujmu v Android Auto. Používa vybrané palivo a obľúbené stanice z telefónu. Zobrazí spoločnú cenu, výnimky a vzdialenosť vzdušnou čiarou. Bez polohy zoradí stanice podľa názvu. Detail odovzdá súradnice navigácii. Dostupnosť služby závisí od hostiteľa a zdroja inštalácie.",
+  "cs": "V nabídce aplikací Android Auto hledej Cockpit ONO. Vyber stanici a klepni na Navigovat. Palivo a oblíbené stanice nastav předem na telefonu.\nBez polohy se stanice řadí abecedně. Uložené ceny jsou označené. Android Auto může službu z APK mimo Google Play skrýt. Zobrazení ONO v DHU a autě čeká na ověření."
 }
