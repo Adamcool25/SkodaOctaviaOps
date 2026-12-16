@@ -13,9 +13,14 @@ nepřipojí sám, opiš aktuální IP adresu a port z hlavní obrazovky Bezdrát
 ladění. Do programu nezadávej párovací kód. Při ztrátě párování nejprve
 spáruj PC s telefonem podle dokumentace Android SDK pro adb pair.
 
-Pomůcka využije místní port 5277 a širokoúhlý profil Googlu. Potvrď Android
-Auto v telefonu. V autě i DHU očekávej hudební katalog, nikoli celý panel
-telefonu. Zkoušej podle bodu 4 níže. Zavři okno DHU, vyčkej na ukončení
+Verze AutoPort vybírá při každém startu volný port na PC. Port 5277 zůstává
+na telefonu. Při chybě „cannot rebind existing socket“ zavři stará okna DHU
+a spusť nově rozbalený Cockpit-DHU.cmd s označením AutoPort. Staré přesměrování
+není nutné rušit. Spouštěč odstraní jen vlastní přesměrování při návratu z DHU.
+
+Pomůcka používá širokoúhlý profil Googlu. Potvrď Android
+Auto v telefonu. V nabídce aplikací hledej hudební přehrávač a od verze 0.16.0
+také Cockpit ONO, pokud ho Android Auto zpřístupní. Zkoušej podle bodu 4 níže. Zavři okno DHU, vyčkej na ukončení
 skriptu, zastav server hlavní jednotky a vypni bezdrátové ladění.
 Oficiální návod https://developer.android.com/training/cars/testing/dhu
 
