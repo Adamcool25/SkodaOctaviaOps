@@ -1,7 +1,7 @@
 {
-  "version": "0.10.0",
-  "code": 14,
-  "sha256": "58eb24b0463a6eba1566ff809abffc934cded793fb385a7fad5ffcb7eda673f6",
-  "sk": "Cesty a parkovanie uložia na požiadanie miesto auta aj pripravenú cestu s cieľom, playlistom a čerpacou stanicou. Pri odchode môžete porovnať predpoveď pre mestá na trase a zobraziť výstrahy MeteoAlarm pre Česko a Slovensko.",
-  "cs": "Připrav si cestu s cílem, playlistem a čerpací stanicí. Ulož si po zaparkování polohu auta pro pěší návrat.\nPři odjezdu můžeš porovnat počasí ve městech na trase podle časů příjezdu a zobrazit výstrahy MeteoAlarm pro Česko a Slovensko."
+  "version": "0.11.0",
+  "code": 15,
+  "sha256": "ef7d97db99612e3a9630dd7a25ad5f333ec10936a5a6c6f856bf6e2c282617f3",
+  "sk": "Pred cestou si vypočujte počasie v cieli a cenu paliva TANK ONO vo zvolenom poradí. Nastavte si vlastné hlasové skratky a na podporovanom Androide 12+ aj rozpoznávanie iba v zariadení. Po návrate z ChatGPT je ručné pokračovanie v hudbe nad skratkami.",
+  "cs": "V Cestách si nech přečíst počasí v cíli a cenu paliva TANK ONO ve zvoleném pořadí. Po návratu z ChatGPT najdeš pokračování v hudbě nad zkratkami.\nV Nastavení → Další → Hlasové povely si vytvoř vlastní fráze. Volba Pouze v zařízení vyžaduje Android 12+, přístup k mikrofonu a podporovaný místní jazykový model."
 }
