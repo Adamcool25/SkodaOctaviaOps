@@ -94,4 +94,14 @@ public class FuelPricesTest {
         var data=FuelPrices.load(RuntimeEnvironment.getApplication(),5000,url->Jsoup.parse(PUMPS+euros));
         assertEquals("34,50",data.stations.get("ČS A").get("Nafta"));
     }
+
+    @Test public void briefNeverAssignsCommonPriceToMissingStation() throws Exception {
+        var app=RuntimeEnvironment.getApplication();
+        var data=FuelPrices.load(app,5000,url->Jsoup.parse(PUMPS));
+        assertNull(Departure.price(data,"Nafta",""));
+        assertEquals("35,00",Departure.price(data,"Nafta","ČS B"));
+        assertNull(Departure.price(data,"Natural 95","ČS B"));
+        var same=FuelPrices.load(app,6000,url->Jsoup.parse(PUMPS.replace("35,00","34,50")));
+        assertEquals("34,50",Departure.price(same,"Nafta",""));
+    }
 }

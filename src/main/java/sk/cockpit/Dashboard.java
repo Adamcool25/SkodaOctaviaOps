@@ -57,6 +57,9 @@ public final class Dashboard extends ComponentActivity {
     }
     private Parking parking;
     private Journeys journeys;
+    private VoiceCommands commands;
+    private Departure departure;
+    void brief(){departure.show();}
     boolean inDrive(){return ui.quiet()||isFinishing()||isDestroyed();}
     void tripMusic(String key){
         if(inDrive())return;
@@ -67,7 +70,7 @@ public final class Dashboard extends ComponentActivity {
     private void action(String event){
         if(ui.quiet() && !java.util.Arrays.asList("drive","toggle","previous","next").contains(event))return;
         switch(event){
-            case "drive" -> {ui.changeMode(); update();}
+            case "drive" -> {ui.changeMode(); if(ui.quiet()){commands.cancel();departure.cancel();} update();}
             case "toggle" -> command(wantsPlayback()?"pause":"play");
             case "journeys" -> journeys.show();
             case "settings" -> settings();
@@ -130,12 +133,14 @@ public final class Dashboard extends ComponentActivity {
         boolean light=theme.equals("Deň") || (theme.equals("Systém") && (getResources().getConfiguration().uiMode&48)==16);
         ui=new CockpitPanel(this,light,()->player,this::action);
 
+        commands=new VoiceCommands(this,this::command);
+        departure=new Departure(this,io,forecastVoice);
         parking=new Parking(this);
         journeys=new Journeys(this,parking,io);
         setContentView(ui.root);
         new CarConnection(this).getType().observe(this,t->{
             ui.connection(t==CarConnection.CONNECTION_TYPE_PROJECTION);
-            if(ui.quiet()){parking.cancel();journeys.cancel();}
+            if(ui.quiet()){parking.cancel();journeys.cancel();commands.cancel();departure.cancel();}
             if(ui.quiet() && popup!=null) popup.dismiss();
             update();
         });
@@ -162,7 +167,7 @@ public final class Dashboard extends ComponentActivity {
         timer.post(new Runnable(){ public void run(){ refresh(); timer.postDelayed(this,1800000); }});
     }
     @Override public void onStop(){
-        parking.cancel();journeys.cancel();
+        parking.cancel();journeys.cancel();commands.cancel();departure.cancel();
         if(updateProgress!=null)updateProgress.dismiss();
         if(player!=null)player.removeListener(listener);
         player=null;
@@ -436,6 +441,8 @@ public final class Dashboard extends ComponentActivity {
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE,prefs.getBoolean("cz",false)?"cs-CZ":"sk-SK")
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+        forecastVoice.stop();
+        if(prefs.getBoolean("localVoice",false)){commands.listen(intent);return;}
         try {startActivityForResult(intent,3);} catch(ActivityNotFoundException e){notice(getString(R.string.recognition));}
     }
     @Override public void onActivityResult(int request,int result,Intent data){
@@ -457,7 +464,7 @@ public final class Dashboard extends ComponentActivity {
         }
         if(request==3 && result==RESULT_OK && data!=null){
             List<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-            if(!ui.quiet() && words!=null&&!words.isEmpty()) command(Rules.command(words.get(0)));
+            if(!ui.quiet() && words!=null&&!words.isEmpty()) commands.heard(words.get(0));
         }
     }
     private void command(String cmd){
@@ -465,12 +472,13 @@ public final class Dashboard extends ComponentActivity {
             startActivity(new Intent(this,FuelActivity.class).putExtra("nearest",cmd.equals("fuel")).putExtra("prices",cmd.equals("prices")));
             return;
         }
+        if(cmd.equals("brief")){brief();return;}
         if(cmd.equals("chat")){chat();return;}
         if(player==null){ notice(getString(R.string.waiting)); return; }
         switch(cmd){
             case "play":
                 if(player.getMediaItemCount()==0){
-                    String preferred=prefs.getString("preferred","last");
+                    String preferred=prefs.getBoolean("chatPaused",false)?"last":prefs.getString("preferred","last");
                     if(!preferred.equals("last")){
                         List<MediaItem> list=Library.children(this,tracks,preferred);
                         if(!list.isEmpty()){ play(list.get(0),preferred); return; }
@@ -526,6 +534,7 @@ public final class Dashboard extends ComponentActivity {
         super.onRequestPermissionsResult(code,permissions,grants);
         if(grants.length==0 || grants[0]!=0){ notice(getString(R.string.denied)); return; }
         if(code==1) scan(); else if(code==2) locate(); else if(code==10) parking.locate();
+        else if(code==11 && !inDrive() && prefs.getBoolean("localVoice",false))voice();
     }
     private void refresh(){
         String city=prefs.getString("city","");
@@ -645,7 +654,8 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace")},(d,i)->{
+        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace"),tr("Hlasové povely","Hlasové povely")},(d,i)->{
+            if(i==11)commands.settings();
             if(i==10)dialog().setTitle(tr("Navigácia","Navigace"))
                 .setSingleChoiceItems(Navigation.APPS,prefs.getInt("navigation",0),(a,n)->{
                     prefs.edit().putInt("navigation",n).apply();

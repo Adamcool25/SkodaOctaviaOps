@@ -10,6 +10,7 @@ final class Rules {
     }
     static String command(String input) {
         String s=clean(input);
+        if(s.equals("prehled pred cestou") || s.equals("prehlad pred cestou"))return "brief";
         if(s.contains("tank ono") || s.contains("tankono")) return s.contains("cen")?"prices":"fuel";
         if(s.contains("chatgpt") || s.contains("chat gpt")) return "chat";
         if(s.contains("pocasi")) return "weather";

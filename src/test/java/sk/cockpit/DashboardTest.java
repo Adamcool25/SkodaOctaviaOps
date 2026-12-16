@@ -550,4 +550,49 @@ public class DashboardTest {
             assertTrue(launch.getBooleanExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE,false));
         }
     }
+
+    @Test public void localModeNeverStartsExternalRecognizer(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).putBoolean("localVoice",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard a=controller.get();
+            tap(a,R.string.voice);
+            var request=Shadows.shadowOf(a).getNextStartedActivity();
+            assertEquals("android.content.pm.action.REQUEST_PERMISSIONS",request.getAction());
+            a.onRequestPermissionsResult(11,new String[]{android.Manifest.permission.RECORD_AUDIO},new int[]{-1});
+            assertNull(Shadows.shadowOf(a).getNextStartedActivity());
+        }
+    }
+    @Test public void shortcutsAreLocalAndLimitedToKnownActions(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard a=controller.get();
+            var actions=new java.util.ArrayList<String>();
+            var voice=new VoiceCommands(a,actions::add);
+            var aliases=a.getSharedPreferences("voiceAliases",0);
+            aliases.edit().putString("moje cesta","brief").putString("pauza","find:unexpected").commit();
+            voice.heard("Moje cesta!");
+            voice.heard("Pauza");
+            assertEquals(java.util.Arrays.asList("brief","pause"),actions);
+        }
+    }
+    @Test public void departureUsesCzechAndSlovakAndRespectsOrder(){
+        assertEquals("brief",Rules.command("Přehled před cestou"));
+        assertEquals("brief",Rules.command("Prehľad pred cestou"));
+        assertEquals("A. B",Departure.combine(0,"A","B"));
+        assertEquals("B. A",Departure.combine(1,"A","B"));
+        assertEquals("A",Departure.combine(2,"A","B"));
+        assertEquals("B",Departure.combine(3,"A","B"));
+    }
+    @Test public void departureShowsSavedTripsBeforeReading(){
+        Library.prefs(service.get()).edit().putBoolean("intro",true).commit();
+        try(var controller=Robolectric.buildActivity(Dashboard.class).setup()){
+            Dashboard a=controller.get();
+            a.getSharedPreferences("trips",0).edit().putString("Brno","{}").commit();
+            tap(a,R.string.journeys);
+            Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(3);
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            var list=ShadowAlertDialog.getLatestAlertDialog().getListView();
+            assertEquals("Brno",list.getItemAtPosition(1));
+        }
+    }
 }

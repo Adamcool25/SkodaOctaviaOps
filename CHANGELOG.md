@@ -1,3 +1,6 @@
+# 0.11.0
+Pred cestou si vypočujte počasie v cieli a cenu paliva TANK ONO vo zvolenom poradí. Nastavte si vlastné hlasové skratky a na podporovanom Androide 12+ aj rozpoznávanie iba v zariadení. Po návrate z ChatGPT je ručné pokračovanie v hudbe nad skratkami.
+
 # 0.10.0
 Cesty a parkovanie uložia na požiadanie miesto auta aj pripravenú cestu s cieľom, playlistom a čerpacou stanicou. Pri odchode môžete porovnať predpoveď pre mestá na trase a zobraziť výstrahy MeteoAlarm pre Česko a Slovensko.
 

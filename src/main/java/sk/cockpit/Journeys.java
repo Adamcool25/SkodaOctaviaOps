@@ -24,14 +24,15 @@ final class Journeys {
     private String tr(String sk,String cs){return a.tr(sk,cs);}
     void show(){
         List<String> names=new ArrayList<>(Arrays.asList(tr("Kde parkujem","Kde parkuji"),"＋ "+"Nová cesta",
-            tr("Výstrahy počasia","Výstrahy počasí")));
+            tr("Výstrahy počasia","Výstrahy počasí"),tr("Prehľad pred cestou","Přehled před cestou")));
         List<String> ids=new ArrayList<>(new TreeSet<>(store.getAll().keySet()));
         for(String id:ids)names.add("↗  "+id);
         a.dialog().setTitle(R.string.journeys).setItems(names.toArray(new String[0]),(d,n)->{
             if(n==0)parking.show();
             else if(n==1)edit(null,new JSONObject());
             else if(n==2)warnings();
-            else open(ids.get(n-3));
+            else if(n==3)a.brief();
+            else open(ids.get(n-4));
         }).show();
     }
     private EditText field(LinearLayout layout,String hint,String value,boolean numeric){
