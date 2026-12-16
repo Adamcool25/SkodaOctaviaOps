@@ -70,3 +70,5 @@ Doplnené wifi, usb, backup a check. Spolu 21 z 24 schválených, zostáva litre
 
 ## 0.15.0
 Doplnené litres, book, layout. 24 z 24 schválených funkcií implementovaných. Samostatný panel pre tablet zostáva zamietnutý. Pred ďalšou prácou načítať rozhodnutia GitHub Issues a chat. Majiteľ potvrdil zobrazenie katalógu a počuteľnú hudbu v Octavii IV na skoršej inštalácii. Presné číslo tejto verzie neuviedol. Volant a návrat po odpojení ešte neskúšal. Živý DHU a posledná verzia na Galaxy a v aute zatiaľ neoverené. Kontrolný postup je na webe v časti #drive-test. Nevydávať verziu 1.0 na základe výsledku emulátora.
+
+Po vydaní prešli aj tri simulácie oneskoreného pripojenia Bluetooth v DashboardTest. Spolu 114 testov. Bez zmeny APK. Skúška na Galaxy a v Octavii zostáva otvorená.

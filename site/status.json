@@ -1,6 +1,6 @@
 {
   "updated":"2026-12-16",
-  "tests":111,
+  "tests":114,
   "tested":"0.15.0",
   "roadmap":[
     {
@@ -19,7 +19,7 @@
     ["Hotovo","Přehrávání v Octavii IV","V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Číslo testované verze není známé."],
     ["Čeká na test","Volant a návrat hudby","V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
-    ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
+    ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha."]
   ],
   "releases":[
     ["0.15.0","2026-12-16","Cena tankování, audioknihy a karty","V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.","Ve frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog."],

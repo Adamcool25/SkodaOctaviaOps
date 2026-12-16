@@ -499,6 +499,57 @@ public class DashboardTest {
         main.idleFor(java.time.Duration.ofSeconds(2));
         assertFalse(player.getPlayWhenReady());
     }
+    private void delayedCarOutput(boolean manualPause){
+        var main=Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idle();
+        var player=startTrip();
+        var c=service.get();
+        var output=org.robolectric.shadows.AudioDeviceInfoBuilder.newBuilder()
+            .setType(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP).build();
+        var audio=Shadows.shadowOf(c.getSystemService(android.media.AudioManager.class));
+        var prefs=Library.prefs(c);
+        prefs.edit().putString("vehicle",output.getProductName().toString()).commit();
+        assertFalse(Vehicle.accepts(c));
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        main.idleFor(java.time.Duration.ofSeconds(3));
+        assertFalse(player.getPlayWhenReady());
+        assertTrue(prefs.getBoolean("pending",false));
+        if(manualPause){
+            player.play();
+            player.pause();
+        }
+        audio.addOutputDevice(output,false);
+        assertTrue(Vehicle.accepts(c));
+        main.idleFor(java.time.Duration.ofSeconds(1));
+        assertEquals(!manualPause,player.getPlayWhenReady());
+        assertFalse(prefs.getBoolean("pending",false));
+        assertEquals(1,player.getCurrentMediaItemIndex());
+        assertEquals(5200,player.getCurrentPosition());
+    }
+    @Test public void delayedBluetoothResumesSavedTrack(){
+        delayedCarOutput(false);
+    }
+    @Test public void delayedBluetoothRespectsPlayThenPause(){
+        delayedCarOutput(true);
+    }
+    @Test public void delayedBluetoothCannotRestartAfterSecondDisconnect(){
+        var main=Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idle();
+        var player=startTrip();
+        var c=service.get();
+        var prefs=Library.prefs(c);
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        prefs.edit().putString("vehicle","Missing").commit();
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        assertTrue(prefs.getBoolean("pending",false));
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        prefs.edit().remove("vehicle").commit();
+        main.idleFor(java.time.Duration.ofSeconds(13));
+        assertFalse(player.getPlayWhenReady());
+        assertFalse(prefs.getBoolean("pending",false));
+        assertFalse(Events.history(c).contains("ROUTE_TIMEOUT"));
+    }
     @Test public void manualPauseSurvivesDisconnect(){
         var player=startTrip();
         player.pause();
