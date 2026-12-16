@@ -10,3 +10,4 @@
 - Android Auto vyžaduje kompatibilný telefón. T20S môže po úspešnej inštalácii slúžiť ako samostatný prehrávač. Bluetooth zvuk v aute zatiaľ nebol overený.
 - Cloudové ADB nevidí USB počítača používateľa. Cockpit-S24.cmd treba spustiť na lokálnom Windows. Pri zákaze inštalácie správcom vyžiadať schválenie.
 - Prvý prechod z 0.8.3 je manuálny. Aktualizácie v aplikácii vyžadujú internet a súhlas Androidu so zdrojom. Stav parkovania potvrdzuje vodič. Aplikácia nevie rozpoznať pohyb auta bez projekcie. Pri zmene podpisu je automatická aktualizácia zablokovaná.
+- GitHub Pages ukladá koncept do lokálneho prehliadača. Potvrdenie cez GitHub je verejné a vyžaduje Create issue. Bez prístupu k rozhraniu GitHubu možno voľby skopírovať do chatu. /goal ich kontroluje pri ďalšej práci.

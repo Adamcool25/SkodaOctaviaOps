@@ -33,6 +33,14 @@ def save(name,text):
         path.write_text(text)
 
 template=Path(__file__).with_name('template.html').read_text()
+features=json.loads(Path(__file__).with_name("features.json").read_text())
+ids=[item[0] for item in features]
+if len(ids)!=len(set(ids)) or not all(re.fullmatch("[a-z]+",key) for key in ids):
+    sys.exit("Invalid or duplicate feature ID")
+def part(name):
+    return Path(__file__).with_name(name).read_text()
+review=part("decisions.js")+"\n"+part("review.js").replace("FEATURES_HERE",json.dumps(features,ensure_ascii=False))
+template=template.replace("REVIEW_CSS",part("review.css")).replace("REVIEW_HTML",part("review.html")).replace("REVIEW_JS",review)
 art='data:image/svg+xml;base64,'+base64.b64encode((site/'pass.svg').read_bytes()).decode()
 payload=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
 save('index.html',template.replace('ART_HERE',art).replace('DATA_HERE',payload))
@@ -40,7 +48,8 @@ latest=versions[0]
 rows=[f'# Škoda AI Cockpit · {latest}',data['releases'][0][2],
       '[Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)',
       f'[**Stáhnout APK**]({raw}Cockpit-{latest}.apk)　·　[Interaktivní web ke stažení]({repo}/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)',
-      '## Plán dalších verzí']
+      '[Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)',
+      '## Návrhy dalších verzí']
 for item in data['roadmap']:
     rows.extend([f"### {item['version']} · {item['title']} ({item['stage']})",
                  item['summary'], '\n'.join('- '+feature for feature in item['features']),item['check']])

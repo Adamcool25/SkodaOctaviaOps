@@ -42,3 +42,5 @@ Cockpit-S24-USB-0.8.3.zip je na builds. Windows CI 49800490798 overilo archív, 
 
 0.8.4 pridáva kontrolu aktualizácií, overenie podpisu, verzie a SHA-256 a systémové potvrdenie. Používateľ potvrdil funkčný Cockpit 0.8.3 na S24 Ultra cez bezdrôtové ADB. USB hlásilo USB_CHYBA. Prešlo 68 lokálnych testov, lint a zostavenie, kontroly Windows a stiahnutie APK a latest.json z GitHubu. Testy telefónu s 0.8.4 a auta zostávajú otvorené.
 Na API 35 prešla aktualizácia 0.8.3 → 0.8.4 cez ADB aj prehrávanie. Používateľ hlási pri 0.8.4 neúspešný systémový inštalátor, navrhnutá aktualizácia cez Wi-Fi. Web obsahuje návod v #wifi.
+
+Web #review obsahuje 25 návrhov, miestny koncept a odovzdanie cez GitHub alebo chat. /goal používa node scripts/site/decisions.cjs. Prešli testy čítačky, načítanie živých Issues bez hlasov a simulované rozhodnutia v prehliadači. Nebolo vytvorené žiadne skúšobné verejné issue.

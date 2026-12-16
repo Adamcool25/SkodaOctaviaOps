@@ -30,15 +30,56 @@
 .roadmap .top a{font-size:14px;font-weight:650;color:#086947}
 @media(max-width:930px){.plans{gap:10px}.plan{padding:16px}.plan .row{align-items:flex-start;flex-direction:column}}
 @media(max-width:740px){.plans{grid-template-columns:1fr}.plan .row{align-items:center;flex-direction:row;margin-bottom:8px}.roadmap{margin-top:24px}.roadmap .top a{font-size:13px}.plan p,.plan ul,.milestone{font-size:14px}.plan h3{font-size:17px}}
+.review{margin-top:24px;padding:24px;scroll-margin-top:12px}
+.review p,.review small{color:#455f60;font-size:14px;margin:6px 0}
+.review .top,.review .row{flex-wrap:wrap;gap:8px;font-size:14px}
+.review a,.review summary,.review .top a{color:#076447;font-weight:650}
+.review .filters,.review .actions,.review .pick{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.review button,.review .pick span{background:white;border:1px solid #cddcd7;border-radius:10px;padding:10px 13px;font:600 14px system-ui;color:#254646;cursor:pointer;display:inline-block}
+.review button:hover,.review .pick span:hover{border-color:#098767}
+.review .filters button{border-radius:24px}
+.review button[aria-pressed=true],.review #submitReview{background:#09664f;color:white;border-color:#09664f}
+.review button:disabled{opacity:.55;cursor:default}
+.review input{accent-color:#09664f}
+.review .pick input{position:absolute;opacity:0;width:1px;height:1px}
+.review .pick input:focus-visible+span{outline:3px solid #28b086;outline-offset:2px}
+.review input:checked+span{background:#e8efef;border-color:#aabfbb}
+.review input[value="schválit"]:checked+span{background:#dbf8e6;color:#086044;border-color:#36aa7f}
+.review input[value="zamítnout"]:checked+span{background:#fff0eb;color:#9c321c;border-color:#cf7d6a}
+.review article{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;border-top:1px solid #e1e9e5;padding:17px 0}
+.review article h3{margin:0;font-size:16px}
+.review article details{grid-column:1/-1;border:0}
+.review article summary{padding:4px 0!important;font-size:13px}
+.review textarea{width:100%;margin-top:6px;resize:vertical;font:15px system-ui;color:#102d2b;padding:12px;border:1px solid #acc6bd;border-radius:10px}
+.review #choices{margin-top:12px}
+.review #send{padding:18px;background:#eff7f3;border-radius:14px}
+.review #send p:empty{display:none}
+@media(max-width:850px){.review{padding:15px}.review article{display:block}.review .pick{margin:9px 0}.review .pick span,.review button{padding:10px 8px;font-size:13px}.review .pick{gap:4px}.review #send{padding:12px}}
+
 </style>
 <header><nav><a class="brand" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 14 8 4h5L6 14zm5 6 7-10h5l-7 10zm9 0 4-6 4 6z"/></svg>Škoda AI Cockpit</a><div class="links"><a href="#versions">Historie verzí</a><a href="#work">Plán vývoje</a><a href="https://github.com/Adamcool25/SkodaOctaviaOps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0C17.3 5.18 18.3 5.5 18.3 5.5c.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.28c0 .32.22.69.82.57A12 12 0 0 0 12 .5"/></svg>GitHub</a></div></nav></header>
 <main><noscript>Pro interaktivní přehled zapni JavaScript nebo otevři <a href="https://github.com/Adamcool25/SkodaOctaviaOps/tree/main/site">přehled na GitHubu</a>.</noscript>
 <section class="hero"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjM3MjdhIi8+PHN0b3Agb2Zmc2V0PSIuMzQiIHN0b3AtY29sb3I9IiM3OGM0YWQiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI2ZmZTRhOCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZm9nIj48c3RvcCBzdG9wLWNvbG9yPSIjMDkyYjJkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDkyYjJkIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InJvYWQiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzc1OTY5MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0NDQ0YiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZWRhYSIgc3RvcC1vcGFjaXR5PSIuODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmU4YWEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXRoIGlkPSJwaW5lIiBkPSJNMCAwbC00IDE0IDItMS02IDEzIDQtMi04IDE2IDYtMi04IDE0aDEydjZoNHYtNmgxMkw2IDM4bDYgMi04LTE2IDQgMi02LTEzIDIgMXoiLz4KPGcgaWQ9Indvb2QiPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTEpIHNjYWxlKC44KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHg9IjE0Ii8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUgMjApIHNjYWxlKC42NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOCA3KSBzY2FsZSguOSkiLz48dXNlIGhyZWY9IiNwaW5lIiB4PSI1NCIgeT0iMiIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBIODAwVjM0MEgweiIvPgo8Y2lyY2xlIGN4PSI1MjIiIGN5PSIxMDQiIHI9IjE1MSIgZmlsbD0idXJsKCNnbG93KSIvPjxjaXJjbGUgY3g9IjUyMiIgY3k9IjEwNCIgcj0iNDYiIGZpbGw9IiNmZmYzYzMiLz4KPHBhdGggZmlsbD0iI2ZmZjRjYyIgb3BhY2l0eT0iLjQyIiBkPSJNNTQ0IDc5bDU3LTUgMjQtNSAzOSA1IDM1IDEtNTEgNHptLTIwNCAyNSA1OC01IDMzLTcgMTkgNCA1MyA0eiIvPgo8cGF0aCBmaWxsPSIjNzZhYmEwIiBkPSJNMCAxMDZsMTkwLTIwIDE0MiA0NCA2Ni0zMCA1MCAzMiA0MS0xNSAxOCA3IDI4LTUgNDMgMTMgNDUtMjcgNTYgMjQgMTIxLTI3djE0MEgweiIvPgo8cGF0aCBmaWxsPSIjNDg4ZTg2IiBkPSJNODAwIDQxTDY5MCA4MWwtMjUtMy01MCAzMC0xNiAyLTM3IDI2LTQ2IDYtMzAgMjAtNDIgOSAxMyA0MmgzNDN6Ii8+CjxwYXRoIGZpbGw9IiNjM2UxYzIiIG9wYWNpdHk9Ii43OCIgZD0iTTU5NyAxMTJsMjItOSA0Ni0yNSAyMyAzIDQ4LTE2LTQ4IDI0LTIyLTMtMzggMjMgMTktMTZ6Ii8+CjxwYXRoIGZpbGw9IiMyODY1NjgiIGQ9Ik0wIDQ2bDIxMy04IDg4IDM0IDM5IDI1IDM1IDcgMzQgMjkgNDQgMjAgMjQgMSA0MyAyNSA4MCAyMEgweiIvPgo8cGF0aCBmaWxsPSIjMWU1NTU2IiBkPSJNODAwIDc4bC04NyA0OS01OCAxMy0yNyAxOC02OCA1LTYwIDI1LTQyIDEyaDM0MnoiLz4KPHBhdGggZmlsbD0iIzEyM2Y0MCIgZD0iTTAgNjlsMTU0IDExIDEzMyAzNiA2NiA0MCAxMjcgMzIgNTggMTZIMHoiLz4KPGcgZmlsbD0iIzE2NDk0YSIgdHJhbnNmb3JtPSJyb3RhdGUoLTExIDY4MCAxNjUpIj48dXNlIGhyZWY9IiN3b29kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NjAgMTQ0KSBzY2FsZSguNTUpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTkzIDEzNykgc2NhbGUoLjcpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjMwIDExOSkgc2NhbGUoMS4wNSkiLz48dXNlIGhyZWY9IiN3b29kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2ODAgMTE0KSBzY2FsZSgxLjEpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzQwIDk5KSBzY2FsZSgxLjQ1KSIvPjxwYXRoIGQ9Ik01NTAgMTcwSDgyMFYzMDBINTUweiIvPjwvZz4KPHBhdGggZmlsbD0iIzUyODc3OCIgZD0iTTE0NSAxODFsMzc2IDEyIDI3OSAxN3YxMzBIMHoiLz4KPHBhdGggZmlsbD0iIzE2M2YzZCIgZD0iTTAgMTQzbDQ4NyA1MyA1OCAzMC0xMzYgNzEtODAgNDNIMHoiLz4KPHBhdGggZmlsbD0iIzBiMzIzMiIgZD0iTTgwMCAxNDFMNjMyIDE5NWwtMTA1IDE5IDcxIDMwIDg4IDk2aDExNHoiLz4KPGcgZmlsbD0iIzBiMzIzMiI+PHVzZSBocmVmPSIjd29vZCIgeD0iNjYxIiB5PSIxMzYiLz48dXNlIGhyZWY9IiN3b29kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MzEgNzQpIHNjYWxlKDEuOCkiLz48dXNlIGhyZWY9IiN3b29kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDcgMTcxKSBzY2FsZSguNjQpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjg4IDExNSkgc2NhbGUoMS40NSkiLz48dXNlIGhyZWY9IiN3b29kIiB4PSIzNjUiIHk9IjE1MiIvPjwvZz4KPHBhdGggZmlsbD0iIzkyYWI4ZCIgZD0iTTQ5MyAxOTFjLTE0NCAzMyAyNDIgMTcgMjYgODBsLTE4OCA2OWgzOTJjMzAtMTM0LTM5MS0xMDUtMjMwLTE0OSIvPgo8cGF0aCBmaWxsPSJ1cmwoI3JvYWQpIiBkPSJNNDkzIDE5MWMtMTM2IDM0IDI1NiAxNSAzMyA4M2wtMTY0IDY2aDM0MWMyMS0xMjctMzgyLTEwNy0yMTAtMTQ5Ii8+CjxwYXRoIGZpbGw9IiNmZWViYmQiIGQ9Ik00ODAgMjA0bDE4IDIgNSAxLTE5LTJ6bTQxIDUgMjIgMyA3IDItMjItM3ptNDMgNyAyMiA2IDYgMy0yMy03em0zOSAxNXExMCA1IDEwIDEwbC00LTFxLTItNS05LTl6bTQgMjAtNiA4LTcgMiA4LTEwem0tMjcgMzAtMjQgMjUtMTMgMSAyOC0yNnptLTQ5IDQ2LTExIDEzaC0yMmwxNy0xM3oiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjE3IDI0OSkgc2NhbGUoLjg3KSI+CjxlbGxpcHNlIHJ4PSI0NyIgcnk9IjYiIGZpbGw9IiMxMTJkMzIiIG9wYWNpdHk9Ii43Ii8+CjxwYXRoIGZpbGw9IiMwNzFlMjQiIGQ9Ik0tMzktMjFsOC02IDktMTUgMzgtMSAxNCAxNCA4IDQgMyAxNy0yIDlIMjdsLTItNWgtNDlsLTEgNmgtMTJ6Ii8+CjxwYXRoIGZpbGw9IiNiOWRkY2EiIGQ9Ik0tMzQtMjdsOS0xNXEyLTQgNDItM2wxMSAxNS02LTItOC0xMC0zNSAyLTcgMTEgNTAtMiAxMiA0LTQgOC02MSAxeiIvPgo8cGF0aCBmaWxsPSIjMzE1NTU5IiBkPSJNLTI3LTMwbDctOSAzMy0xIDkgOXoiLz4KPHBhdGggZmlsbD0iIzQxNjQ2OSIgZD0iTS0zNi0yNGw4LTVoNTNsOSA0LTQgMTMtNjMgMnoiLz4KPHBhdGggZmlsbD0iI2ZmNjc0ZSIgZD0iTS0zNi0yNGwyMyAzIDIgNC0yMS0yem02OC0xLTIxIDQtMiA0IDIwLTN6Ii8+CjxwYXRoIHN0cm9rZT0iI2ZmZTBhMiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNLTMyLTIybDE0IDJtNDYtMy0xMiAzIi8+CjxwYXRoIGZpbGw9IiNjOWRlZDAiIGQ9Ik0tMTAtMTVIN3Y1aC0xN3oiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI2ZvZykiIGQ9Ik0wIDBINDIxVjM0MEgweiIvPgo8L3N2Zz4K"><div id="hero"></div><a class="help" href="#auto">Jak spustit Cockpit v autě? →</a></section>
 <section id="work" class="roadmap" aria-labelledby="plan">
-<div class="top"><h2 id="plan">Plán dalších verzí</h2><a href="#status">Na čem pracuji ↓</a></div>
+<div class="top"><h2 id="plan">Návrhy dalších verzí</h2><a class="button" href="#review">Vybrat funkce ↓</a><a href="#status">Na čem pracuji ↓</a></div>
 <div class="plans" id="plans"></div>
 <p class="milestone" id="milestone"></p>
 </section>
+<section id="review" class="card review">
+<div class="top"><h2>Vyber další funkce <span class="count" id="total"></span></h2><a href="#send">Předat výběr ↓</a></div>
+<p>Rozhodni o každé funkci zvlášť. Návrhy můžeš upravit v poznámce. Do vývoje půjdou jen potvrzené funkce.</p>
+<div class="filters" id="groups"></div>
+<div class="row"><small id="score" aria-live="polite"></small><label><input type="checkbox" id="pending"> Jen odložené</label></div>
+<div id="choices"></div>
+<div id="send">
+<strong id="changed"></strong>
+<p id="stored"></p><p id="remote" role="status"></p>
+<p>Pro předání do /goal potvrď návrh přes <b>Create issue</b> na GitHubu jako <b>Adamcool25</b>. Výběr i poznámky budou veřejné. Nepiš do nich osobní údaje. Příště můžeš poslat změnu. Při další práci se použije poslední rozhodnutí pro každou funkci.</p>
+<div class="actions"><button id="submitReview">Předat přes GitHub ↗</button><button id="copyReview">Kopírovat pro chat</button><button id="reloadReview">Načíst z GitHubu</button></div>
+<div id="manual" hidden><label for="handoff" id="hint"></label><textarea id="handoff" readonly rows="6"></textarea><a target="_blank" rel="noopener noreferrer" id="blank">Otevřít GitHub ↗</a></div>
+<p id="result" role="status"></p>
+</div></section>
+
 <div class="grid"><section id="versions"><div class="top"><h2>Historie verzí <span class="count" id="count"></span></h2><select aria-label="Zobrazit řadu verzí" id="filter"></select></div><div class="card" id="history"></div></section>
 <aside id="status"><div class="top"><h2>Na čem pracuji</h2></div><div class="card tasks" id="tasks"></div><div class="card checks" id="checks"></div></aside></div>
 <section class="card guide" id="auto"><h2>Jak spustit Cockpit v Octavii IV</h2>
@@ -64,7 +105,7 @@ Na Galaxy S24 Ultra použij <a href="#status">instalátor pro Samsung ve Windows
 </section></main>
 <footer><span id="sync"></span><a href="https://github.com/Adamcool25/SkodaOctaviaOps/commits/main/">Poslední změny na GitHubu ↗</a></footer>
 <script>
-const snapshot={"updated": "2026-12-16", "tests": 68, "tested": "0.8.4", "roadmap": [{"version": "0.8.5", "stage": "Nejbližší krok", "title": "Instalace bez hádání", "summary": "Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.", "features": ["Sjednotit diagnostiku obou instalátorů pro Galaxy S24 Ultra a T20S.", "Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."], "check": "Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem."}, {"version": "0.9.0", "stage": "V plánu", "title": "Oblíbené stanice TANK ONO", "summary": "Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v celém seznamu.", "features": ["Připnout oblíbené stanice a zapamatovat si vybrané palivo.", "Řadit podle ceny nebo vzdálenosti. Ukázat stáří cen a označit stanice bez dostupné ceny."], "check": "Porovnat údaje s oficiálním ceníkem a vyzkoušet režim bez internetu i bez povolené polohy."}, {"version": "0.10.0", "stage": "Návrh", "title": "Hlasový přehled před cestou", "summary": "Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.", "features": ["Vybrat si v telefonu, které informace se mají přečíst a v jakém pořadí.", "Přidat český a slovenský povel. Při výpadku sítě upozornit na stáří údajů."], "check": "Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy."}], "milestone": "Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.", "tasks": [["Čeká na test", "Aktualizace na Galaxy S24 Ultra", "Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.", "Cockpit-S24-USB-0.8.4.zip", "Stáhnout pro Galaxy S24 Ultra"], ["Čeká na test", "Instalace na tabletu T20S", "Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.", "Cockpit-T20S-USB-0.8.4.zip", "Instalátor pro Windows"], ["Čeká na test", "Android Auto v Octavii IV", "Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.", "Cockpit-DHU-Windows.zip", "Test Android Auto na PC"], ["Hotovo", "Přehled vývoje a návod do auta", "Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."], ["Hotovo", "Hudba po odpojení", "Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]], "releases": [["0.8.4", "2026-12-16", "Aktualizace přímo v Cockpitu", "V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.", "Cockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná."], ["0.8.3", "2026-12-15", "Návrat k hudbě bez překvapení", "Otevření ChatGPT z Cockpitu zruší automatické spuštění hudby po opětovném připojení auta.", "Při pauze se zastaví časovače pro ukládání pozice a posuvník."], ["0.8.2", "2026-12-15", "Přístup k hudební knihovně", "Systémový přehrávač už může načíst alba a skladby. Cockpit kontroluje oprávnění až ve chvíli, kdy zná připojenou aplikaci."], ["0.8.1", "2026-12-15", "Správná skladba na panelu", "Panel čte stav přímo z přehrávače. Po návratu do aplikace odpovídá název i srdce právě přehrávané skladbě."], ["0.8.0", "2026-12-15", "Nový panel a režim Jízda", "Při projekci Android Auto se panel zjednoduší. Zůstanou velká tlačítka, hodiny a stručné počasí.", "V přehledu přibyly oblíbené skladby na jedno klepnutí, fronta a rozbalovací předpověď."], ["0.7.0", "2026-12-15", "Podpora tabletů a Androidu 8+", "Poloha je volitelná. Posuvníkem se dá přejít na jiné místo ve skladbě.", "Přehrávač si pamatuje náhodné přehrávání i opakování a po připojení auta počká na zvolený zvukový výstup."], ["0.6.0", "2026-12-15", "Ceny podle stanice TANK ONO", "U každé pobočky jsou vlastní ceny a datum platnosti. Stanice a ceník se načítají nezávisle."], ["0.5.0", "2026-12-14", "Ceník paliv", "Karta TANK ONO ukazuje ceny v Kč za litr. Při výpadku sítě označí uložené údaje staré nejvýše 24 hodin."], ["0.4.0", "2026-12-14", "Vyhledávání stanic TANK ONO", "Cockpit spočítá vzdálenost ke stanicím a předá vybranou pobočku do map. Přibyly české i slovenské hlasové povely."], ["0.3.0", "2026-12-14", "Pořadí a záloha playlistů", "Skladby lze seřadit ručně. Záloha playlistů se při obnově sloučí s místními seznamy."], ["0.2.0", "2026-12-14", "Vlastní playlisty a čeština", "Přibyly vlastní složky, výběr alba z auta, přepínání češtiny a slovenštiny i čtení předpovědi."], ["0.1.0", "2026-12-14", "První verze Cockpitu", "Lokální hudba s uloženou pozicí, mobilní panel, mediální služba pro Android Auto, počasí a otevření oficiální aplikace ChatGPT."]]};
+const snapshot={"updated": "2026-12-16", "tests": 68, "tested": "0.8.4", "roadmap": [{"version": "0.8.5", "stage": "Ke schválení", "title": "Instalace bez hádání", "summary": "Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.", "features": ["Sjednotit diagnostiku obou instalátorů pro Galaxy S24 Ultra a T20S.", "Vysvětlit nedostatek místa, konflikt podpisu a omezení správce. Zobrazit jen nezbytný kód chyby."], "check": "Ověřit na telefonu i tabletu. U spravovaného telefonu může být nutné schválení správcem."}, {"version": "0.9.0", "stage": "Ke schválení", "title": "Oblíbené stanice TANK ONO", "summary": "Uložíš si své stanice a porovnáš ceny vybraného paliva bez hledání v celém seznamu.", "features": ["Připnout oblíbené stanice a zapamatovat si vybrané palivo.", "Řadit podle ceny nebo vzdálenosti. Ukázat stáří cen a označit stanice bez dostupné ceny."], "check": "Porovnat údaje s oficiálním ceníkem a vyzkoušet režim bez internetu i bez povolené polohy."}, {"version": "0.10.0", "stage": "Ke schválení", "title": "Hlasový přehled před cestou", "summary": "Na vyžádání si před odjezdem poslechneš počasí v cíli a cenu paliva u oblíbené stanice.", "features": ["Vybrat si v telefonu, které informace se mají přečíst a v jakém pořadí.", "Přidat český a slovenský povel. Při výpadku sítě upozornit na stáří údajů."], "check": "Ověřit hlasitost a návrat k hudbě po přerušení. Přehled se nemá automaticky ozývat během jízdy."}], "milestone": "Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.", "tasks": [["Čeká na test", "Aktualizace na Galaxy S24 Ultra", "Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.", "Cockpit-S24-USB-0.8.4.zip", "Stáhnout pro Galaxy S24 Ultra"], ["Čeká na test", "Instalace na tabletu T20S", "Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.", "Cockpit-T20S-USB-0.8.4.zip", "Instalátor pro Windows"], ["Čeká na test", "Android Auto v Octavii IV", "Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.", "Cockpit-DHU-Windows.zip", "Test Android Auto na PC"], ["Hotovo", "Přehled vývoje a návod do auta", "Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."], ["Hotovo", "Hudba po odpojení", "Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]], "releases": [["0.8.4", "2026-12-16", "Aktualizace přímo v Cockpitu", "V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.", "Cockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná."], ["0.8.3", "2026-12-15", "Návrat k hudbě bez překvapení", "Otevření ChatGPT z Cockpitu zruší automatické spuštění hudby po opětovném připojení auta.", "Při pauze se zastaví časovače pro ukládání pozice a posuvník."], ["0.8.2", "2026-12-15", "Přístup k hudební knihovně", "Systémový přehrávač už může načíst alba a skladby. Cockpit kontroluje oprávnění až ve chvíli, kdy zná připojenou aplikaci."], ["0.8.1", "2026-12-15", "Správná skladba na panelu", "Panel čte stav přímo z přehrávače. Po návratu do aplikace odpovídá název i srdce právě přehrávané skladbě."], ["0.8.0", "2026-12-15", "Nový panel a režim Jízda", "Při projekci Android Auto se panel zjednoduší. Zůstanou velká tlačítka, hodiny a stručné počasí.", "V přehledu přibyly oblíbené skladby na jedno klepnutí, fronta a rozbalovací předpověď."], ["0.7.0", "2026-12-15", "Podpora tabletů a Androidu 8+", "Poloha je volitelná. Posuvníkem se dá přejít na jiné místo ve skladbě.", "Přehrávač si pamatuje náhodné přehrávání i opakování a po připojení auta počká na zvolený zvukový výstup."], ["0.6.0", "2026-12-15", "Ceny podle stanice TANK ONO", "U každé pobočky jsou vlastní ceny a datum platnosti. Stanice a ceník se načítají nezávisle."], ["0.5.0", "2026-12-14", "Ceník paliv", "Karta TANK ONO ukazuje ceny v Kč za litr. Při výpadku sítě označí uložené údaje staré nejvýše 24 hodin."], ["0.4.0", "2026-12-14", "Vyhledávání stanic TANK ONO", "Cockpit spočítá vzdálenost ke stanicím a předá vybranou pobočku do map. Přibyly české i slovenské hlasové povely."], ["0.3.0", "2026-12-14", "Pořadí a záloha playlistů", "Skladby lze seřadit ručně. Záloha playlistů se při obnově sloučí s místními seznamy."], ["0.2.0", "2026-12-14", "Vlastní playlisty a čeština", "Přibyly vlastní složky, výběr alba z auta, přepínání češtiny a slovenštiny i čtení předpovědi."], ["0.1.0", "2026-12-14", "První verze Cockpitu", "Lokální hudba s uloženou pozicí, mobilní panel, mediální služba pro Android Auto, počasí a otevření oficiální aplikace ChatGPT."]]};
 const repo='https://github.com/Adamcool25/SkodaOctaviaOps', raw=repo+'/raw/refs/heads/builds/', source='https://raw.githubusercontent.com/Adamcool25/SkodaOctaviaOps/main/';
 const el=id=>document.getElementById(id);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -106,4 +147,132 @@ async function refresh(){
  el('sync').textContent='Aktualizováno '+date(data.updated)+' · GitHub';
 }
 refresh().catch(()=>{el('sync').textContent+=' · uložená kopie'});
+// The same reader runs in the published page and in the project workspace.
+const decisionTitle='Cockpit • Rozhodnutí o funkcích v1';
+const ownerId=278331107;
+const votes=['později','schválit','zamítnout'];
+function readDecisions(issues,features){
+ const latest=new Map(), ids=new Set(features.map(f=>f[0]));
+ for(const issue of issues){
+  if(issue.user?.id!==ownerId || issue.title!==decisionTitle || issue.pull_request)continue;
+  const match=issue.body?.match(/^```json\s*([\s\S]*?)\s*```\s*$/m);
+  if(!match)continue;
+  let items;
+  try{items=JSON.parse(match[1])}catch{continue}
+  if(!Array.isArray(items))continue;
+  for(const item of items){
+   if(!Array.isArray(item))continue;
+   const [id,vote,note]=item;
+   if(!ids.has(id)||!votes.includes(vote)||typeof note!=='string'||note.length>500)continue;
+   if(!latest.has(id)||latest.get(id).number<issue.number)latest.set(id,{vote,note,number:issue.number});
+  }
+ }
+ return latest;
+}
+if(typeof module!=='undefined')module.exports={readDecisions,decisionTitle,ownerId};
+
+const features=[["wifi", "Instalace", "Aktualizace přes Wi-Fi z Windows", "Průvodce spárováním telefonu, stažením podepsané verze a instalací bez kabelu."], ["usb", "Instalace", "Diagnostika USB", "Jeden průvodce pro Samsung i tablet rozliší chybějící ovladač, zamítnuté ladění a chybu APK."], ["backup", "Instalace", "Záloha nastavení", "Přenést jazyk, vzhled a předvolby do nového telefonu bez ukládání adres."], ["check", "Instalace", "Kontrola před připojením k autu", "Ověřit přístup k hudbě, stav přehrávače a detekci projekce. Vysvětlit, co zkontrolovat ve SmartLinku."], ["stations", "TANK ONO", "Oblíbené stanice", "Připnout často používané pobočky na začátek seznamu."], ["fuel", "TANK ONO", "Moje palivo", "Zapamatovat si druh paliva a skrýt stanice, které ho nenabízejí."], ["prices", "TANK ONO", "Porovnání cen", "Seřadit pobočky podle ceny nebo vzdálenosti a označit neaktuální údaje."], ["litres", "TANK ONO", "Kolik zaplatím u stojanu", "Spočítat cenu zadaného množství paliva u jednotlivých stanic."], ["maps", "Cesta", "Výběr navigace", "Předat cíl z Cockpitu do Google Maps, Waze nebo Mapy.com podle volby řidiče."], ["route", "Cesta", "Počasí po cestě", "Porovnat předpověď na začátku, ve zvolených zastávkách a v cíli podle času příjezdu."], ["alerts", "Cesta", "Výstrahy počasí", "Zobrazit před odjezdem aktuální výstrahy pro vybrané oblasti Česka a Slovenska včetně zdroje."], ["parking", "Cesta", "Kde jsem zaparkoval", "Na vyžádání uložit polohu jen do telefonu a nabídnout pěší trasu zpět."], ["trip", "Cesta", "Připravené cesty", "Uložit si například cestu do práce s cílem, playlistem a preferovanou stanicí."], ["brief", "Hlas", "Hlasový přehled před odjezdem", "Na vyžádání přečíst počasí v cíli a cenu oblíbeného paliva. Pořadí si nastavíš."], ["offline", "Hlas", "Hlasové povely bez internetu", "Na podporovaných telefonech rozpoznat místní povely pro hudbu v češtině a slovenštině."], ["alias", "Hlas", "Vlastní hlasové zkratky", "Přiřadit vlastní krátké fráze k podporovaným akcím Cockpitu."], ["chat", "Hlas", "Návrat po rozhovoru s ChatGPT", "Po návratu do Cockpitu nabídnout ruční pokračování v přerušené skladbě."], ["recent", "Hudba", "Naposledy hrané", "Najít poslední alba a playlisty i v hudebním katalogu pro Android Auto."], ["queue", "Hudba", "Úprava fronty", "Při parkování změnit pořadí dalších skladeb a uložit frontu jako playlist."], ["book", "Hudba", "Audioknihy a dlouhé nahrávky", "Pamatovat pozici každé nahrávky a přidat návrat o 15 sekund."], ["volume", "Hudba", "Vyrovnání hlasitosti skladeb", "Využít údaje ReplayGain u souborů, které je obsahují. Funkci půjde vypnout."], ["night", "Displej", "Automatický noční režim", "Nastavit samostatný čas ztlumení panelu a větší kontrast pro noc."], ["layout", "Displej", "Vlastní rozložení panelu", "Při parkování vybrat a přeskládat karty na telefonu nebo tabletu."], ["profiles", "Displej", "Profily řidičů", "Každému řidiči uložit vlastní vzhled, jazyk a hudební předvolby."], ["tablet", "Displej", "Panel pro tablet T20S", "Široké rozložení s velkým přehrávačem, hodinami a ovládáním zvuku přes Bluetooth."]], draftKey='SkodaOctaviaOps.review.1';
+const choice=new Map(), draft=new Map();
+let published=new Map(), category='Vše', local=true;
+try{
+ const saved=JSON.parse(localStorage.getItem(draftKey)||'{}');
+ for(const [id] of features){
+  const item=saved[id];
+  if(item && votes.includes(item.vote)&&typeof item.note==='string')draft.set(id,item);
+ }
+}catch{local=false}
+const state=id=>draft.get(id)||published.get(id)||{vote:votes[0],note:''};
+const equal=(a,b)=>a.vote===b.vote&&a.note===b.note;
+const labels=['Později','Schválit','Zamítnout'];
+el('total').textContent=features.length;
+for(const group of ['Vše',...new Set(features.map(f=>f[1]))]){
+ const b=document.createElement('button');
+ b.textContent=group;
+ b.onclick=()=>{category=group;stats()};
+ el('groups').append(b);
+}
+for(const [id,group,title,about] of features){
+ const a=document.createElement('article');
+ a.innerHTML='<div><h3>'+esc(title)+'</h3><p>'+esc(about)+'</p><small></small></div>'+
+  '<div class="pick" role="radiogroup" aria-label="'+esc(title)+'">'+[1,2,0].map(i=>
+   '<label><input type="radio" name="'+id+'" value="'+votes[i]+'"><span>'+labels[i]+'</span></label>').join('')+'</div>'+
+  '<details><summary>+ Poznámka</summary><textarea maxlength="500" rows="2" placeholder="Co má fungovat jinak?" aria-label="Poznámka k funkci '+esc(title)+'"></textarea></details>';
+ const note=a.querySelector('textarea');
+ a.oninput=()=>{
+  const item={vote:a.querySelector('input:checked').value,note:note.value};
+  if(equal(item,published.get(id)||{vote:votes[0],note:''}))draft.delete(id);
+  else draft.set(id,item);
+  el('manual').hidden=true;
+  el('result').textContent='';
+  stats();
+ };
+ choice.set(id,a);
+ el('choices').append(a);
+}
+function stats(){
+ const counts=[0,0,0];
+ for(const [id,group] of features){
+  const a=choice.get(id),item=state(id);
+  counts[votes.indexOf(item.vote)]++;
+  a.style.display=(category==='Vše'||category===group)&&(!el('pending').checked||item.vote===votes[0])?'':'none';
+  for(const input of a.querySelectorAll('input'))input.checked=input.value===item.vote;
+  const note=a.querySelector('textarea');
+  if(note.value!==item.note)note.value=item.note;
+  a.querySelector('summary').textContent=item.note?'Upravit poznámku':'＋ Poznámka';
+  a.querySelector('small').textContent=draft.has(id)?'Rozpracováno':published.has(id)?'GitHub #'+published.get(id).number:'';
+ }
+ for(const b of el('groups').children)b.setAttribute('aria-pressed',String(b.textContent===category));
+ el('score').textContent='Schváleno '+counts[1]+'  ·  Zamítnuto '+counts[2]+'  ·  Později '+counts[0];
+ el('changed').textContent='Změny k předání · '+draft.size;
+ try{localStorage.setItem(draftKey,JSON.stringify(Object.fromEntries(draft)))}catch{local=false}
+ el('stored').textContent=local?'Koncept se ukládá jen v tomto prohlížeči.':'Prohlížeč neukládá koncept. Před zavřením ho zkopíruj.';
+ el('submitReview').disabled=el('copyReview').disabled=!draft.size;
+}
+el('pending').onchange=stats;
+function handoff(github){
+ const updates=features.filter(([id])=>draft.has(id));
+ const list=updates.map(([id,,title])=>title+' — '+state(id).vote+(github||!state(id).note?'':' · '+state(id).note)).join('\n');
+ const data=updates.map(([id])=>[id,state(id).vote,state(id).note]);
+ const body=github?list+'\n\n```json\n'+JSON.stringify(data).replaceAll('`','\\u0060')+'\n```':'Rozhodnutí pro /goal\n'+list;
+ const start=repo+'/issues/new?title='+encodeURIComponent(decisionTitle);
+ const url=start+'&body='+encodeURIComponent(body);
+ if(github&&url.length<7000){
+  window.open(url,'_blank','noopener,noreferrer');
+  el('result').textContent='Po vytvoření issue klikni na Načíst z GitHubu.';
+  return;
+ }
+ el('manual').hidden=false;
+ el('hint').textContent=github?'Dlouhý výběr vlož celý do popisu issue a potvrď Create issue.':'Vlož tento text do chatu.';
+ el('blank').hidden=!github;
+ el('blank').href=start;
+ el('handoff').value=body;
+ el('handoff').select();
+ navigator.clipboard?.writeText(body).then(()=>el('result').textContent='Zkopírováno.').catch(()=>el('result').textContent='Zkopíruj označený text ručně.');
+}
+el('submitReview').onclick=()=>handoff(true);
+el('copyReview').onclick=()=>handoff(false);
+async function syncReview(){
+ el('reloadReview').disabled=true;
+ el('remote').textContent='Načítám potvrzená rozhodnutí…';
+ try{
+  const issues=[];
+  for(let page=1;;page++){
+   const response=await fetch('https://api.github.com/repos/Adamcool25/SkodaOctaviaOps/issues?creator=Adamcool25&state=all&per_page=100&page='+page,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+   if(!response.ok)throw Error();
+   const batch=await response.json();
+   issues.push(...batch);
+   if(batch.length<100)break;
+  }
+  published=readDecisions(issues,features);
+  for(const [id,item] of published)if(draft.has(id)&&equal(draft.get(id),item))draft.delete(id);
+  el('remote').textContent='Načteno z GitHubu · '+published.size+' z '+features.length;
+  el('result').textContent='';
+  stats();
+ }catch{el('remote').textContent='GitHub se nepodařilo načíst. Před předáním zkus načíst znovu.'}
+ finally{el('reloadReview').disabled=false}
+}
+el('reloadReview').onclick=syncReview;
+stats();
+syncReview();
+
 </script></html>

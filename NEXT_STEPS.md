@@ -31,3 +31,5 @@ Ak telefón nepovoľuje inštaláciu, zistiť presné hlásenie. Na spravovanom 
 Overiť Cockpit-S24.cmd na fyzickom Galaxy S24 Ultra a v 0.8.5 zjednotiť diagnostiku Windows. Zachovať samostatnú kontrolu modelu T20S a nevypisovať identifikátory zariadení.
 
 Prechod 0.8.3 → 0.8.4 na Galaxy S24 Ultra vykonať bez odinštalovania. Skontrolovať playlisty, obľúbené a jazyk, pri parkovaní otvoriť Nastavenia → Aktualizácie. Pri nasledujúcom vydaní otestovať stiahnutie v aplikácii, zamietnutie, zrušenie a potvrdenie v Androide aj prerušenie projekciou.
+
+Pred implementáciou návrhov načítať príslušné rozhodnutia podľa AGENTS.md. Ďalšie čísla verzií sú orientačné.

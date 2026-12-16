@@ -1,5 +1,6 @@
 # 0.8.4
 - [Android 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49806551041) na emulátore úspešne aktualizoval podpísanú 0.8.3 na 0.8.4 cez ADB. Prístup k hudbe zostal povolený, prešli aj skúšky prehrávania. Používateľ hlási zlyhanie bežného inštalátora na telefóne, príčinu zatiaľ nepoznáme.
+- [Android 13 cez správcu súborov](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49807319448) prešiel po oprave testu, ktorý pôvodne vybral 0.8.3. [Inštalácie na API 26, 33 a 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49807825552) tiež prešli. Výsledok neurčuje príčinu odmietnutia APK na Samsungu.
 
 - Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. 68 testov bez zlyhaní a vynechaní. Lint 0 chýb, 2 upozornenia (ExportedService a ViewConstructor).
 - Testy pokrývajú kontrolu verzie a podpisu, odlišný balíček, chybný formát údajov, výpočet SHA-256, jazyk, označenie aktualizácie v nastaveniach a obmedzenie URI na priečinok aktualizácií. APK a latest.json z raw.githubusercontent.com sú identické s lokálnymi súbormi. Zipalign, podpisy v2/v3 a zhodný pôvodný certifikát overené. Verzia 12, 4 102 725 bajtov, SHA-256 `22eca6d9137781ec560768ed81889620b31c6243edcbc3d55f3b54669cb7e87d`.

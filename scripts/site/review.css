@@ -1,0 +1,25 @@
+.review{margin-top:24px;padding:24px;scroll-margin-top:12px}
+.review p,.review small{color:#455f60;font-size:14px;margin:6px 0}
+.review .top,.review .row{flex-wrap:wrap;gap:8px;font-size:14px}
+.review a,.review summary,.review .top a{color:#076447;font-weight:650}
+.review .filters,.review .actions,.review .pick{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.review button,.review .pick span{background:white;border:1px solid #cddcd7;border-radius:10px;padding:10px 13px;font:600 14px system-ui;color:#254646;cursor:pointer;display:inline-block}
+.review button:hover,.review .pick span:hover{border-color:#098767}
+.review .filters button{border-radius:24px}
+.review button[aria-pressed=true],.review #submitReview{background:#09664f;color:white;border-color:#09664f}
+.review button:disabled{opacity:.55;cursor:default}
+.review input{accent-color:#09664f}
+.review .pick input{position:absolute;opacity:0;width:1px;height:1px}
+.review .pick input:focus-visible+span{outline:3px solid #28b086;outline-offset:2px}
+.review input:checked+span{background:#e8efef;border-color:#aabfbb}
+.review input[value="schválit"]:checked+span{background:#dbf8e6;color:#086044;border-color:#36aa7f}
+.review input[value="zamítnout"]:checked+span{background:#fff0eb;color:#9c321c;border-color:#cf7d6a}
+.review article{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;border-top:1px solid #e1e9e5;padding:17px 0}
+.review article h3{margin:0;font-size:16px}
+.review article details{grid-column:1/-1;border:0}
+.review article summary{padding:4px 0!important;font-size:13px}
+.review textarea{width:100%;margin-top:6px;resize:vertical;font:15px system-ui;color:#102d2b;padding:12px;border:1px solid #acc6bd;border-radius:10px}
+.review #choices{margin-top:12px}
+.review #send{padding:18px;background:#eff7f3;border-radius:14px}
+.review #send p:empty{display:none}
+@media(max-width:850px){.review{padding:15px}.review article{display:block}.review .pick{margin:9px 0}.review .pick span,.review button{padding:10px 8px;font-size:13px}.review .pick{gap:4px}.review #send{padding:12px}}

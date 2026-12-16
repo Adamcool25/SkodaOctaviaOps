@@ -101,3 +101,6 @@ V úlohe Android 15 emulator vyberte `signed_upgrade`. Testovacia aplikácia kom
 Ak chcete pred skúškou v aute použiť kompatibilný telefón s Android Auto a dôveryhodný počítač s Windows x64, rozbaľte [Cockpit-DHU-Windows.zip](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip). Prečítajte si [český návod](scripts/dhu/CTI-ME.txt). Skript po súhlase stiahne od Googlu Desktop Head Unit 2.1, overí SHA-256 a spustí režim USB. Podmienky zariadenia a Android SDK musia používanie povoľovať. Telefón musí mať nainštalovaný Cockpit a podporovať projekciu. Na inštaláciu APK do T20S slúži samostatný balík vyššie.
 
 Vývojová vetva testu Android 15 emulator bez voľby signed_upgrade zostavuje aj samostatný test BrowserCheck. Overuje systémový MediaBrowser v kontexte aplikácie na emulátore. Nehodnotí rozhranie hostiteľa vo vozidle.
+
+## Výber nových funkcií
+Na [stránke návrhov](https://adamcool25.github.io/SkodaOctaviaOps/#review) označte funkcie, prípadne dopíšte poznámky. Koncept je miestny. Verejné potvrdenie prebieha cez GitHub Issues pod účtom Adamcool25. Zachovajte predvyplnený nadpis aj blok JSON. Každá zmena sa posiela ako nové issue a týka sa iba zmenených položiek. Pri ďalšej práci /goal sa načíta najnovšia voľba pre každé ID. Odoslanie samo nespustí novú reláciu. Alternatívou je vložiť skopírovaný výber priamo do chatu.
