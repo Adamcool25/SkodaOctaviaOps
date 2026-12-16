@@ -14,6 +14,16 @@ public class LiveFuelTest {
         var result=FuelPrices.load(RuntimeEnvironment.getApplication(),System.currentTimeMillis(),FuelPrices::download);
         assertFalse(result.stale);
         assertTrue(result.stations.size()>10);
+        var fuels=new java.util.TreeSet<String>();
+        result.stations.values().forEach(row->fuels.addAll(row.keySet()));
+        for(String fuel:fuels){
+            var board=new FuelBoard(result.stations,fuel,java.util.Set.of(),java.util.Map.of(),true,true);
+            assertEquals(result.stations.size(),board.prices.size()+board.missing);
+            assertEquals(board.prices.keySet(),new java.util.HashSet<>(board.names));
+            var distinct=new java.util.TreeSet<>(board.prices.values());
+            if(distinct.size()==1)assertEquals(distinct.first(),board.common);
+            System.out.println("FuelCheck "+fuel+" count="+board.prices.size()+" distinct="+distinct.size()+" common="+board.common);
+        }
         System.out.println("FuelCheck stations with prices "+result.stations.size()+" valid "+result.validFrom);
     }
 
