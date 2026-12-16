@@ -1,3 +1,12 @@
+# 0.10.0
+
+- Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Všetkých 81 miestnych testov prešlo, bez vynechaní. Lint 0 chýb, 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overené poradie a hranice časov zastávok, výber hodiny, neúplné a staré výstrahy, vek polohy, odkaz pre pešiu trasu aj zmazanie cez dialóg.
+- [Živé overenie](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49811782777) na GitHub Actions cez Robolectric skontrolovalo Prahu, Bratislavu, Brno o dve hodiny a zdroje MeteoAlarm. Pri skúške mal slovenský zdroj 72 oblastí, český 0. Ide o údaje v čase testu.
+- Balíček sk.cockpit, versionCode 14, 4 119 165 bajtov. Overené zipalign, podpisy v2/v3, pôvodný certifikát a zhoda APK stiahnutého z GitHubu. SHA-256 `58eb24b0463a6eba1566ff809abffc934cded793fb385a7fad5ffcb7eda673f6`. [Oba pomocné balíčky Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49812550454) prešli skúškou bez telefónu.
+- Neoverené zostávajú meranie polohy na reálnom parkovisku, pešia navigácia, aplikácie v S24 Ultra, aktualizácia spustená z Cockpitu, DHU a fyzická Octavia IV.
+- [Inštalácie a spustenie API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49812556242) a [otvorenie cez správcu súborov Androidu 13](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49812561835) prešli na emulátoroch.
+- [Prechod 0.9.0 → 0.10.0 cez ADB na Androide 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49812544806) zachoval oprávnenie na hudbu. Prehrávač obnovil pozíciu 8 774 ms, rovnakú ako pred zastavením.
+
 # 0.9.0
 
 - Lokálne prešlo 73 testov, žiadne preskočené. Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Lint hlási 0 chýb a 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overená zhodná identita podpisu, zipalign, v2/v3, verzia 13 a SHA-256 `9c68d687e8552aa8553a6d2a4928952e0e836d01f1493d6daa4e6fa9f2ee1a77`. Stiahnuté APK je identické s lokálnou zostavou.

@@ -35,3 +35,5 @@ Prechod 0.8.3 alebo 0.8.4 → 0.9.0 na Galaxy S24 Ultra vykonať bez odinštalov
 Pred implementáciou návrhov načítať príslušné rozhodnutia podľa AGENTS.md. Ďalšie čísla verzií sú orientačné.
 
 Pri parkovaní v 0.9.0 vyskúšať obľúbené stanice, zmenu paliva, skrytie cien, cenu zhodnú s webom a tri mapové aplikácie. Ďalšie schválené úlohy sú v PROGRESS.md.
+
+0.10.0 otestovať na zaparkovanom S24 Ultra. Zamietnuť polohu, vyskúšať približnú aj presnú a skontrolovať presnosť pred uložením. Preskúšať zrušenie náhrady, smer pešo a zmazanie. Overiť predpoveď s dvoma zastávkami aj zlyhanie siete a osobitne prechod do projekcie pri otvorenom dialógu.

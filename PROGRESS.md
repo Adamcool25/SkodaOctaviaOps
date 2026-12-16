@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.9.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.10.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -48,3 +48,7 @@ Web #review obsahuje 25 návrhov, miestny koncept a odovzdanie cez GitHub alebo 
 ## 0.9.0
 Používateľ schválil v chate 17 funkcií. V 0.9.0 sú stations, fuel, prices a maps. Spoločná cena sa zobrazuje raz pre zvolený produkt, rozdiely sa označujú a chýbajúce ceny sa nedopĺňajú. Predvolená je Nafta, dá sa zmeniť. Prešlo 73 testov, zostavenie, podpis, porovnanie stiahnutého APK a overenie webu.
 Zostáva 13 schválených položiek: route, alerts, parking, trip, brief, offline, alias, chat, recent, queue, volume, night, profiles. Pred implementáciou načítať prípadné zmeny rozhodnutí. Ďalších 8 funkcií nemá schválenie. Hardvérové skúšky na S24 Ultra a v Octavii zostávajú otvorené.
+
+## 0.10.0
+Implementované parking, trip, route a alerts. Miesto sa ukladá ručne do lokálnych predvolieb, s kontrolou veku a zobrazením presnosti. Pripravená cesta uchováva cieľ, výber hudby a stanice a voliteľné mestá s minútami. Predpoveď pri príjazde a oba zdroje MeteoAlarm prešli živou skúškou. 81 miestnych testov, lint a zostavenie úspešné. Fyzické overenie stále chýba.
+Z 17 schválených zostáva 9: brief, offline, alias, chat, recent, queue, volume, night, profiles. Pred ďalšou prácou znovu načítať rozhodnutia vlastníka.
