@@ -1,4 +1,25 @@
-Android Auto na PC přes Wi-Fi nebo USB · Windows x64\n\nPřes Wi-Fi použij už spárovaný telefon na stejné důvěryhodné síti jako PC.\nOdpoj auto a další zařízení ADB. V telefonu zapni Bezdrátové ladění.\nV nastavení Android Auto otevři nabídku ⋮ a spusť server hlavní jednotky\n(Start head unit server). Pokud chybí, v nastavení Android Auto dole\nrozbal informace o verzi, klepni na ně desetkrát a potvrď vývojářský režim.\nTato nabídka je samostatná oproti vývojářským možnostem Androidu.\n\nRozbal ZIP a spusť Cockpit-DHU.cmd. Přečti si podmínky SDK a při souhlasu\nstiskni W. Ověřené nástroje Google se stáhnou automaticky. Pokud se telefon\nnepřipojí sám, opiš aktuální IP adresu a port z hlavní obrazovky Bezdrátové\nladění. Do programu nezadávej párovací kód. Při ztrátě párování nejprve\nspáruj PC s telefonem podle dokumentace Android SDK pro adb pair.\n\nPomůcka využije místní port 5277 a širokoúhlý profil Googlu. Potvrď Android\nAuto v telefonu. V autě i DHU očekávej hudební katalog, nikoli celý panel\ntelefonu. Zkoušej podle bodu 4 níže. Zavři okno DHU, vyčkej na ukončení\nskriptu, zastav server hlavní jednotky a vypni bezdrátové ladění.\nOficiální návod https://developer.android.com/training/cars/testing/dhu\n\nAlternativní postup přes kabel
+Android Auto na PC přes Wi-Fi nebo USB · Windows x64
+
+Přes Wi-Fi použij už spárovaný telefon na stejné důvěryhodné síti jako PC.
+Odpoj auto a další zařízení ADB. V telefonu zapni Bezdrátové ladění.
+V nastavení Android Auto otevři nabídku ⋮ a spusť server hlavní jednotky
+(Start head unit server). Pokud chybí, v nastavení Android Auto dole
+rozbal informace o verzi, klepni na ně desetkrát a potvrď vývojářský režim.
+Tato nabídka je samostatná oproti vývojářským možnostem Androidu.
+
+Rozbal ZIP a spusť Cockpit-DHU.cmd. Přečti si podmínky SDK a při souhlasu
+stiskni W. Ověřené nástroje Google se stáhnou automaticky. Pokud se telefon
+nepřipojí sám, opiš aktuální IP adresu a port z hlavní obrazovky Bezdrátové
+ladění. Do programu nezadávej párovací kód. Při ztrátě párování nejprve
+spáruj PC s telefonem podle dokumentace Android SDK pro adb pair.
+
+Pomůcka využije místní port 5277 a širokoúhlý profil Googlu. Potvrď Android
+Auto v telefonu. V autě i DHU očekávej hudební katalog, nikoli celý panel
+telefonu. Zkoušej podle bodu 4 níže. Zavři okno DHU, vyčkej na ukončení
+skriptu, zastav server hlavní jednotky a vypni bezdrátové ladění.
+Oficiální návod https://developer.android.com/training/cars/testing/dhu
+
+Alternativní postup přes kabel
 Zkouška Android Auto na počítači s Windows 10 nebo 11 (x64)
 
 Tato volitelná pomůcka zobrazí rozhraní Android Auto z kompatibilního

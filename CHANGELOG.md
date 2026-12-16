@@ -1,3 +1,6 @@
+# 0.13.0
+V nastaveniach telefónu si zvoľte profil vodiča a čas automatického nočného režimu. Každý profil si pamätá jazyk, vzhľad a hudobné predvoľby. V Android Auto ostáva hudobný katalóg. Na PC ho môžete vyskúšať cez Google DHU s Wi-Fi alebo USB.
+
 # 0.12.0
 V katalógu telefónu aj Android Auto nájdete naposledy hrané albumy a playlisty. Pri parkovaní môžete presunúť nasledujúce skladby a uložiť front ako playlist. Voliteľný ReplayGain stíši hlasnejšie skladby so značkou REPLAYGAIN_TRACK_GAIN.
 

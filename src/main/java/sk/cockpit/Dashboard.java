@@ -169,13 +169,42 @@ public final class Dashboard extends ComponentActivity {
     @Override protected void attachBaseContext(Context base){
         super.attachBaseContext(Language.context(base));
     }
+    private DriverSettings drivers;
+    private boolean night;
+    private CockpitPanel panel(boolean dark){
+        night=dark;
+        String theme=prefs.getString("theme","Noc");
+        boolean light=!dark && (theme.equals("Deň") || (theme.equals("Systém") &&
+            (getResources().getConfiguration().uiMode&48)==16));
+        return new CockpitPanel(this,light,()->player,this::action,dark);
+    }
+    private void applyProfile(){
+        if(player!=null){
+            player.setShuffleModeEnabled(prefs.getBoolean("shuffle",false));
+            player.setRepeatMode(prefs.getInt("repeat",Player.REPEAT_MODE_OFF));
+        }
+        recreate();
+    }
+    private final Runnable nightCheck=new Runnable(){
+        @Override public void run(){
+            boolean dark=NightSchedule.now(prefs);
+            if(dark!=night){
+                CockpitPanel previous=ui;
+                ui=panel(dark);
+                ui.restoreDisplay(previous);
+                art="";
+                setContentView(ui.root);
+                update();
+            }
+            if(prefs.getBoolean("nightEnabled",false))
+                timer.postDelayed(this,60000-System.currentTimeMillis()%60000);
+        }
+    };
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         prefs=Library.prefs(this);
-        String theme=prefs.getString("theme","Noc");
-        boolean light=theme.equals("Deň") || (theme.equals("Systém") && (getResources().getConfiguration().uiMode&48)==16);
-        ui=new CockpitPanel(this,light,()->player,this::action);
-
+        ui=panel(NightSchedule.now(prefs));
+        drivers=new DriverSettings(this,this::applyProfile);
         commands=new VoiceCommands(this,this::command);
         departure=new Departure(this,io,forecastVoice);
         parking=new Parking(this);
@@ -202,6 +231,7 @@ public final class Dashboard extends ComponentActivity {
     private void permission(){ requestPermissions(new String[]{audio},1); }
     @Override public void onStart(){
         super.onStart();
+        nightCheck.run();
         bindPlayer(Music.activePlayer().getValue());
         scan();
         if(!ui.quiet() && Math.abs(System.currentTimeMillis()-prefs.getLong("updateTime",0))>=86400000L)
@@ -698,7 +728,10 @@ public final class Dashboard extends ComponentActivity {
     }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
-        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace"),tr("Hlasové povely","Hlasové povely")},(d,i)->{
+        dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace"),tr("Hlasové povely","Hlasové povely"),
+            tr("Automatická noc","Automatická noc"),tr("Profily vodičov","Profily řidičů")},(d,i)->{
+            if(i==12)drivers.night();
+            if(i==13)drivers.profiles();
             if(i==11)commands.settings();
             if(i==10)dialog().setTitle(tr("Navigácia","Navigace"))
                 .setSingleChoiceItems(Navigation.APPS,prefs.getInt("navigation",0),(a,n)->{

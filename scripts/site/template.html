@@ -45,6 +45,14 @@ REVIEW_HTML
 <aside id="status"><div class="top"><h2>Na čem pracuji</h2></div><div class="card tasks" id="tasks"></div><div class="card checks" id="checks"></div></aside></div>
 <section class="card guide" id="auto"><h2>Jak spustit Cockpit v Octavii IV</h2>
 <p>Cockpit běží na telefonu. Přes SmartLink a Android Auto se v autě může zobrazit jeho hudební přehrávač. Celý panel, počasí, TANK ONO a ChatGPT zůstávají na telefonu. Nastavuj je při parkování.</p>
+<div id="dhu"><h3>Jak si zobrazit Android Auto na PC</h3>
+<p>V Octavii už se podařilo otevřít hudební katalog. Údaj „Media App Type: MBS“ označuje přehrávač, jehož vzhled řídí Android Auto. I v emulátoru uvidíš tuto část aplikace. Širokoúhlý profil přibližuje displej auta, nesimuluje tlačítka a systém Škody.</p>
+<p><a href="https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip">Stáhnout Desktop Head Unit pro Windows x64 – spouštěč</a></p>
+<ol><li>Odpoj telefon od auta. Na už spárovaném telefonu zapni bezdrátové ladění. Telefon i PC připoj ke stejné důvěryhodné Wi-Fi.</li>
+<li>V nastavení Android Auto otevři ⋮ a spusť server hlavní jednotky. Pokud volba chybí, rozbal informace o verzi Android Auto a desetkrát na ně klepni. Potvrď vývojářský režim.</li>
+<li>Rozbal ZIP. Spusť <b>Cockpit-DHU.cmd</b> a při souhlasu s podmínkami zvol <b>W</b>. Pro přímé USB zvol U. Potvrď spojení na telefonu.</li>
+<li>V Android Auto otevři Cockpit. Zkus album, přehrávání a návrat z map. Po testu zavři DHU, zastav server a vypni ladění.</li></ol>
+<p><a href="https://developer.android.com/training/cars/testing/dhu">Dokumentace Googlu ↗</a></p></div>
 <div id="tablet"><h3>Funguje Android Auto na tabletu T20S?</h3>
 <p>Pro připojení k Octavii přes Android Auto vyžaduje Google <a href="https://support.google.com/androidauto/answer/6348019?hl=cs">kompatibilní telefon</a>. Tablet T20S s Androidem 13 splňuje požadavek Cockpitu na verzi systému. Instalaci na tomto modelu ještě ověřujeme.</p>
 <p>Pokud se instalace podaří, můžeš Cockpit používat přímo na tabletu. V zaparkovaném autě ho zkus spárovat přes Bluetooth a jako zdroj médií vyber tablet. Pokud ho auto přijme, uslyšíš hudbu v reproduktorech. Obraz zůstane na tabletu.</p></div>

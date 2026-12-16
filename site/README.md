@@ -1,23 +1,32 @@
-# Škoda AI Cockpit · 0.12.0
+# Škoda AI Cockpit · 0.13.0
 
-Hudba a fronta
+Profily řidičů a automatická noc
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.12.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.13.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
 ## Návrhy dalších verzí
 
-### 0.13.0 · Profily a noční režim (Schváleno)
+### 0.14.0 · Instalace a příprava na cestu (Schváleno)
 
-Každý řidič si nastaví vlastní jazyk, vzhled a hudební předvolby.
+Aktualizace přes Wi-Fi z Windows a diagnostika USB.
 
-- Automaticky ztlumit panel v nastavenou dobu.
-- Přepínat uložené profily.
+- Přenést nastavení bez adres.
+- Zkontrolovat hudbu, přehrávač a projekci před připojením k autu.
 
-Ověřit oddělení profilů a přepnutí nočního režimu přes půlnoc.
+Ověřit instalaci se spárovaným i odpojeným telefonem.
+
+### 0.15.0 · Tankování, audioknihy a panel (Schváleno)
+
+Cena tankování podle počtu litrů, pozice v audioknihách a vlastní pořadí karet telefonu.
+
+- Například 40 litrů při ceně 35 Kč/l stojí 1 400 Kč.
+- U audioknih přidat návrat o 15 sekund.
+
+Ověřit výpočty a návrat do dlouhé nahrávky.
 
 ### 1.0.0 · Ověření v Octavii IV (Čeká na test)
 
@@ -34,21 +43,21 @@ Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbýv
 
 Stav k 16. 12. 2026
 
-**15 ze 17 schválených funkcí** · Hotovo
+**17 z 24 schválených funkcí** · Hotovo
 
-Přibyla historie alb a playlistů, úprava fronty a ReplayGain. Zbývá automatický noční režim a profily řidičů.
+Přibyly profily řidičů a automatická noc. Sedm dalších schválených funkcí je v plánu.
 
 **Aktualizace na Galaxy S24 Ultra** · Čeká na test
 
-Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.12.0.zip)
+Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.13.0.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 
-Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.12.0.zip)
+Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.13.0.zip)
 
 **Android Auto v Octavii IV** · Čeká na test
 
-Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
+Hudební katalog se v Octavii zobrazil. Zbývá ověřit zvuk, volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB. [Test Android Auto na PC](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-DHU-Windows.zip)
 
 **Přehled vývoje a návod do auta** · Hotovo
 
@@ -58,11 +67,20 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
 
-Verze 0.12.0 prošla 93 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.13.0 prošla 99 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 
-<details open><summary><b>0.12.0 · Hudba a fronta</b>  —  16. 12. 2026</summary>
+<details open><summary><b>0.13.0 · Profily řidičů a automatická noc</b>  —  16. 12. 2026</summary>
+
+- V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.
+- Hudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.13.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.13.0.zip)
+
+</details>
+
+<details><summary><b>0.12.0 · Hudba a fronta</b>  —  16. 12. 2026</summary>
 
 - Naposledy hraná alba a playlisty najdeš v katalogu na telefonu i v Android Auto. Při parkování otevři frontu, přesuň další skladby nebo ulož pořadí jako nový playlist.
 - V Nastavení můžeš zapnout ReplayGain. U skladeb s podporovanou značkou ztlumí hlasitější nahrávky. Hlasitost telefonu zůstane stejná.

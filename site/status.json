@@ -1,13 +1,19 @@
 {
   "updated":"2026-12-16",
-  "tests":93,
-  "tested":"0.12.0",
+  "tests":99,
+  "tested":"0.13.0",
   "roadmap":[
     {
-      "version":"0.13.0","stage":"Schváleno","title":"Profily a noční režim",
-      "summary":"Každý řidič si nastaví vlastní jazyk, vzhled a hudební předvolby.",
-      "features":["Automaticky ztlumit panel v nastavenou dobu.","Přepínat uložené profily."],
-      "check":"Ověřit oddělení profilů a přepnutí nočního režimu přes půlnoc."
+      "version":"0.14.0","stage":"Schváleno","title":"Instalace a příprava na cestu",
+      "summary":"Aktualizace přes Wi-Fi z Windows a diagnostika USB.",
+      "features":["Přenést nastavení bez adres.","Zkontrolovat hudbu, přehrávač a projekci před připojením k autu."],
+      "check":"Ověřit instalaci se spárovaným i odpojeným telefonem."
+    },
+    {
+      "version":"0.15.0","stage":"Schváleno","title":"Tankování, audioknihy a panel",
+      "summary":"Cena tankování podle počtu litrů, pozice v audioknihách a vlastní pořadí karet telefonu.",
+      "features":["Například 40 litrů při ceně 35 Kč/l stojí 1 400 Kč.","U audioknih přidat návrat o 15 sekund."],
+      "check":"Ověřit výpočty a návrat do dlouhé nahrávky."
     },
     {
       "version":"1.0.0","stage":"Čeká na test","title":"Ověření v Octavii IV",
@@ -18,14 +24,15 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbývá ověřit zvuk, ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Hotovo","15 ze 17 schválených funkcí","Přibyla historie alb a playlistů, úprava fronty a ReplayGain. Zbývá automatický noční režim a profily řidičů."],
-    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.12.0.zip","Stáhnout pro Galaxy S24 Ultra"],
-    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.12.0.zip","Instalátor pro Windows"],
-    ["Čeká na test","Android Auto v Octavii IV","Na Galaxy S24 Ultra zbývá ověřit zobrazení aplikace v autě, ovládání z volantu a návrat hudby po připojení.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
+    ["Hotovo","17 z 24 schválených funkcí","Přibyly profily řidičů a automatická noc. Sedm dalších schválených funkcí je v plánu."],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.13.0.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.13.0.zip","Instalátor pro Windows"],
+    ["Čeká na test","Android Auto v Octavii IV","Hudební katalog se v Octavii zobrazil. Zbývá ověřit zvuk, volant a návrat hudby po připojení. Pro PC použij Google DHU přes Wi-Fi nebo USB.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání."]
   ],
   "releases":[
+    ["0.13.0","2026-12-16","Profily řidičů a automatická noc","V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.","Hudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB."],
     ["0.12.0","2026-12-16","Hudba a fronta","Naposledy hraná alba a playlisty najdeš v katalogu na telefonu i v Android Auto. Při parkování otevři frontu, přesuň další skladby nebo ulož pořadí jako nový playlist.","V Nastavení můžeš zapnout ReplayGain. U skladeb s podporovanou značkou ztlumí hlasitější nahrávky. Hlasitost telefonu zůstane stejná."],
     ["0.11.0","2026-12-16","Hlas a přehled před cestou","V Cestách si nech přečíst počasí v cíli a cenu paliva TANK ONO ve zvoleném pořadí. Po návratu z ChatGPT najdeš pokračování v hudbě nad zkratkami.","V Nastavení → Další → Hlasové povely si vytvoř vlastní fráze. Volba Pouze v zařízení vyžaduje Android 12+, přístup k mikrofonu a podporovaný místní jazykový model."],
     ["0.10.0","2026-12-16","Cesty a parkování","Připrav si cestu s cílem, playlistem a čerpací stanicí. Ulož si po zaparkování polohu auta pro pěší návrat.","Při odjezdu můžeš porovnat počasí ve městech na trase podle časů příjezdu a zobrazit výstrahy MeteoAlarm pro Česko a Slovensko."],

@@ -117,21 +117,24 @@ final class CockpitPanel {
     }
 
     CockpitPanel(Context context,boolean light,Supplier<Player> source,Consumer<String> command){
+        this(context,light,source,command,false);
+    }
+    CockpitPanel(Context context,boolean light,Supplier<Player> source,Consumer<String> command,boolean night){
         c=context;
         action=command;
         var cfg=c.getResources().getConfiguration();
         wide=cfg.screenWidthDp>=660;
         shortScreen=wide && cfg.screenHeightDp<540;
         int pad=dp(cfg.screenWidthDp>1000?30:10);
-        ink=light?0xff112927:0xfff0f8f6;
-        muted=light?0xff435f59:0xffacc2c1;
-        panel=light?0xffffffff:0xff142326;
-        tile=light?0xffe6f0ed:0xff203438;
+        ink=night?0xffffffff:light?0xff112927:0xfff0f8f6;
+        muted=night?0xffd5e9e6:light?0xff435f59:0xffacc2c1;
+        panel=night?0xff071111:light?0xffffffff:0xff142326;
+        tile=night?0xff102323:light?0xffe6f0ed:0xff203438;
         accent=light?0xff00684e:0xff83edbd;
         root=new ScrollView(c);
         root.setFillViewport(true);
         root.setVerticalScrollBarEnabled(false);
-        root.setBackgroundColor(light?0xffeff5f3:0xff091316);
+        root.setBackgroundColor(night?0xff000000:light?0xffeff5f3:0xff091316);
         root.setPadding(pad,dp(8),pad,dp(12));
         root.setOnApplyWindowInsetsListener((v,i)->{
             v.setPadding(pad+i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop()+dp(8),
@@ -140,6 +143,7 @@ final class CockpitPanel {
         });
         LinearLayout body=group(null,false,0,0,0);
         root.addView(body,-1,-2);
+        if(night)body.setAlpha(0.78f);
         LinearLayout bar=group(body,true,0,0,0);
         LinearLayout identity=group(bar,false,4,0,1);
         TextView brand=text(identity,"COCKPIT",17,ink,true);
@@ -263,6 +267,13 @@ final class CockpitPanel {
     }
     void favorite(boolean liked){
         glyph(heart,liked?R.drawable.ic_liked:R.drawable.ic_heart,0xffa0ffcf,25,liked?R.string.unlike:R.string.like);
+    }
+    void restoreDisplay(CockpitPanel previous){
+        forecast=previous.forecast;
+        expanded=previous.expanded;
+        hasForecast=previous.hasForecast;
+        connection(previous.projection);
+        root.post(()->root.scrollTo(0,previous.root.getScrollY()));
     }
     boolean quiet(){return quiet;}
     void changeMode(){
