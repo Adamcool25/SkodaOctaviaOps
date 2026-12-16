@@ -1,7 +1,7 @@
 {
   "updated":"2026-12-16",
-  "tests":114,
-  "tested":"0.15.0",
+  "tests":118,
+  "tested":"0.16.0",
   "roadmap":[
     {
       "version":"1.0.0","stage":"Čeká na test","title":"Ověření v Octavii IV",
@@ -12,16 +12,18 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Hudba v autě hrála. Zbývá ověřit ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
   "tasks":[
-    ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.15.0.zip","Stáhnout průvodce Wi-Fi a USB"],
-    ["Hotovo","24 z 24 schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
-    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.15.0.zip","Stáhnout pro Galaxy S24 Ultra"],
-    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.15.0.zip","Instalátor pro Windows"],
+    ["Čeká na test","Cockpit ONO v Android Auto","V DHU na Windows už funguje hudební katalog vedle mapy. Teď v nabídce aplikací zkontroluj samostatnou položku Cockpit ONO a předání cíle do navigace."],
+    ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.16.0.zip","Stáhnout průvodce Wi-Fi a USB"],
+    ["Hotovo","24 původně schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
+    ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalaci na Galaxy už majitel potvrdil. Verze 0.16.0 čeká na vyzkoušení. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.16.0.zip","Stáhnout pro Galaxy S24 Ultra"],
+    ["Čeká na test","Instalace na tabletu T20S","Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru.","Cockpit-T20S-USB-0.16.0.zip","Instalátor pro Windows"],
     ["Hotovo","Přehrávání v Octavii IV","V autě se podařilo otevřít hudební katalog Cockpitu a přehrát skladbu. Číslo testované verze není známé."],
     ["Čeká na test","Volant a návrat hudby","V zaparkovaném autě vyzkoušej ovládání z volantu a návrat po odpojení během přehrávání i po ruční pauze. Google DHU umožňuje část zkoušek na PC.","Cockpit-DHU-Windows.zip","Test Android Auto na PC"],
     ["Hotovo","Přehled vývoje a návod do auta","Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a postup pro připojení k Octavii."],
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha."]
   ],
   "releases":[
+    ["0.16.0","2026-12-16","Cockpit ONO pro Android Auto","V nabídce aplikací Android Auto hledej Cockpit ONO. Vyber stanici a klepni na Navigovat. Palivo a oblíbené stanice nastav předem na telefonu.","Bez polohy se stanice řadí abecedně. Uložené ceny jsou označené. Android Auto může službu z APK mimo Google Play skrýt. Zobrazení ONO v DHU a autě čeká na ověření."],
     ["0.15.0","2026-12-16","Cena tankování, audioknihy a karty","V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.","Ve frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog."],
     ["0.14.0","2026-12-16","Příprava na cestu a instalace","V Nastavení → Další otevři Před připojením nebo Záloha předvoleb. Ověříš hudbu a přehrávač nebo přeneseš nastavení bez adres.","Průvodce pro Windows pomůže s párováním přes Wi-Fi i kontrolou USB. Před instalací ověří soubory a nechá tě potvrdit model zařízení."],
     ["0.13.0","2026-12-16","Profily řidičů a automatická noc","V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.","Hudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB."],
