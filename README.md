@@ -1,14 +1,14 @@
-# Škoda AI Cockpit · 0.8.3
+# Škoda AI Cockpit · 0.8.4
 
-Návrat k hudbě bez překvapení
+Aktualizace přímo v Cockpitu
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.3.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.4.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 ## Plán dalších verzí
 
-### 0.8.4 · Instalace bez hádání (Nejbližší krok)
+### 0.8.5 · Instalace bez hádání (Nejbližší krok)
 
 Průvodce pro Windows rozliší potíže s USB od chyby instalace a česky doporučí další krok.
 
@@ -41,13 +41,13 @@ Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Zbýv
 
 Stav k 16. 12. 2026
 
-**Instalace na Galaxy S24 Ultra** · Čeká na test
+**Aktualizace na Galaxy S24 Ultra** · Čeká na test
 
-Rozbal ZIP ve Windows, připoj odemčený telefon datovým kabelem a spusť Cockpit-S24.cmd. Potvrď ladění a instalaci. Při chybě stačí sdílet kód. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.8.3.zip)
+Instalace 0.8.3 přes Wi-Fi se povedla. Běžná aktualizace na 0.8.4 na telefonu selhala. V emulátoru Androidu 15 přechod přes ADB prošel. Návod pro Wi-Fi najdeš níže. [Stáhnout pro Galaxy S24 Ultra](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-S24-USB-0.8.4.zip)
 
 **Instalace na tabletu T20S** · Čeká na test
 
-Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.8.3.zip)
+Na Androidu 13 v emulátoru instalace prošla. K určení příčiny na tabletu chybí kód chyby z USB instalátoru. [Instalátor pro Windows](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-T20S-USB-0.8.4.zip)
 
 **Android Auto v Octavii IV** · Čeká na test
 
@@ -61,11 +61,20 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu už zruší i čekající obnovení přehrávání.
 
-Verze 0.8.3 prošla 61 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.8.4 prošla 68 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
 
 ## Historie verzí
 
-<details open><summary><b>0.8.3 · Návrat k hudbě bez překvapení</b>  —  15. 12. 2026</summary>
+<details open><summary><b>0.8.4 · Aktualizace přímo v Cockpitu</b>  —  16. 12. 2026</summary>
+
+- V Nastavení otevři Aktualizace. Uvidíš novinky a po zaparkování můžeš stáhnout další verzi.
+- Cockpit ověří SHA-256, podpis, balíček a verzi. Instalaci potvrdíš v Androidu. V režimu Jízda a během projekce Android Auto je aktualizace nedostupná.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.4.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.8.4.zip)
+
+</details>
+
+<details><summary><b>0.8.3 · Návrat k hudbě bez překvapení</b>  —  15. 12. 2026</summary>
 
 - Otevření ChatGPT z Cockpitu zruší automatické spuštění hudby po opětovném připojení auta.
 - Při pauze se zastaví časovače pro ukládání pozice a posuvník.
