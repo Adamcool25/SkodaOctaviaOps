@@ -62,7 +62,7 @@ REVIEW_HTML
 <p><b>Výstrahy počasí</b> načtou dostupné výstrahy pro vybranou zemi. Zvol oblast a zkontroluj čas platnosti. Pokud se data nenačtou, ověř stav na <a href="https://www.meteoalarm.org/">MeteoAlarmu ↗</a>.</p>
 <p><b>Kde parkuji</b> → Uložit zde. Zkontroluj přesnost v metrech a potvrď. Telefon si pamatuje jedno místo. Volbou Pěšky k autu předáš souřadnice Google Maps. Uložený bod můžeš kdykoli smazat.</p></div></details>
 <details id="wifi"><summary>Jak aktualizovat přes Wi-Fi z Windows? <span style="margin-left:auto">＋</span></summary>
-<div class="body">Na vlastním telefonu s povoleným laděním zapni Bezdrátové ladění. Telefon a počítač připoj ke stejné důvěryhodné Wi-Fi. V příkazovém řádku otevři složku s <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform Tools</a>.
+<div class="body"><p><a id="wizard">Stáhnout průvodce pro Windows</a>. Rozbal ZIP, spusť Cockpit-Connect.cmd a vyber W. Pro spárovaný telefon zvol A, pro nové párování S. Ověř model zařízení a potvrď instalaci. Po testu vypni ladění.</p><b>Ruční postup</b><br>Na vlastním telefonu s povoleným laděním zapni Bezdrátové ladění. Telefon a počítač připoj ke stejné důvěryhodné Wi-Fi. V příkazovém řádku otevři složku s <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform Tools</a>.
 <p>Spusť <code>adb devices</code>. Pokud už vidíš jediný telefon se stavem <code>device</code>, pokračuj rovnou aktualizací. Jinak u spárovaného telefonu zadej <code>adb connect IP:PORT</code> s aktuální adresou a portem z hlavní obrazovky Bezdrátového ladění.</p>
 <p>Nový počítač nejprve spáruj volbou Párovat zařízení pomocí párovacího kódu. Zadej <code>adb pair IP:PORT</code> podle párovacího okna. Kód zadej jen do svého počítače. Připojovací port se liší od párovacího.</p>
 <p>Ulož <a id="wifiApk">podepsané APK</a> do složky s adb. Znovu ověř připojení jediného telefonu a spusť tento příkaz.</p>
@@ -90,6 +90,7 @@ const link=(v,zip=false)=>raw+'Cockpit-'+(zip?'source-':'')+encodeURIComponent(v
 function render(data){
  const [v,d,title]=data.releases[0];
  el('wifiApk').href=link(v);
+ el('wizard').href=raw+'Cockpit-Connect-'+v+'.zip';
  el('wifiCommand').textContent='adb install -r Cockpit-'+v+'.apk';
  el('plans').innerHTML=data.roadmap.map(item=>
    '<article class="card plan"><div class="row"><b>'+esc(item.version)+'</b><span class="stage">'+esc(item.stage)+'</span></div>'+

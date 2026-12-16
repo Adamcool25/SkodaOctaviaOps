@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: signed-apks
-          ref: 84ea56985f64da4cb3d6db7c045ac6b3296bb6ca
+          ref: 54ed2d008c5192dc2278338c4eb1bd0a666b5655
           persist-credentials: false
       - name: Check APK and official Windows tools without connecting a device
         shell: pwsh
         run: |
-          $archive = "Cockpit-T20S-USB-0.13.0.zip"
+          $archive = "Cockpit-T20S-USB-0.14.0.zip"
           $hash = (Get-FileHash "signed-apks/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
           if ((Get-Content signed-apks/SHA256SUMS) -notcontains "$hash  $archive") { throw "Archive hash mismatch" }
           Expand-Archive -LiteralPath "signed-apks/$archive" -DestinationPath "Test USB"
@@ -27,13 +27,13 @@ jobs:
             $packaged = (Get-Content -Raw "Test USB/$name").Replace("`r`n","`n")
             if ($source -cne $packaged) { throw "Packaged $name differs from source" }
           }
-          if ((Get-FileHash "Test USB/Cockpit-0.13.0.apk").Hash -ne (Get-FileHash "signed-apks/Cockpit-0.13.0.apk").Hash) {
+          if ((Get-FileHash "Test USB/Cockpit-0.14.0.apk").Hash -ne (Get-FileHash "signed-apks/Cockpit-0.14.0.apk").Hash) {
             throw "Packaged APK differs from standalone APK"
           }
-          Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.13.0.apk' | Select-Object -ExpandProperty Hash)"
+          Write-Host "::notice::$(Get-FileHash '.\Test USB\Cockpit-0.14.0.apk' | Select-Object -ExpandProperty Hash)"
           & ".\Test USB\Cockpit-USB.cmd" --self-check 2>&1 | ForEach-Object { Write-Host "::notice::$_" }
           if ($LASTEXITCODE -ne 0) { throw 'Self-check failed' }
-          Add-Content "Test USB/Cockpit-0.13.0.apk" "corrupt"
+          Add-Content "Test USB/Cockpit-0.14.0.apk" "corrupt"
           & ".\Test USB\Cockpit-USB.cmd" --self-check
           if ($LASTEXITCODE -eq 0) { throw 'Corrupt APK accepted' }
           exit 0
@@ -60,7 +60,7 @@ jobs:
           $code | Set-Content test-device.cs
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:test-device.exe test-device.cs
           $env:ADB = "$pwd/test-device.exe"
-          $env:APK = "$pwd/Test USB/Cockpit-0.13.0.apk"
+          $env:APK = "$pwd/Test USB/Cockpit-0.14.0.apk"
           $calls = Get-Content "Test USB/Cockpit-USB.cmd" | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
           if ($calls.Count -ne 2) { throw "Missing commands" }
           $env:TEST_MODEL='other'
@@ -81,13 +81,13 @@ jobs:
       - name: Check packaged Galaxy installer and simulated USB responses
         shell: pwsh
         run: |
-          Expand-Archive signed-apks/Cockpit-S24-USB-0.13.0.zip 'Test Galaxy'
+          Expand-Archive signed-apks/Cockpit-S24-USB-0.14.0.zip 'Test Galaxy'
           $cmd = 'Test Galaxy/Cockpit-S24.cmd'
           if ((Get-Content -Raw $cmd).Replace("`r`n","`n") -cne (Get-Content -Raw scripts/windows/s24/Cockpit-S24.cmd).Replace("`r`n","`n")) { throw 'Galaxy script mismatch' }
           & ".\Test Galaxy\Cockpit-S24.cmd" --self-check
           if ($LASTEXITCODE -ne 0) { throw 'Galaxy self-check failed' }
           $env:ADB = "$pwd/test-device.exe"
-          $env:APK = "$pwd/Test Galaxy/Cockpit-0.13.0.apk"
+          $env:APK = "$pwd/Test Galaxy/Cockpit-0.14.0.apk"
           $calls = Get-Content $cmd | Where-Object { $_ -like 'powershell.exe *' -and $_ -like '*$env:ADB*' }
           foreach ($model in 'T20S','SM-S921B','SM-S928B','SM-S928U1') {
             $env:TEST_MODEL=$model
@@ -96,4 +96,37 @@ jobs:
           }
           $output = & cmd.exe /d /c $calls[1]
           if ($LASTEXITCODE -ne 1 -or $output[0] -ne 'KOD INSTALL_FAILED_INSUFFICIENT_STORAGE' -or "$output" -match 'private information') { throw 'Error filtering failed' }
+          exit 0
+      - name: Verify connection wizard with signed download and simulated transports
+        shell: pwsh
+        run: |
+          Expand-Archive signed-apks/Cockpit-Connect-0.14.0.zip 'Test Connect'
+          $script = 'Test Connect/Cockpit-Connect.cmd'
+          $source = (Get-Content -Raw scripts/windows/connect/Cockpit-Connect.cmd).Replace([string][char]13,"")
+          if ((Get-Content -Raw $script).Replace([string][char]13,"") -cne $source) { throw 'Wizard source mismatch' }
+          $check = & ".\$script" --self-check
+          if ($LASTEXITCODE -ne 0 -or $check -notcontains 'TOOLS_AND_APK_OK') { throw "Download check failed $check" }
+          $commands = Get-Content $script | Where-Object { $_ -like 'powershell.exe *' }
+          foreach ($line in $commands) {
+            $code = ($line -split ' -Command "',2)[1] -replace '" \|\| goto failed$',''
+            [void][scriptblock]::Create($code)
+          }
+          $inspect = $commands | Where-Object { $_ -match 'devices -l' }
+          $inspect = $inspect -replace ' \|\| goto failed$',''
+          $env:ADB = "$pwd\mock-adb.cmd"
+          Set-Content -Encoding ascii $env:ADB '@echo off','if "%1"=="devices" (type devices.txt) else (echo PHONE)'
+          foreach ($case in @(
+            @{mode=1;line='adb-demo._adb-tls-connect._tcp device transport_id:5';ok=1},
+            @{mode=1;line='192.0.2.1:12345 device transport_id:6';ok=1},
+            @{mode=2;line='sample device transport_id:7';ok=1},
+            @{mode=1;line='sample device transport_id:8';ok=0},
+            @{mode=2;line='sample unauthorized transport_id:8';ok=0},
+            @{mode=2;line='sample offline transport_id:9';ok=0},
+            @{mode=2;line=@('first device transport_id:1','second device transport_id:2');ok=0}
+          )) {
+            $env:MODE = $case.mode
+            Set-Content -Encoding ascii devices.txt $case.line
+            $output = & cmd.exe /d /c $inspect
+            if (($LASTEXITCODE -eq 0) -ne [bool]$case.ok) { throw "Transport test failed $output" }
+          }
           exit 0

@@ -521,6 +521,10 @@ public final class Dashboard extends ComponentActivity {
     }
     @Override public void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if((request==20||request==21)&&result==RESULT_OK&&data!=null&&data.getData()!=null){
+            transferSettings(data.getData(),request==20);
+            return;
+        }
         if((request==5 || request==6) && result==RESULT_OK && data!=null && data.getData()!=null){
             transfer(data.getData(),request==5);
             return;
@@ -726,10 +730,78 @@ public final class Dashboard extends ComponentActivity {
                 })
             .setNeutralButton(getString(R.string.more),(d,i)->more()).setPositiveButton("Hotovo",null).show();
     }
+    private void settingsFile(){
+        dialog().setTitle(tr("Záloha predvolieb","Záloha předvoleb"))
+            .setMessage(tr("Jazyk, vzhľad, zvuk, hlas, voľba navigácie a poradie prehľadu. Bez adries, mien a knižnice.",
+                "Jazyk, vzhled, zvuk, hlas, volba navigace a pořadí přehledu. Bez adres, jmen a knihovny."))
+            .setPositiveButton(tr("Uložiť","Uložit"),(d,n)->pickSettings(true))
+            .setNegativeButton(tr("Obnoviť","Obnovit"),(d,n)->pickSettings(false)).show();
+    }
+    private void pickSettings(boolean save){
+        Intent intent=new Intent(save?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
+        if(save)intent.putExtra(Intent.EXTRA_TITLE,"Cockpit-settings.json");
+        try{startActivityForResult(intent,save?20:21);}
+        catch(ActivityNotFoundException e){notice(getString(R.string.unavailable));}
+    }
+    private void transferSettings(Uri uri,boolean save){
+        if(inDrive()||!"content".equals(uri.getScheme()))return;
+        io.execute(()->{
+            try{
+                if(save){
+                    byte[] data=SettingsFile.encode(prefs);
+                    try(var out=getContentResolver().openOutputStream(uri,"wt")){out.write(data);}
+                    runOnUiThread(()->{if(!inDrive())notice(tr("Záloha uložená","Záloha uložena"));});
+                }else{
+                    Map<String,Object> values;
+                    try(var in=getContentResolver().openInputStream(uri)){values=SettingsFile.decode(in);}
+                    runOnUiThread(()->{
+                        if(inDrive())return;
+                        dialog().setTitle(tr("Obnoviť nastavenia?","Obnovit nastavení?"))
+                            .setMessage(tr("Prepíšu sa predvoľby aktívneho profilu a spoločná voľba navigácie a poradia prehľadu. Chýbajúce voľby sa vrátia na predvolené.",
+                                "Přepíší se předvolby aktivního profilu a společná volba navigace a pořadí přehledu. Chybějící volby se vrátí na výchozí."))
+                            .setNegativeButton(android.R.string.cancel,null)
+                            .setPositiveButton(android.R.string.ok,(d,n)->{
+                                if(inDrive())return;
+                                SettingsFile.restore(prefs,values);
+                                applyProfile();
+                            }).show();
+                    });
+                }
+            }catch(Exception invalid){
+                runOnUiThread(()->{if(!inDrive())notice(tr("Skontrolujte súbor zálohy a prístup k nemu.",
+                    "Zkontroluj soubor zálohy a přístup k němu."));});
+            }
+        });
+    }
+    private void carCheck(){
+        boolean allowed=checkSelfPermission(audio)==android.content.pm.PackageManager.PERMISSION_GRANTED;
+        boolean folders=!Folders.selected(this).isEmpty();
+        String music=allowed?tr("Prístup povolený","Přístup povolen"):folders?
+            tr("Vybrané priečinky","Vybrané složky"):tr("Povoľte prístup k hudbe","Povol přístup k hudbě");
+        String state=player==null?getString(R.string.waiting):player.getPlayerError()!=null?
+            getString(R.string.unavailable):player.isPlaying()?getString(R.string.now_playing):
+            player.getMediaItemCount()==0?tr("Vyberte skladbu","Vyber skladbu"):tr("Pripojený","Připojen");
+        String car=prefs.getBoolean("seenProjection",false)?
+            tr("Projekcia už bola zistená","Projekce už byla zjištěna"):
+            tr("Zatiaľ bez záznamu o projekcii","Zatím bez záznamu o projekci");
+        var builder=dialog().setTitle(tr("Pred pripojením","Před připojením"))
+            .setMessage(music+" · "+getString(R.string.count,tracks.size())+"\n"+
+                tr("Prehrávač","Přehrávač")+" · "+state+"\nAndroid Auto · "+car+"\n\n"+
+                tr("Pri parkovaní skúste prehrať skladbu. V SmartLinku zvoľte Android Auto. Pri projekcii uvidíte v telefóne režim Jazda a v aute hudobný katalóg.",
+                    "Při parkování zkus přehrát skladbu. Ve SmartLinku vyber Android Auto. Při projekci uvidíš v telefonu režim Jízda a v autě hudební katalog."))
+            .setPositiveButton(android.R.string.ok,null)
+            .setNeutralButton(tr("Hudba","Hudba"),(d,n)->browse("root"));
+        if(!allowed)builder.setNegativeButton(R.string.allow,(d,n)->permission());
+        builder.show();
+    }
     private void more(){
         String[] themes={"Noc","Deň","Systém"};
         dialog().setItems(new String[]{getString(R.string.appearance),"Adresa domova","Export diagnostiky",getString(R.string.permission),getString(R.string.preferred),"ChatGPT a hlas",getString(R.string.storage),getString(R.string.lists),getString(R.string.vehicle),getString(R.string.language),tr("Navigácia","Navigace"),tr("Hlasové povely","Hlasové povely"),
-            tr("Automatická noc","Automatická noc"),tr("Profily vodičov","Profily řidičů")},(d,i)->{
+            tr("Automatická noc","Automatická noc"),tr("Profily vodičov","Profily řidičů"),
+            tr("Pred pripojením","Před připojením"),tr("Záloha predvolieb","Záloha předvoleb")},(d,i)->{
+            if(i==14)carCheck();
+            if(i==15)settingsFile();
             if(i==12)drivers.night();
             if(i==13)drivers.profiles();
             if(i==11)commands.settings();

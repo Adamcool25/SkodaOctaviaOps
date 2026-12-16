@@ -1,3 +1,6 @@
+# 0.14.0
+V Nastaveniach → Ďalšie skontrolujte pred pripojením hudbu a prehrávač alebo preneste predvoľby bez adries. Sprievodca pre Windows podporuje párovanie a inštaláciu cez Wi-Fi aj kontrolu pripojenia USB.
+
 # 0.13.0
 V nastaveniach telefónu si zvoľte profil vodiča a čas automatického nočného režimu. Každý profil si pamätá jazyk, vzhľad a hudobné predvoľby. V Android Auto ostáva hudobný katalóg. Na PC ho môžete vyskúšať cez Google DHU s Wi-Fi alebo USB.
 

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       signed_upgrade:
-        description: Test signed upgrade from 0.12.0 to 0.13.0
+        description: Test signed upgrade from 0.13.0 to 0.14.0
         type: boolean
         default: false
   pull_request:
@@ -52,7 +52,7 @@ jobs:
       - if: inputs.signed_upgrade
         uses: actions/checkout@v5
         with:
-          ref: 84ea56985f64da4cb3d6db7c045ac6b3296bb6ca
+          ref: 54ed2d008c5192dc2278338c4eb1bd0a666b5655
           path: signed-apks
           persist-credentials: false
       - if: inputs.signed_upgrade
@@ -86,9 +86,9 @@ jobs:
           fi
           adb shell wm dismiss-keyguard
           if [[ "${{ inputs.signed_upgrade }}" == true ]]; then
-            scripts/emulator-smoke.sh signed-apks/Cockpit-0.13.0.apk signed-apks/Cockpit-0.12.0.apk
-            grep -Fx 'versionName=0.12.0' <(awk '/versionName=/{print $1}' build/avd/before.txt)
-            grep -Fx 'versionName=0.13.0' <(awk '/versionName=/{print $1}' build/avd/version.txt)
+            scripts/emulator-smoke.sh signed-apks/Cockpit-0.14.0.apk signed-apks/Cockpit-0.13.0.apk
+            grep -Fx 'versionName=0.13.0' <(awk '/versionName=/{print $1}' build/avd/before.txt)
+            grep -Fx 'versionName=0.14.0' <(awk '/versionName=/{print $1}' build/avd/version.txt)
           else
             scripts/emulator-smoke.sh build/outputs/apk/debug/*.apk
             adb install -t --no-incremental build/outputs/apk/androidTest/debug/*.apk

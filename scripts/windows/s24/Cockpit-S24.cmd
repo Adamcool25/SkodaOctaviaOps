@@ -2,14 +2,14 @@
 setlocal EnableExtensions DisableDelayedExpansion
 set "PATH=%SystemRoot%\System32;%SystemRoot%\System32\WindowsPowerShell\v1.0"
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-set "APK=%~dp0Cockpit-0.13.0.apk"
-if "%~1"=="--self-check" echo APK %~dp0Cockpit-0.13.0.apk
-set "APKHASH=2af029e172996d59384c1e332369dbda220d91ea95b62ac29f52906a96363048"
+set "APK=%~dp0Cockpit-0.14.0.apk"
+if "%~1"=="--self-check" echo APK %~dp0Cockpit-0.14.0.apk
+set "APKHASH=c0313c9e334fdade562aaa46be420423afae00fe7e595e99325ff7e6b831e857"
 set "TOOLHASH=89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d"
 set "CHECK=0"
 if /i "%~1"=="--self-check" set "CHECK=1"
 cd /d "%SystemRoot%\System32"
-echo Cockpit 0.13.0 - USB - Galaxy S24 Ultra
+echo Cockpit 0.14.0 - USB - Galaxy S24 Ultra
 echo 1. Kontrola celistvosti APK
 powershell.exe -NoProfile -NonInteractive -Command "if (-not (Test-Path -LiteralPath $env:APK -PathType Leaf)) {Write-Host 'APK_MISSING'; exit 1}; $hash=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:APK))).Replace('-',''); if ($hash -ne $env:APKHASH) {Write-Host 'APK_MISMATCH'; exit 1}; exit 0"
 if errorlevel 1 (

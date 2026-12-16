@@ -1,0 +1,28 @@
+Cockpit 0.14.0 pro Windows 10 a 11 x64
+
+Rozbal celý ZIP a spusť Cockpit-Connect.cmd na důvěryhodném PC.
+Odpoj ostatní zařízení a emulátory. Používej jen při parkování a tam,
+kde máš oprávnění k ladění a instalaci aplikací. Potřebuješ internet.
+Skript po souhlasu stáhne nástroje Google a podepsané APK z GitHubu.
+Ověří SHA-256 obou souborů. Při změně nástrojů se zastaví.
+
+W – Wi-Fi (Android 11+)
+Připoj telefon a PC ke stejné důvěryhodné Wi-Fi. Zapni Bezdrátové ladění.
+Pokud už je PC spárované, stiskni A. Jinak stiskni S a na telefonu otevři
+Párovat zařízení pomocí párovacího kódu. Zadej IP:port z tohoto okna
+a na výzvu adb zadej kód. Zavři párovací okno. Pokud automatické spojení
+nevyjde, opiš aktuální IP:port z hlavní obrazovky Bezdrátové ladění.
+Port pro připojení bývá jiný než párovací port. Kód nikomu neposílej.
+
+U – USB (Galaxy i T20S)
+Vypni bezdrátové ladění, zapni ladění USB a připoj odemčené zařízení.
+Potvrď výzvu jen pro vlastní důvěryhodný počítač. USB_OVLADAC značí
+rozpoznané zařízení USB s chybějícím ovladačem ve Windows. Při
+USB_NENALEZENO nelze odlišit kabel, port a ovladač bez další kontroly.
+NEPOVOLENO znamená chybějící potvrzení. Nenahrazuj ovladače neznámými.
+
+Po ověření modelu zvol A pro instalaci se zachováním dat nebo N pro konec
+bez instalace. Po zkoušce vypni ladění. Při chybě stačí kód INSTALL_FAILED
+nebo INSTALL_PARSE_FAILED bez osobních údajů. Při konfliktu podpisu či
+omezení správcem postup zastav. Neodinstalovávej původní aplikaci.
+Po ukončení ladění můžeš smazat příslušnou složku Cockpit-connect-* v %TEMP%.

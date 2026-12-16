@@ -95,6 +95,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     void onConnection(int type){
         boolean now=type==CarConnection.CONNECTION_TYPE_PROJECTION;
         if(now!=connected) Events.record(this,now?Events.Event.CONNECT:Events.Event.DISCONNECT);
+        if(now)prefs.edit().putBoolean("seenProjection",true).apply();
         boolean resume=Rules.resume(prefs.getBoolean("auto",false),prefs.getBoolean("pending",false),connected,now);
         if(connected && !now && prefs.getBoolean("stop",true)){
             boolean noisy=noisyAt>=0 && SystemClock.elapsedRealtime()-noisyAt<4000;

@@ -677,4 +677,14 @@ public class DashboardTest {
             assertEquals(1f,ReplayGain.level(tag),0f);
         assertTrue(ReplayGain.level("-90 dB")>0.06f);
     }
+
+    @Test public void remembersActualProjectionAfterDisconnection(){
+        var c=service.get();
+        var prefs=Library.prefs(c);
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        assertFalse(prefs.getBoolean("seenProjection",false));
+        c.onConnection(CarConnection.CONNECTION_TYPE_PROJECTION);
+        c.onConnection(CarConnection.CONNECTION_TYPE_NOT_CONNECTED);
+        assertTrue(prefs.getBoolean("seenProjection",false));
+    }
 }
