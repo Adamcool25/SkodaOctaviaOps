@@ -1,7 +1,7 @@
 {
-  "version": "0.13.0",
-  "code": 17,
-  "sha256": "2af029e172996d59384c1e332369dbda220d91ea95b62ac29f52906a96363048",
-  "sk": "V nastaveniach telefónu si zvoľte profil vodiča a čas automatického nočného režimu. Každý profil si pamätá jazyk, vzhľad a hudobné predvoľby. V Android Auto ostáva hudobný katalóg. Na PC ho môžete vyskúšať cez Google DHU s Wi-Fi alebo USB.",
-  "cs": "V Nastavení → Další si vyber profil řidiče a čas pro ztlumení panelu telefonu. Každý profil si pamatuje jazyk, vzhled a hudební předvolby.\nHudba, playlisty a cesty zůstávají společné. Android Auto zobrazuje hudební katalog. Jeho rozhraní můžeš vyzkoušet na PC přes Wi-Fi nebo USB."
+  "version": "0.14.0",
+  "code": 18,
+  "sha256": "c0313c9e334fdade562aaa46be420423afae00fe7e595e99325ff7e6b831e857",
+  "sk": "V Nastaveniach → Ďalšie skontrolujte pred pripojením hudbu a prehrávač alebo preneste predvoľby bez adries. Sprievodca pre Windows podporuje párovanie a inštaláciu cez Wi-Fi aj kontrolu pripojenia USB.",
+  "cs": "V Nastavení → Další otevři Před připojením nebo Záloha předvoleb. Ověříš hudbu a přehrávač nebo přeneseš nastavení bez adres.\nPrůvodce pro Windows pomůže s párováním přes Wi-Fi i kontrolou USB. Před instalací ověří soubory a nechá tě potvrdit model zařízení."
 }
