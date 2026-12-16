@@ -1,0 +1,16 @@
+name: Project overview
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/site/**', 'CHANGELOG.md', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/site/build.py --check

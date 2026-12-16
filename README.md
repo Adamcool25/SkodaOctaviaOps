@@ -1,5 +1,7 @@
 # Škoda AI Cockpit · 0.8.3
 
+[**Prehľad vývoja a história verzií v češtine**](site/README.md)
+
 [Stiahnuť APK 0.8.3](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.3.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
 
 Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Zariadenie Samsung Galaxy S24 Ultra a Octavia IV zatiaľ čakajú na test. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
