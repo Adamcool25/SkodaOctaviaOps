@@ -3,12 +3,13 @@
 Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níže uvedenou soukromou aplikaci a případně ji zpřístupnit přes firemní katalog nebo jiné schválené testovací prostředí. Nežádám o vypnutí bezpečnostních pravidel. Projekt není oficiálním produktem Škoda Auto.
 
 ## Identifikace
-- Škoda AI Cockpit 0.15.0, soubor Cockpit-0.15.0.apk, balíček sk.cockpit, versionCode 19, minimum API 26, cílové API 35.
-- SHA-256 souboru `912e7d3ca94744c5d0c4e5395a69a6e2c1fb3701dd4c6726346bc6980f46e2ac`
+- Škoda AI Cockpit 0.16.0, soubor Cockpit-0.16.0.apk, balíček sk.cockpit, versionCode 20, minimum API 26, cílové API 35.
+- SHA-256 souboru `d5f448f83deef5d8b47625e51479317bee78552cf65e28ec360090414a42f72f`
 - SHA-256 osobního podpisového certifikátu APK v3 `dbf71b4e5b65e3fe2cfa760ddb83158382b073750909bceda053de8f0fe00b3c`
-- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.15.0.apk`. Soukromý klíč není k posouzení potřeba.
+- Ověření pomocí Android SDK Build Tools příkazem `apksigner verify --verbose --print-certs Cockpit-0.16.0.apk`. Soukromý klíč není k posouzení potřeba.
 
 ## Funkce a data
+- Cockpit ONO je exportovaná CarAppService kategorie POI. HostValidator kontroluje hostitele podle pravidel AndroidX a seznamu certifikátů. Používá existující oprávnění k poloze pro jednorázové místní řazení stanic při otevření a obnovení. Webu TANK ONO neposílá polohu telefonu. Na žádost předá souřadnice zvolené stanice navigaci v Android Auto.
 - Kontrola dostupné verze čte latest.json z raw.githubusercontent.com při otevření panelu nebo na vyžádání. Stahování APK zahájí uživatel. REQUEST_INSTALL_PACKAGES umožní požádat o instalaci, kterou potvrzuje uživatel v Androidu. Ověřuje se hash, podpis, balíček a číslo verze. Instalátor dostane pouze čtení URI staženého souboru.
 - Místní přehrávač Media3 pro Android Auto. Exportovaná MediaLibraryService a přijímač ovládání médií. Bez úprav vozidla. Android Auto může omezit dostupnost podle zdroje instalace a profilu.
 - Oprávnění APK zahrnují READ_MEDIA_AUDIO, READ_EXTERNAL_STORAGE do API 32, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK, INTERNET, ACCESS_NETWORK_STATE, ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION a vlastní podpisové oprávnění pro interní přijímače. Volitelný přístup ke složkám přes systémový výběr. RECORD_AUDIO je volitelné pro místní hlasové povely. Poloha na pozadí se nevyžaduje.

@@ -11,3 +11,5 @@
 
 ## Stav po 0.15.0
 Všetkých 24 schválených položiek má implementáciu. Ďalšie rozhodnutia vlastníka sa načítavajú podľa AGENTS.md. V Octavii je potvrdený katalóg aj reprodukcia hudby na staršej inštalácii. Pred stabilným vydaním overiť aktuálnu verziu na S24 Ultra, najmä prerušenia, odpojenie, obnovenie, volant a spotrebu. Prehľad zostávajúcich skúšok je v NEXT_STEPS.md.
+
+0.16.0 obsahuje službu POI pre TANK ONO podľa priameho zadania. Viditeľnosť v DHU, prenos cieľa a skúška v Octavii otvorené.

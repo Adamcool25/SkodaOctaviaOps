@@ -53,3 +53,5 @@ Vyskúšať priebeh W a A na spárovanom S24 Ultra, pri možnosti aj U bez inšt
 ## Najbližší test 0.15.0
 Na S24 Ultra aktualizovať cez Cockpit-Connect.cmd (W, A pre spárovaný PC), po teste vypnúť ladenie. Skontrolovať vlastný profil a playlisty. Vyskúšať pri parkovaní výpočet pre 40 litrov, prepnutie dvoch označených nahrávok, návrat o 15 s a zmenu poradia kariet. Počas projekcie sa má zachovať jednoduchý režim Jazda.
 Katalóg a hudba v aute už boli potvrdené na skoršej verzii. Majiteľ zatiaľ neskúšal volant ani nové pripojenie. V zaparkovanej Octavii otestovať ďalšiu a predchádzajúcu skladbu, hlasitosť a pripojenie po odpojení pri hraní aj po ručnej pauze. Zapísať verziu, typ pripojenia a výsledky bez identifikátorov. Doplniť meranie spotreby, prerušenia a hlas podľa úvodného zoznamu.
+
+0.16.0 v DHU overiť samostatnú položku Cockpit ONO, poradie staníc s polohou a bez nej, obľúbené, cenu, Navigovať a návrat k hudbe. V zaparkovanej Octavii zopakovať cez SmartLink vrátane volantu a odpojenia.

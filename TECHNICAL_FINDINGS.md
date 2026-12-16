@@ -15,3 +15,5 @@ Balík Android SDK extras;google;auto, revízia 2.1, ponúka priame USB cez -u a
 
 ## Rozhranie auta a telefónu v 0.15.0
 Kontrola zdrojov zostaveného APK pomocou aapt2 a aapt potvrdila v xml/auto kategóriu media. Pozorovaný údaj Media App Type MBS aj rozloženie v Octavii zodpovedajú prehliadaniu hudobnej služby. Hostiteľ vytvára záložky a položku Ďalšie podľa rozmerov obrazovky. Zmena poradia kariet v aktivite Dashboard sa na projekciu nevzťahuje. Overenie služby cez MediaBrowser ani snímka mobilnej aktivity nedokazuje výslednú podobu v DHU. Pri skúške širokého profilu Google cez ADB je potrebný server hlavnej jednotky na pripojenom telefóne. K dispozícii je spúšťač pre Windows, ktorý po skončení DHU odstráni vlastné presmerovanie portu.
+
+0.16.0 používa AndroidX Car App 1.4.0, minimum Car API 3, kategóriu POI, ListTemplate a PaneTemplate. CarContext.ACTION_NAVIGATE dostáva geo so súradnicami stanice. Zoznam rešpektuje limit ConstraintManager hostiteľa. Vývojárske nastavenia pre médiá nezaručujú viditeľnosť služby pri distribúcii mimo Play. [Testovanie Android Auto](https://developer.android.com/training/cars/testing).

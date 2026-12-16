@@ -1,3 +1,12 @@
+# 0.16.0
+
+- Majiteľ potvrdil inštaláciu a predložil snímky živého DHU na Windows s prehrávačom a katalógom MBS popri mape. Ide o skoršiu verziu bez potvrdeného čísla. Viditeľnosť novej služby Cockpit ONO a odovzdanie cieľa do navigácie treba overiť v DHU aj v Octavii.
+- Gradle testDebugUnitTest lintDebug assembleRelease úspešné. 118 testov prešlo, 0 vynechaných. Robolectric API 35 overil rozlíšenie oboch služieb, vytvorenie validátora a relácie, poradie staníc, obľúbené, limit zoznamu, chýbajúcu polohu, uloženú cenu a výnimku, chýbajúce palivo aj cieľ ACTION_NAVIGATE. Lint 0 chýb a 8 upozornení (2 ExportedService, PrivateResource pre zoznam hostiteľov AndroidX, ViewConstructor a 4 SetTextI18n).
+- APK sk.cockpit versionCode 20, 4 164 370 bajtov. Overené zipalign, podpisy v2/v3, kontinuita certifikátu, vyhlásenia media a template aj služby Music a OnoService s kategóriou POI v binárnom manifeste. SHA-256 `d5f448f83deef5d8b47625e51479317bee78552cf65e28ec360090414a42f72f`. APK, Connect ZIP aj latest.json z GitHubu sa zhodujú s lokálnymi súbormi.
+- Web overený v prehliadači pri šírkach 320, 390, 768 a 1280 px vrátane kontroly verzie, histórie, odkazu na sprievodcu a príkazu ADB. Prešli aj kontroly rozhodnutí a generovania webu.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49899154524) vrátane simulácií zariadení prešiel. [Živý cenník TANK ONO](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49899165331) zo 16. 12. 2026 sa spároval so všetkými 47 stanicami.
+- [GitHub CI](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49899153967) aj [inštalácie a spustenie na API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49899159146) prešli. [Aktualizácia podpísanej verzie 0.15.0 na 0.16.0 cez ADB na Androide 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49899149993) zachovala prístup k hudbe. V teste prehrávača pozícia pri pauze 8 892 ms, po obnovení 8 907 ms.
+
 # 0.15.0
 
 - Po vydaní prešlo 114 zo 114 miestnych testov, lintDebug aj assembleRelease. Tri doplnené testy Robolectric (API 35) simulujú čakanie na zvolený výstup Bluetooth A2DP. Po troch sekundách sa pridal výstup a pri najbližšej kontrole mal prehrávač nastavené prehrávanie druhej skladby na 5 200 ms. Po ručnom spustení a pauze počas čakania zostal pozastavený. Po druhom odpojení sa oneskorená požiadavka neuplatnila. Testuje sa stav prehrávača, zvuk na fyzickom zariadení treba overiť zvlášť. APK sa nemení.

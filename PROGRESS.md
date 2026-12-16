@@ -1,11 +1,11 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.15.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.16.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
 export JAVA_HOME=/tmp/j/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/tmp/sdk ANDROID_USER_HOME=/tmp/androiduser GRADLE_USER_HOME=/tmp/gh
 export PATH="$JAVA_HOME/bin:/tmp/g/gradle-8.11.1/bin:$PATH"
-gradle -I /tmp/robo.init.gradle --offline testDebugUnitTest lintDebug assembleRelease
+gradle -I /tmp/aa.init.gradle -I /tmp/robo.init.gradle --offline testDebugUnitTest lintDebug assembleRelease
 ```
 V novej inštancii postupovať podľa README alebo workflow. Dočasné cesty nepredpokladať.
 
@@ -72,3 +72,6 @@ Doplnené wifi, usb, backup a check. Spolu 21 z 24 schválených, zostáva litre
 Doplnené litres, book, layout. 24 z 24 schválených funkcií implementovaných. Samostatný panel pre tablet zostáva zamietnutý. Pred ďalšou prácou načítať rozhodnutia GitHub Issues a chat. Majiteľ potvrdil zobrazenie katalógu a počuteľnú hudbu v Octavii IV na skoršej inštalácii. Presné číslo tejto verzie neuviedol. Volant a návrat po odpojení ešte neskúšal. Živý DHU a posledná verzia na Galaxy a v aute zatiaľ neoverené. Kontrolný postup je na webe v časti #drive-test. Nevydávať verziu 1.0 na základe výsledku emulátora.
 
 Po vydaní prešli aj tri simulácie oneskoreného pripojenia Bluetooth v DashboardTest. Spolu 114 testov. Bez zmeny APK. Skúška na Galaxy a v Octavii zostáva otvorená.
+
+## 0.16.0
+Majiteľ potvrdil inštaláciu a ukázal živé DHU na Windows s hudbou a mapou. Presná verzia na snímkach nie je doložená. V chate schválil TANK ONO pre Android Auto. Aplikácia teraz deklaruje media aj template. Nová služba Cockpit ONO čaká na skúšku v spúšťači DHU a v skutočnej Octavii cez SmartLink. AndroidX app-projected 1.4.0 je v tomto prostredí uložený v /tmp/aamaven z Google Maven, inde stačí štandardné google().

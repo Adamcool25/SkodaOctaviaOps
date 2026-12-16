@@ -29,3 +29,5 @@ Katalóg povoľuje vlastnú aplikáciu, dôveryhodné systémové ovládače a A
 
 ## 0.15.0
 Objem paliva a cenu spracujeme desatinnou aritmetikou, zaokrúhli sa až konečná suma. Pri neznámej cene výpočet chýba. Individuálne záložky sú opt-in pre označené nahrávky. Ostatné skladby nemenia spôsob prehrávania. Poradie kariet platí pre normálne zobrazenie telefónu a nijako nerozširuje ponuku počas jazdy. Tým ostanú ovládacie prvky v predvídateľnej polohe aj po prepnutí profilu.
+
+0.16.0 majiteľ priamo schválil TANK ONO pre Android Auto. Používame oddelenú službu kategórie POI v tom istom APK. Hudobný katalóg zostáva vyhradený pre médiá.
