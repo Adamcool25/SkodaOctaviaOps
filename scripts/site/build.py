@@ -30,6 +30,7 @@ payload=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
 save('index.html',template.replace('ART_HERE',art).replace('DATA_HERE',payload))
 latest=versions[0]
 rows=[f'# Škoda AI Cockpit · {latest}',data['releases'][0][2],
+      '[Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)',
       f'[**Stáhnout APK**]({raw}Cockpit-{latest}.apk)　·　[Interaktivní web ke stažení]({repo}/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)',
       f'## Na čem pracuji',f'Stav k {stamp(data["updated"])}']
 for status,title,body,*action in data['tasks']:

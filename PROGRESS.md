@@ -32,3 +32,5 @@ Dodatočné testy 0.8.1 potvrdili srdce aj pri nepretržitom prehrávaní na API
 0.8.2 opravuje prístup cez Android MediaBrowser. Pôvodný test pred opravou vypršal. Po oprave prešiel v emulátore Android 15 na vývojovej zostave. Vo vetve builds je APK, ZIP zdrojov z 9d2e0b1, balík inštalácie T20S a samostatný Cockpit-DHU-Windows.zip. Nástroj DHU bez telefónu otestoval iba štart. Fyzické overenie je otvorené.
 
 0.8.3 zruší plánovanú obnovu po otvorení ChatGPT z Cockpitu a vypína časovače prehrávania v pauze. Prešlo 61 lokálnych testov, inštalácie, Windows aj skúška podpísanej aktualizácie a prehrávania. Archívy 0.8.3 sú na builds. Pri ďalšom overení uprednostniť fyzický test podľa NEXT_STEPS.md. Nevyvodzovať úsporu batérie bez merania na telefóne.
+
+Český web je na https://adamcool25.github.io/SkodaOctaviaOps/ a návod pre Android Auto v sekcii #auto. GitHub Pages číta koreň gh-pages. Zdroje sú v scripts/site a site/status.json. Pri otvorení web načíta posledný stav z main, pri výpadku zobrazí vloženú kópiu. Stav úloh je ručne udržiavaný. Zmeny v kóde webu nasadiť cez scripts/site/publish.sh po pushnutí main.

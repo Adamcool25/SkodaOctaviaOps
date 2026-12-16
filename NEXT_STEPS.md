@@ -25,3 +25,5 @@ Po overení obľúbených na emulátore je ďalším krokom porovnanie s reálny
 Pre DHU vo Windows možno použiť aj priame USB podľa scripts/dhu/CTI-ME.txt. Zaznamenať oddelene, či sa otvorí Android Auto, či je viditeľný Cockpit, či sa načítajú albumy, funguje výber a či zostane prehrávanie aktívne po prepnutí na mapu. Pri chýbajúcej ikone najprv skontrolovať ponuku hostiteľa. Nezamieňať s chybou inštalácie APK.
 
 Pre 0.8.3 v zaparkovanom aute zapnúť pokračovanie aj pauzu po odpojení. Odpojiť počas hudby a overiť návrat bez ručnej pauzy. Zopakovať po ručnej pauze a overiť ticho. Potom odpojiť počas hudby, z Cockpitu otvoriť ChatGPT a znovu pripojiť. Rozlíšiť automatiku Cockpitu a samostatný príkaz Play od hostiteľa. Po rozhovore vyskúšať ručné pokračovanie. Pri tomto teste nepoužívať telefón počas jazdy.
+
+Ak telefón nepovoľuje inštaláciu, zistiť presné hlásenie. Na spravovanom zariadení postupovať so správcom podľa IT_REVIEW.md. Druhý kompatibilný telefón musí sám prevádzkovať Android Auto aj Cockpit. Web ani DHU neprenesú aplikáciu do auta bez telefónu.

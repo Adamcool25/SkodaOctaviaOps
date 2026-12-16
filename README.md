@@ -1,6 +1,6 @@
 # Škoda AI Cockpit · 0.8.3
 
-[**Prehľad vývoja a história verzií v češtine**](site/README.md)
+[**Prehľad vývoja a história verzií v češtine**](https://adamcool25.github.io/SkodaOctaviaOps/) · [Spustenie v aute](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
 [Stiahnuť APK 0.8.3](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.8.3.apk) · [Všetky testovacie zostavy a kontrolné súčty](https://github.com/Adamcool25/SkodaOctaviaOps/tree/builds)
 

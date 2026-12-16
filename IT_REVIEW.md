@@ -16,4 +16,4 @@ Prosím o posouzení, zda je možné na spravovaném zařízení otestovat níž
 - Externí aplikace obsluhují navigaci a Mapy Google, systémové rozpoznávání řeči a oficiální aplikaci ChatGPT. Jejich přenosy dat a přihlášení se řídí pravidly příslušných služeb. Rozpoznávání preferuje offline režim, může však použít síť. Při testu nepoužívat firemní údaje.
 
 ## Rozsah ověření
-Lokální sestavení, podpis, statická analýza a 45 automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.
+Lokální sestavení, podpis, statická analýza a 61 místních automatizovaných testů. Živý ceník TANK ONO byl ověřen v GitHub Actions. Instalace ve spravovaném profilu a provoz na skutečném zařízení a v autě nejsou ověřeny. Prosím o doporučení povoleného zkušebního postupu.
