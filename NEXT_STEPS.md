@@ -37,3 +37,6 @@ Pred implementáciou návrhov načítať príslušné rozhodnutia podľa AGENTS.
 Pri parkovaní v 0.9.0 vyskúšať obľúbené stanice, zmenu paliva, skrytie cien, cenu zhodnú s webom a tri mapové aplikácie. Ďalšie schválené úlohy sú v PROGRESS.md.
 
 0.10.0 otestovať na zaparkovanom S24 Ultra. Zamietnuť polohu, vyskúšať približnú aj presnú a skontrolovať presnosť pred uložením. Preskúšať zrušenie náhrady, smer pešo a zmazanie. Overiť predpoveď s dvoma zastávkami aj zlyhanie siete a osobitne prechod do projekcie pri otvorenom dialógu.
+
+## Skúška hlasu 0.11.0
+Pri parkovaní overiť na S24 Ultra hlasové modely češtiny aj slovenčiny. V režime Iba v zariadení zamietnuť mikrofón, potom povoliť a v režime lietadlo skúsiť pauzu, pokračovanie a vlastnú skratku. Overiť zrušenie posluchu a čítania pri odchode z panelu. Porovnať prehľad s cenníkom a hodinou príjazdu. Overiť návrat z ChatGPT s ručným obnovením skladby aj po ukončení služby.

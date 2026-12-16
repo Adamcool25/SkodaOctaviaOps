@@ -1,3 +1,13 @@
+# 0.11.0
+
+- Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Všetkých 86 miestnych testov prešlo, bez vynechaní. Lint 0 chýb, 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Robolectric overil žiadosť o mikrofón a odmietnutie bez otvorenia externej služby, spracovanie skratiek, výber cesty a ručný návrat po ChatGPT. Testy pokrývajú obe poradia čítania, samostatné časti a spoločnú aj chýbajúcu cenu.
+- Balíček sk.cockpit, versionCode 15, 4 127 357 bajtov. Overené zipalign, podpisy v2/v3, pôvodný certifikát a zhoda APK a latest.json stiahnutých z GitHubu. SHA-256 `ef7d97db99612e3a9630dd7a25ad5f333ec10936a5a6c6f856bf6e2c282617f3`.
+- Generovanie stránky, kontrola rozhodnutí a simulované odoslanie voľby v prehliadači prešli. História, plán a príkaz pre Wi-Fi skontrolované pri šírkach 320, 390, 768 a 1280 px.
+- Bez fyzického testu zostáva kvalita mikrofónu, dostupnosť českého a slovenského modelu na S24 Ultra, výslovnosť a súbeh s hudbou, aktualizácia spustená z Cockpitu, DHU a Octavia IV.
+- [Windows](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49815062136) overil pomocníkov S24 aj T20S bez fyzického zariadenia.
+- [GitHub CI](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49815057537), [inštalácia a spustenie API 26, 33, 35](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49815069972) a [inštalácia cez správcu súborov Androidu 13](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49815079695) úspešné. Inštalačné skúšky prebehli na emulátoroch.
+- [Aktualizácia 0.10.0 → 0.11.0 cez ADB na Androide 15](https://github.com/Adamcool25/SkodaOctaviaOps/actions/runs/49815055013) zachovala prístup k hudbe. Pôvodná aj obnovená pozícia prehrávača 8 803 ms.
+
 # 0.10.0
 
 - Gradle offline testDebugUnitTest lintDebug assembleRelease úspešné. Všetkých 81 miestnych testov prešlo, bez vynechaní. Lint 0 chýb, 6 upozornení (ExportedService, ViewConstructor a štyri SetTextI18n). Overené poradie a hranice časov zastávok, výber hodiny, neúplné a staré výstrahy, vek polohy, odkaz pre pešiu trasu aj zmazanie cez dialóg.

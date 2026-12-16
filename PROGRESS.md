@@ -1,5 +1,5 @@
 # Stav
-Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.10.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
+Na GitHube sú zdroje a výsledky vo vetvách main a work. Vetva builds obsahuje podpísané APK, zdrojové archívy a SHA-256 verzií 0.1.0 až 0.11.0. Kľúč a heslo sú mimo repozitára a vyžadujú samostatnú zálohu pred zánikom prostredia. Automatické podpisovanie CI zostáva vypnuté. Vydanie čaká na hardvérové overenie.
 
 V tejto inštancii sú dočasné nástroje v /tmp. Na opakovanie:
 ```sh
@@ -52,3 +52,6 @@ Zostáva 13 schválených položiek: route, alerts, parking, trip, brief, offlin
 ## 0.10.0
 Implementované parking, trip, route a alerts. Miesto sa ukladá ručne do lokálnych predvolieb, s kontrolou veku a zobrazením presnosti. Pripravená cesta uchováva cieľ, výber hudby a stanice a voliteľné mestá s minútami. Predpoveď pri príjazde a oba zdroje MeteoAlarm prešli živou skúškou. 81 miestnych testov, lint a zostavenie úspešné. Fyzické overenie stále chýba.
 Z 17 schválených zostáva 9: brief, offline, alias, chat, recent, queue, volume, night, profiles. Pred ďalšou prácou znovu načítať rozhodnutia vlastníka.
+
+## 0.11.0
+Doplnené brief, offline, alias a chat. Spolu 12 zo 17 schválených, zostáva recent, queue, volume, night, profiles. Spoločná cena TANK ONO platí aj pre prehľad pred cestou. Pri konkrétnej stanici sa číta len cena z jej riadku. V miestnom režime vyžaduje rozpoznávanie Android 12+, príslušný model a povolenie mikrofónu. Overenie na S24 Ultra a v skutočnej Octavii zostáva otvorené. Pred ďalšou implementáciou skontrolovať GitHub Issues a chat.
