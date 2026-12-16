@@ -31,6 +31,13 @@
     <category android:name="android.intent.category.LAUNCHER"/>
    </intent-filter>
   </activity>
+  <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="3"/>
+  <service android:name=".OnoService" android:label="Cockpit ONO" android:icon="@drawable/ono_icon" android:exported="true">
+   <intent-filter>
+    <action android:name="androidx.car.app.CarAppService"/>
+    <category android:name="androidx.car.app.category.POI"/>
+   </intent-filter>
+  </service>
   <service android:name=".Music" android:exported="true" android:foregroundServiceType="mediaPlayback">
    <intent-filter>
     <action android:name="androidx.media3.session.MediaLibraryService"/>

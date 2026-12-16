@@ -1,0 +1,13 @@
+<resources>
+    <string name="ono_near">Najbližšie stanice</string>
+    <string name="ono_alpha">Stanice A–Z · bez polohy</string>
+    <string name="ono_stars">Obľúbené</string>
+    <string name="ono_refresh">Obnoviť</string>
+    <string name="ono_missing">Stanice nie sú dostupné</string>
+    <string name="ono_no_price">Cena nezistená</string>
+    <string name="ono_varies">Ceny podľa stanice</string>
+    <string name="ono_cached">uložená cena</string>
+    <string name="ono_km">%.1f km vzdušne</string>
+    <string name="ono_navigate">Navigovať</string>
+    <string name="ono_nav_error">Navigácia nie je dostupná</string>
+</resources>

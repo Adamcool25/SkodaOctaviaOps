@@ -45,7 +45,7 @@ REVIEW_HTML
 <div class="grid"><section id="versions"><div class="top"><h2>Historie verzí <span class="count" id="count"></span></h2><select aria-label="Zobrazit řadu verzí" id="filter"></select></div><div class="card" id="history"></div></section>
 <aside id="status"><div class="top"><h2>Na čem pracuji</h2></div><div class="card tasks" id="tasks"></div><div class="card checks" id="checks"></div></aside></div>
 <section class="card guide" id="auto"><h2>Jak spustit Cockpit v Octavii IV</h2>
-<p>Cockpit běží na telefonu. Přes SmartLink a Android Auto se v autě může zobrazit jeho hudební přehrávač. Celý panel, počasí, TANK ONO a ChatGPT zůstávají na telefonu. Nastavuj je při parkování.</p>
+<p>Cockpit běží na telefonu. Přes SmartLink a Android Auto se v autě může zobrazit jeho hudební přehrávač. Od verze 0.16.0 nabízí samostatnou službu Cockpit ONO pro čerpací stanice. Celý panel, počasí a ChatGPT zůstávají na telefonu. Nastavuj je při parkování.</p>
 <details id="drive-test"><summary>Co ještě vyzkoušet v zaparkované Octavii</summary>
 <div class="body"><p>Katalog i přehrávání hudby už fungovaly v autě. Před zkouškou si v telefonu zkontroluj verzi aplikace a otevři Nastavení → Další → Před připojením.</p>
 <ol><li>Pusť skladbu při nízké hlasitosti. Na volantu vyzkoušej další a předchozí skladbu a změnu hlasitosti.</li>
@@ -58,7 +58,9 @@ REVIEW_HTML
 <ol><li>Odpoj telefon od auta. Na už spárovaném telefonu zapni bezdrátové ladění. Telefon i PC připoj ke stejné důvěryhodné Wi-Fi.</li>
 <li>V nastavení Android Auto otevři ⋮ a spusť server hlavní jednotky. Pokud volba chybí, rozbal informace o verzi Android Auto a desetkrát na ně klepni. Potvrď vývojářský režim.</li>
 <li>Rozbal ZIP. Spusť <b>Cockpit-DHU.cmd</b> a při souhlasu s podmínkami zvol <b>W</b>. Pro přímé USB zvol U. Potvrď spojení na telefonu.</li>
-<li>V Android Auto otevři Cockpit. Zkus album, přehrávání a návrat z map. Po testu zavři DHU, zastav server a vypni ladění.</li></ol>
+<li>V nabídce aplikací (devět teček) hledej <b>Cockpit ONO</b> s ikonou čerpacího stojanu. V hudebním přehrávači zůstanou skladby. Android Auto může šablony aplikací mimo Google Play skrýt i při funkční hudbě.</li>
+<li>Otevři Nejbližší stanice nebo Oblíbené, vyber stanici a zkus Navigovat. Bez dostupné polohy se ukáže seznam A–Z. Před testem můžeš v telefonu v TANK ONO vybrat palivo, přidat oblíbené a povolit polohu při hledání stanice.</li>
+<li>Zkus album, přehrávání a návrat z map. Po testu zavři DHU, zastav server a vypni ladění.</li></ol>
 <p><a href="https://developer.android.com/training/cars/testing/dhu">Dokumentace Googlu ↗</a></p></div>
 <div id="tablet"><h3>Funguje Android Auto na tabletu T20S?</h3>
 <p>Pro připojení k Octavii přes Android Auto vyžaduje Google <a href="https://support.google.com/androidauto/answer/6348019?hl=cs">kompatibilní telefon</a>. Tablet T20S s Androidem 13 splňuje požadavek Cockpitu na verzi systému. Instalaci na tomto modelu ještě ověřujeme.</p>

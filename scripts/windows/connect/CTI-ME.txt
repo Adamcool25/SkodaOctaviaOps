@@ -1,4 +1,4 @@
-Cockpit 0.15.0 pro Windows 10 a 11 x64
+Cockpit 0.16.0 pro Windows 10 a 11 x64
 
 Rozbal celý ZIP a spusť Cockpit-Connect.cmd na důvěryhodném PC.
 Odpoj ostatní zařízení a emulátory. Používej jen při parkování a tam,

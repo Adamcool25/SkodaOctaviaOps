@@ -1,3 +1,6 @@
+# 0.16.0
+Cockpit ONO je samostatná služba pre body záujmu v Android Auto. Používa vybrané palivo a obľúbené stanice z telefónu. Zobrazí spoločnú cenu, výnimky a vzdialenosť vzdušnou čiarou. Bez polohy zoradí stanice podľa názvu. Detail odovzdá súradnice navigácii. Dostupnosť služby závisí od hostiteľa a zdroja inštalácie.
+
 # 0.15.0
 V TANK ONO po načítaní cien zadajte počet litrov a uvidíte odhad celkovej sumy. Vo fronte označte nahrávku ako audioknihu pre zapamätanie pozície a návrat o 15 sekúnd. V Nastaveniach → Ďalšie → Karty panela zmeňte poradie a viditeľnosť kariet telefónu.
 
