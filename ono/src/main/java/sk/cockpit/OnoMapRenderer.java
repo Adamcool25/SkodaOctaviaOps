@@ -9,6 +9,8 @@ import java.util.*;
  */
 final class OnoMapRenderer {
     static final int TILE=256;
+    /** The first rows get a price label, farther ones a dot, so that the map stays readable. */
+    static final int LABELS=6;
     static final double MIN_ZOOM=6,MAX_ZOOM=17;
     static final String CREDIT="© OpenStreetMap contributors";
 
@@ -68,7 +70,9 @@ final class OnoMapRenderer {
             minX=Math.min(minX,x);maxX=Math.max(maxX,x);
             minY=Math.min(minY,y);maxY=Math.max(maxY,y);
         }
-        double width=Math.max(1,area.width()-200*density),height=Math.max(1,area.height()-110*density);
+        // A narrow area beside the list keeps most of its width; labels may reach its edges.
+        double width=Math.max(1,Math.max(area.width()*0.6,area.width()-200*density));
+        double height=Math.max(1,Math.max(area.height()*0.6,area.height()-110*density));
         double zoom=Math.log(Math.min(width/density/Math.max(1e-9,maxX-minX),height/density/Math.max(1e-9,maxY-minY)))/Math.log(2);
         zoom=Math.min(14,zoom);
         return new Camera(lat((minY+maxY)/2,0),lon((minX+maxX)/2,0),zoom);
@@ -131,7 +135,7 @@ final class OnoMapRenderer {
         List<Integer> labels=new ArrayList<>(),dots=new ArrayList<>();
         for(int i=0;i<pins.size();i++){
             RectF box=box(pins.get(i),screen(pins.get(i).lat,pins.get(i).lon,camera,area));
-            boolean free=true;
+            boolean free=i<LABELS;
             for(RectF other:taken)if(RectF.intersects(box,other)){free=false;break;}
             if(free){
                 taken.add(box);
@@ -154,7 +158,7 @@ final class OnoMapRenderer {
 
     private static int fill(Pin pin){return pin.cheapest?0xFF1E7B34:0xFFF7D600;}
 
-    private String title(Pin pin){return (pin.star?"★ ":"")+(pin.price==null?"ONO":pin.price+" Kč");}
+    private String title(Pin pin){return (pin.star?"★ ":"")+(pin.price==null?"bez ceny":pin.price+" Kč");}
 
     private void text(float size,boolean bold,int color){
         paint.setTextSize(size*density);
