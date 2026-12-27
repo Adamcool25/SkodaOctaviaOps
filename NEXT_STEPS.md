@@ -1,3 +1,13 @@
+# ONO v autě 0.19.0
+1. V telefóne otvoriť ONO v autě (nová žltá ikona), skontrolovať cenu, porovnanie s priemerom ČR, denný a nočný vzhľad. Nastaviť palivo, objem nádrže a prípadne „Pumpa musí mať“.
+2. V DHU (Android Auto → Nastavenia pre vývojárov → Spustiť server hlavnej jednotky) overiť názov a ikonu v spúšťači, farbu značiek, „ČR −x,xx“ v nadpise, zachádzku pri príkaze `speed` a `location`, filter, detail s úsporou a tlačidlo Natankované.
+3. V režime lietadlo otvoriť aplikáciu v telefóne aj v aute: bez pádu, s cenníkom a časom „uložená cena z …“.
+4. V Octavii pri parkovaní zopakovať klepnutie na pumpu a Natankované.
+# Cockpit ONO 0.18.0
+1. Na telefóne otvoriť Cockpit ONO, povoliť presnú polohu a údaje o palive auta, ak ich Android ponúkne. Zvoliť palivo a obľúbené stanice.
+2. V Android Auto → Nastavenia pre vývojárov spustiť server hlavnej jednotky. Na PC `adb forward tcp:<port> tcp:5277` a DHU s konfiguráciou s `[sensors] fuel = true` a `[general] fueltypes`. Overiť mapu s polohou a značkami, poradie, obnovenie potiahnutím, tlačidlá Palivo, Obľúbené a Všetky, detail a jedno klepnutie na Navigovať. Príkazmi DHU `location`, `speed`, `fuel`, `range` a `lowfuel` overiť stanice za vami, dojazd a Málo paliva. Zaznamenať, ktorá navigácia prijala cieľ a či vyžadovala potvrdenie.
+3. V Octavii pri parkovaní zopakovať klepnutie na stanicu a zistiť, či auto posiela palivo a dojazd. Za jazdy obsluhuje vodič iba podľa pravidiel, test zoznamu počas pohybu robí spolujazdec.
+
 # Akceptačný test pri parkovaní
 1. Zálohovať podpisový kľúč a heslo oddelene. Na S24 Ultra zaznamenať verziu Androidu, One UI, Auto a ChatGPT. Nainštalovať APK podľa README. Odmietnuť a potom povoliť hudbu. Otestovať MP3, AAC a FLAC, obal, vyhľadanie a oba playlisty.
 2. Zamknúť telefón počas prehrávania. Skúsiť systémové pauza, ďalej, späť, hovor a navigačný pokyn. Porovnať uloženú pozíciu po zatvorení, výpadku služby a systémovom Play. Porovnať spotrebu počas hodiny a v pokoji.

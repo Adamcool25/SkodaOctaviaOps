@@ -145,4 +145,5 @@
     <string name="paused">POZASTAVENÉ</string>
     <string name="buffer">NAČÍTAVAM</string>
     <string name="recent">Naposledy hrané</string>
+    <string name="unknown_tag">Neuvedené</string>
 </resources>

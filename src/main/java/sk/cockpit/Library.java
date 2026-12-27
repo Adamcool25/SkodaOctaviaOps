@@ -22,14 +22,33 @@ final class Library {
                 String folder=rows.getString(4);
                 if(!modern && folder!=null) folder=new java.io.File(folder).getParent();
                 MediaMetadata info = new MediaMetadata.Builder()
-                    .setTitle(rows.getString(1)).setArtist(rows.getString(2))
-                    .setAlbumTitle(rows.getString(3)).setDescription(folder)
+                    .setTitle(rows.getString(1)).setArtist(known(rows.getString(2)))
+                    .setAlbumTitle(known(rows.getString(3))).setDescription(folder)
                     .setIsBrowsable(false).setIsPlayable(true).setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC).build();
                 tracks.add(new MediaItem.Builder().setUri(uri).setMediaId(uri).setMediaMetadata(info).build());
             }
         } catch (SecurityException ignored) { tracks.clear(); }
         tracks.addAll(Folders.read(c));
         return tracks;
+    }
+    // MediaStore fills missing tags with "<unknown>"; show nothing rather than the placeholder.
+    static String known(String tag) {
+        return tag==null || tag.isBlank() || tag.equals(android.provider.MediaStore.UNKNOWN_STRING) ? null : tag;
+    }
+    /** Artist for one-line labels: empty when the file has no artist tag. */
+    static String artist(MediaMetadata m) {
+        return m.artist==null ? "" : m.artist.toString();
+    }
+    /** Title with the artist after the separator, or the title alone. */
+    static String label(MediaMetadata m,String separator) {
+        String a=artist(m);
+        return m.title+(a.isEmpty() ? "" : separator+a);
+    }
+    /** Artist and album for the player, leaving out whichever tag is missing. */
+    static String byline(Context c,MediaMetadata m) {
+        String a=artist(m),b=m.albumTitle==null ? "" : m.albumTitle.toString();
+        if(a.isEmpty() || b.isEmpty()) return a+b;
+        return c.getString(R.string.byline,a,b);
     }
     static MediaItem inGroup(MediaItem item,String group) {
         return item.buildUpon().setMediaId("group|"+Uri.encode(group)+"|"+item.mediaId).build();
@@ -39,13 +58,14 @@ final class Library {
             .setTitle(title).setIsBrowsable(true).setIsPlayable(false)
             .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED).build()).build();
     }
-    static String group(MediaItem item,String type) {
+    static String group(Context c,MediaItem item,String type) {
         MediaMetadata m=item.mediaMetadata;
-        return String.valueOf(type.equals("album") ? m.albumTitle : type.equals("artist") ? m.artist : m.description);
+        CharSequence value=type.equals("album") ? m.albumTitle : type.equals("artist") ? m.artist : m.description;
+        return value==null ? Language.context(c).getString(R.string.unknown_tag) : value.toString();
     }
     static List<MediaItem> children(Context c,List<MediaItem> tracks,String id) {
         if(id.equals("root")) return Arrays.asList(folder("all","Skladby"),
-            folder("album","Albumy"),folder("artist",Language.context(c).getString(R.string.artists)),folder("dir",Language.context(c).getString(R.string.directories)),folder("playlists","Playlisty"),
+            folder("star",Language.context(c).getString(R.string.favorite)),folder("album","Albumy"),folder("artist",Language.context(c).getString(R.string.artists)),folder("dir",Language.context(c).getString(R.string.directories)),folder("playlists","Playlisty"),
             folder("recent",Language.context(c).getString(R.string.recent)));
         if(id.equals("recent"))return Recent.folders(c,tracks);
         if(id.equals("manualQueue"))return PlaylistStore.tracks(c,id,tracks);
@@ -57,13 +77,13 @@ final class Library {
         List<MediaItem> result=new ArrayList<>();
         if(Arrays.asList("artist","album","dir").contains(id)) {
             Set<String> names=new TreeSet<>();
-            for(MediaItem t:tracks) names.add(group(t,id));
+            for(MediaItem t:tracks) names.add(group(c,t,id));
             for(String name:names) result.add(folder(id+":"+name,name));
         } else {
             String type=id.split(":",2)[0];
             if(Playlists.names(c).containsKey(id)) return PlaylistStore.tracks(c,id,tracks);
             for(MediaItem t:tracks)
-                if(id.equals("all") || id.equals(type+":"+group(t,type))) result.add(t);
+                if(id.equals("all") || id.equals(type+":"+group(c,t,type))) result.add(t);
         }
         return result;
     }

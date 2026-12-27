@@ -205,7 +205,6 @@ final class FuelPrices {
 
     static FuelPrices load(Context context,long now,Source source) throws Exception {
         SharedPreferences store=context.getSharedPreferences("fuel-prices",Context.MODE_PRIVATE);
-        long saved=store.getLong("time",0);
         String page=DEFAULT_PAGE;
         try {
             try {page=discover(source.fetch(SITE));} catch(IOException ignored){}
@@ -218,7 +217,26 @@ final class FuelPrices {
                 .putString("prices",new JSONObject(rows).toString()).apply();
             return new FuelPrices(rows,now,false,page,stations,date);
         } catch(IOException|IllegalArgumentException ex){
-            if(saved<=0 || saved>now || now-saved>TimeUnit.DAYS.toMillis(1)) throw ex;
+            FuelPrices old=saved(context,now,-1);
+            if(old==null) throw ex;
+            return old;
+        }
+    }
+
+    /**
+     * Prices from the last successful download that is at most one day old, or null.
+     * They count as stale when older than freshFor, so a car screen can show them at once.
+     */
+    static FuelPrices saved(Context context,long now,long freshFor){
+        return saved(context,now,freshFor,TimeUnit.DAYS.toMillis(1));
+    }
+
+    /** Like saved(context,now,freshFor), but keeps prices up to maxAge old, e.g. for offline use. */
+    static FuelPrices saved(Context context,long now,long freshFor,long maxAge){
+        SharedPreferences store=context.getSharedPreferences("fuel-prices",Context.MODE_PRIVATE);
+        long saved=store.getLong("time",0);
+        if(saved<=0 || saved>now || now-saved>maxAge) return null;
+        try {
             JSONObject json=new JSONObject(store.getString("prices","{}"));
             Map<String,String> rows=new TreeMap<>();
             for(Iterator<String> it=json.keys();it.hasNext();){
@@ -237,8 +255,8 @@ final class FuelPrices {
                 }
                 stations.put(station,products);
             }
-            if(rows.isEmpty() && stations.isEmpty()) throw ex;
-            return new FuelPrices(rows,saved,true,store.getString("page",DEFAULT_PAGE),stations,store.getString("date",""));
-        }
+            if(rows.isEmpty() && stations.isEmpty()) return null;
+            return new FuelPrices(rows,saved,now-saved>freshFor,store.getString("page",DEFAULT_PAGE),stations,store.getString("date",""));
+        } catch(org.json.JSONException broken){return null;}
     }
 }

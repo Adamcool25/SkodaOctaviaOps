@@ -23,7 +23,7 @@ jobs:
         run: |
           python3 - <<'PYTEST'
           import glob, xml.etree.ElementTree as ET
-          for report in glob.glob("build/test-results/testDebugUnitTest/*.xml"):
+          for report in glob.glob("**/build/test-results/testDebugUnitTest/*.xml", recursive=True):
               for case in ET.parse(report).iter("testcase"):
                   if case.find("failure") is not None or case.find("error") is not None:
                       print(f"::error::{case.get('classname')}.{case.get('name')} failed")
@@ -34,11 +34,14 @@ jobs:
           name: reports
           path: |
             build/reports/
+            ono/build/reports/
             build/*.png
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned
-          path: build/outputs/apk/release/*unsigned.apk
+          path: |
+            build/outputs/apk/release/*unsigned.apk
+            ono/build/outputs/apk/release/*unsigned.apk
           if-no-files-found: error
   sign:
     needs: verify
@@ -64,9 +67,12 @@ jobs:
           trap 'rm -f "$key"' EXIT
           printf %s "$STORE" | base64 -d > "$key"
           tool="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$tool" sign --ks "$key" --ks-pass env:PASS --out Cockpit.apk *unsigned.apk
-          "$tool" verify --verbose --print-certs Cockpit.apk
+          "$tool" sign --ks "$key" --ks-pass env:PASS --out Cockpit.apk build/outputs/apk/release/*unsigned.apk
+          "$tool" sign --ks "$key" --ks-pass env:PASS --out Cockpit-ONO.apk ono/build/outputs/apk/release/*unsigned.apk
+          "$tool" verify --verbose --print-certs Cockpit.apk Cockpit-ONO.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Cockpit
-          path: Cockpit.apk
+          path: |
+            Cockpit.apk
+            Cockpit-ONO.apk

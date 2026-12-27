@@ -1,0 +1,39 @@
+plugins { id "com.android.application" }
+// Android Auto lists one app per package: a car app in the music package hides the music entry.
+// This second package carries only TANK ONO and shares the code and resources of the main app.
+android {
+ namespace "sk.cockpit"
+ compileSdk 35
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ buildFeatures { buildConfig true }
+ bundle { language { enableSplit = false } }
+ testOptions { unitTests.includeAndroidResources = true }
+ defaultConfig {
+  applicationId "sk.cockpit.ono"
+  minSdk 26
+  targetSdk 35
+  versionCode 26
+  versionName "0.19.2"
+ }
+ sourceSets.main {
+  java.srcDirs = ["../src/main/java", "src/main/java"]
+  res.srcDirs = ["../src/main/res", "src/main/res"]
+  assets.srcDirs = ["../src/main/assets", "src/main/assets"]
+ }
+ // Shared music and dashboard code is compiled here but never started without its manifest entries.
+ lint { disable "MissingPermission", "UnusedResources" }
+}
+dependencies {
+ implementation "org.jsoup:jsoup:1.21.2"
+ // 1.8.0 shows permission dialogs on Android 14+ phones and has the current POI map template.
+ implementation "androidx.car.app:app:1.8.0"
+ implementation "androidx.car.app:app-projected:1.8.0"
+ implementation "androidx.media3:media3-session:1.6.1"
+ implementation "androidx.media3:media3-exoplayer:1.6.1"
+ testImplementation "junit:junit:4.13.2"
+ testImplementation "org.robolectric:robolectric:4.14.1"
+ testImplementation "androidx.car.app:app-testing:1.8.0"
+}
+tasks.withType(Test).configureEach {
+ if (System.getenv('ROBOLECTRIC_SDK_DIR')) systemProperty 'robolectric.dependency.dir', System.getenv('ROBOLECTRIC_SDK_DIR')
+}

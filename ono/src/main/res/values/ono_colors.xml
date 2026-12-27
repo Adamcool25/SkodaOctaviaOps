@@ -1,0 +1,7 @@
+<resources>
+    <!-- TANK ONO colours: yellow, dark red, white and graphite. -->
+    <color name="ono_yellow">#F7D600</color>
+    <color name="ono_red">#AD2931</color>
+    <color name="ono_white">#FFFFFF</color>
+    <color name="ono_graphite">#1B1B1B</color>
+</resources>

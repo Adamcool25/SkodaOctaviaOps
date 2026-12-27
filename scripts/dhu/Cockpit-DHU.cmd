@@ -5,7 +5,7 @@ set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 cd /d "%SystemRoot%\System32"
 set "CHECK=0"
 if /i "%~1"=="--self-check" set "CHECK=1"
-echo Android Auto Desktop Head Unit 2.1 - Windows x64
+echo Android Auto Desktop Head Unit 2.1 - Windows x64 - AutoPort
 if "%CHECK%"=="1" goto prepare
 echo Test Android Auto na PC, pouze pri parkovani. Neinstaluje Cockpit do telefonu.
 echo Jen jeden telefon. W = Wi-Fi pres ADB, U = primy USB kabel, N = konec.
@@ -54,15 +54,26 @@ powershell.exe -NoProfile -Command "$target=(Read-Host 'IP:port').Trim(); if($ta
 timeout /t 2 /nobreak >nul
 :connect
 "%ADB%" get-state 2>nul | findstr /X "device" >nul || goto failed
-"%ADB%" forward --no-rebind tcp:5277 tcp:5277 || goto failed
-echo Potvrd pripojeni v Android Auto. Po testu zavri okno DHU.
-desktop-head-unit.exe -c config\default_wide.ini -a 127.0.0.1:5277
+rem Ask ADB to bind a free local port atomically. Only the phone port is fixed.
+"%ADB%" forward --no-rebind tcp:0 tcp:5277 >dhu-port.txt || goto portfailed
+findstr /R /X "[1-9][0-9]*" dhu-port.txt >dhu-number.txt || goto portfailed
+set "DHU_PORT="
+set /p DHU_PORT=<dhu-number.txt
+if not defined DHU_PORT goto portfailed
+if %DHU_PORT% GTR 65535 goto portfailed
+echo Lokalni port DHU %DHU_PORT%. Potvrd pripojeni v Android Auto.
+echo Po testu zavri okno DHU a nech tento skript dokoncit uklid.
+desktop-head-unit.exe -c config\default_wide.ini -a 127.0.0.1:%DHU_PORT%
 set "DHU_RESULT=%ERRORLEVEL%"
-"%ADB%" forward --remove tcp:5277
+"%ADB%" forward --remove tcp:%DHU_PORT% || echo Varovani - nepodarilo se uvolnit port %DHU_PORT%.
 if not "%DHU_RESULT%"=="0" goto failed
 echo Zastav server hlavni jednotky a vypni bezdratove ladeni.
 pause
 exit /b 0
+:portfailed
+echo DHU_PORT - ADB nepridelilo volny port. Zkontroluj spojeni s telefonem a spust znovu volbu W.
+pause
+exit /b 1
 :failed
 echo DHU_CHYBA - zkontroluj internet, jeden sparovany telefon, server Android Auto, port 5277 nebo USB.
 if "%CHECK%"=="0" pause
