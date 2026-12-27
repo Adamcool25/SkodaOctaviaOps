@@ -11,8 +11,49 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: signed-apks
-          ref: d2932a8f898075137ce754c6f92bcdb1029f6068
+          ref: 63e5e1540d4785fc3c0c55fab248f63c96eb2fa8
           persist-credentials: false
+      - name: Verify packaged DHU dynamic forwarding and cleanup
+        shell: pwsh
+        run: |
+          Expand-Archive signed-apks/Cockpit-DHU-Windows.zip 'Test DHU'
+          foreach ($file in 'CTI-ME.txt','Cockpit-DHU.cmd') {
+            if ((Get-Content -Raw "Test DHU/$file").Replace("`r`n","`n") -cne (Get-Content -Raw "scripts/dhu/$file").Replace("`r`n","`n")) { throw "Different $file" }
+          }
+          Set-Location 'Test DHU'
+          $body = (Get-Content -Raw Cockpit-DHU.cmd).Split('rem Ask ADB')[1]
+          "@echo off`r`nset ADB=mock.exe`r`nrem Ask ADB$body".Replace("pause","rem pause") | Set-Content test.cmd -Encoding ascii
+          @'
+          using System;
+          using System.IO;
+          class Mock {
+            static int Main(string[] args) {
+              var line=String.Join(" ",args);
+              File.AppendAllText("calls.txt",line+"\n");
+              if(line=="forward --no-rebind tcp:0 tcp:5277") {
+                Console.WriteLine(Environment.GetEnvironmentVariable("PORT_RESULT"));
+                return 0;
+              }
+              if(line=="forward --remove tcp:49162") return 0;
+              if(line==@"-c config\default_wide.ini -a 127.0.0.1:49162")
+                return int.Parse(Environment.GetEnvironmentVariable("PLAYER_RESULT"));
+              return 1;
+            }
+          }
+          '@ | Set-Content mock.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:mock.exe mock.cs
+          Copy-Item mock.exe desktop-head-unit.exe
+          foreach ($case in @('49162,0,0','49162,1,1','invalid,0,1','70000,0,1')) {
+            $env:PORT_RESULT,$env:PLAYER_RESULT,$expected=$case.Split(',')
+            Clear-Content calls.txt -ErrorAction SilentlyContinue
+            & .\test.cmd
+            if ($LASTEXITCODE -ne [int]$expected) { throw "Bad status for $case" }
+            $lines=@(Get-Content calls.txt)
+            if ($env:PORT_RESULT -eq '49162') {
+              if ($lines.Count -ne 3 -or $lines[1] -notlike '*127.0.0.1:49162' -or $lines[2] -ne 'forward --remove tcp:49162') { throw "Forwarding error $lines" }
+            } elseif ($lines.Count -ne 1) { throw "Invalid port accepted" }
+          }
+          exit 0
       - name: Check APK and official Windows tools without connecting a device
         shell: pwsh
         run: |
