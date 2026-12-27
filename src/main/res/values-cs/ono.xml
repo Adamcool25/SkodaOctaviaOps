@@ -10,4 +10,25 @@
     <string name="ono_km">%.1f km vzdušně</string>
     <string name="ono_navigate">Navigovat</string>
     <string name="ono_nav_error">Navigace není dostupná</string>
+    <string name="ono_route_title">Trasa Mapy.com · %1$s</string>
+    <string name="ono_trip_row">Trasa z Mapy.com</string>
+    <string name="ono_trip_ready">Do cíle %1$d km · pumpy jsou po trase</string>
+    <string name="ono_trip_no_pump">Na zbytku trasy už ONO není</string>
+    <string name="ono_trip_no_key">V telefonu chybí klíč Mapy.com</string>
+    <string name="ono_trip_bad_key">Mapy.com klíč nepřijaly</string>
+    <string name="ono_trip_link">Čekám na internet</string>
+    <string name="ono_trip_failed">Trasu se nepodařilo spočítat, zkusím to znovu</string>
+    <string name="ono_trip_loading">Počítám trasu…</string>
+    <string name="ono_trip_cancel">Zrušit trasu</string>
+    <string name="ono_trip_stored">Cíl z Mapy.com je uložený.</string>
+    <string name="ono_trip_howto">V Mapy.com zvolte Sdílet a vyberte ONO v autě. Auto pak ukáže, za kolik km je po trase další TANK ONO. Poloha a cíl se posílají Mapy.com.</string>
+    <string name="ono_key_hint">Klíč Mapy.com (REST API)</string>
+    <string name="ono_key_stored">Klíč je uložený. Nový ho nahradí.</string>
+    <string name="ono_key_save">Uložit klíč</string>
+    <string name="ono_key_remove">Smazat klíč</string>
+    <string name="ono_key_get">Získat klíč na developer.mapy.com</string>
+    <string name="ono_share_saved">Cíl uložen. Kilometry k pumpám uvidíte v ONO v autě.</string>
+    <string name="ono_share_no_key">Cíl uložen, ale v ONO chybí klíč Mapy.com.</string>
+    <string name="ono_share_offline">Bez internetu. Odkaz si nechám a otevřu ho později.</string>
+    <string name="ono_share_unknown">Z tohoto odkazu neumím přečíst cíl.</string>
 </resources>

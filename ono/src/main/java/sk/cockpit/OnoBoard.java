@@ -68,6 +68,17 @@ final class OnoBoard {
         board=new FuelBoard(prices==null?Collections.emptyMap():prices.stations,product,stars,Collections.emptyMap(),false,false);
     }
 
+    private boolean alongRoute;
+
+    /** Keeps only the pumps ahead on the route, nearest first, with road kilometres. */
+    void alongRoute(Map<String,Double> ahead){
+        alongRoute=true;
+        km.clear();
+        km.putAll(ahead);
+        all.removeIf(s->!ahead.containsKey(s.name));
+        all.sort(Comparator.comparingDouble(this::km));
+    }
+
     double km(Station s){
         Double value=km.get(s.name);
         return value==null?Double.NaN:value;
@@ -76,11 +87,11 @@ final class OnoBoard {
 
     /** A moving car would have to turn around for this pump. */
     boolean behind(Station s){
-        if(here==null || Float.isNaN(here.heading) || km(s)<=NEAR_KM)return false;
+        if(alongRoute || here==null || Float.isNaN(here.heading) || km(s)<=NEAR_KM)return false;
         return angle(bearing(here.lat,here.lon,s.lat,s.lon),here.heading)>100;
     }
     /** Probably out of reach with the fuel the car reports. */
-    boolean far(Station s){return !Double.isNaN(rangeKm) && here!=null && km(s)*ROAD>rangeKm;}
+    boolean far(Station s){return !Double.isNaN(rangeKm) && here!=null && km(s)*(alongRoute?1:ROAD)>rangeKm;}
 
     /** Average speed on the way to a pump and back, for the detour estimate. */
     static final double DETOUR_KMH=50;
@@ -91,7 +102,7 @@ final class OnoBoard {
      * NaN when the car stands or the direction is unknown. A guess: the app does not see the route.
      */
     double detourKm(Station s){
-        if(here==null || Float.isNaN(here.heading))return Double.NaN;
+        if(alongRoute || here==null || Float.isNaN(here.heading))return Double.NaN;
         double d=km(s);
         if(behind(s))return 2*d*ROAD;
         double off=angle(bearing(here.lat,here.lon,s.lat,s.lon),here.heading);

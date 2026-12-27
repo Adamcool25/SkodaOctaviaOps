@@ -128,7 +128,9 @@ final class OnoPages {
         }
         @SuppressWarnings("deprecation")
         @Override public Template onGetTemplate(){
-            OnoBoard board=home.board();
+            // Road kilometres when the pump is on the shared route.
+            OnoBoard listed=home.listed();
+            OnoBoard board=listed.find(station.name)!=null?listed:home.board();
             Pane.Builder pane=new Pane.Builder();
             String price=board.price(station);
             Row.Builder mine=new Row.Builder().setTitle(board.product+" · "+(price==null?strings.getString(R.string.ono_no_price):price+" Kč/l"));

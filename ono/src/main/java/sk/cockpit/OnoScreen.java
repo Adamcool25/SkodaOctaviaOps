@@ -50,6 +50,18 @@ final class OnoScreen extends Screen {
     private OnoCarMap map;
     private final Map<String,Double> drawn=new HashMap<>();
 
+    OnoTrip trip;
+    /** Whether the list shows the pumps along the shared route. */
+    private boolean onRoute;
+    private OnoTrip.State tripState=OnoTrip.State.NONE;
+    /** A new share or key on the phone shows at once on an open car screen. */
+    private final SharedPreferences.OnSharedPreferenceChangeListener tripChanged=(prefs,key)->{
+        if(OnoTrip.DESTINATION.equals(key) || OnoTrip.LINK.equals(key) || OnoTrip.KEY.equals(key)){
+            trip.retry();
+            tripMoved();
+        }
+    };
+
     OnoScreen(CarContext car,Lifecycle visibility){this(car,visibility,true);}
 
     /** load=false keeps the screen from reading files and the network, for tests. */
@@ -58,11 +70,14 @@ final class OnoScreen extends Screen {
         this.load=load;
         strings=Language.context(car);
         locator=new OnoLocator(car,main,this::located);
+        trip=new OnoTrip(car,io,main::post,OnoTrip.NETWORK,this::tripMoved);
+        Library.prefs(car).registerOnSharedPreferenceChangeListener(tripChanged);
         getLifecycle().addObserver(new DefaultLifecycleObserver(){
             @Override public void onCreate(LifecycleOwner owner){if(load)loadData();}
             @Override public void onDestroy(LifecycleOwner owner){
                 locator.stop();
                 OnoScreen.this.car.stop();
+                Library.prefs(getCarContext()).unregisterOnSharedPreferenceChangeListener(tripChanged);
                 if(map!=null)map.use(false);
                 main.removeCallbacksAndMessages(null);
                 io.shutdownNow();
@@ -106,6 +121,7 @@ final class OnoScreen extends Screen {
         reorders=REORDERS;
         resort=true;
         if(!load)return;
+        trip.retry();
         locator.start();
         car.start(getCarContext(),main::post,()->update(true));
         if(stations!=null)refreshPrices(false);
@@ -132,8 +148,16 @@ final class OnoScreen extends Screen {
         });
     }
 
+    private void tripMoved(){
+        if(!load || io.isShutdown())return;
+        resort=true;
+        trip.update(fix);
+        update(true);
+    }
+
     void located(Location next){
         fix=next;
+        if(load && !io.isShutdown())trip.update(next);
         update(false);
     }
 
@@ -164,6 +188,21 @@ final class OnoScreen extends Screen {
         return board;
     }
 
+    /** The pumps ahead on the shared route, or the usual choice when there is none. */
+    OnoBoard listed(){
+        OnoBoard board=board();
+        onRoute=false;
+        if(trip.state()==OnoTrip.State.READY){
+            OnoBoard route=board();
+            route.alongRoute(trip.ahead(route.all));
+            if(!route.all.isEmpty()){
+                onRoute=true;
+                return route;
+            }
+        }
+        return board;
+    }
+
     /**
      * Decides the order of the pump rows. A new order counts against the host's template limit,
      * so it changes freely only after loading, on a new visit or on the driver's refresh, and
@@ -172,10 +211,16 @@ final class OnoScreen extends Screen {
     void update(boolean content){
         if(!ready()){invalidate();return;}
         boolean changed=content;
+        if(trip.state()!=tripState){
+            // Another kind of list: build it anew.
+            tripState=trip.state();
+            resort=true;
+            changed=true;
+        }
         if(fix!=null){
-            OnoBoard board=board();
+            OnoBoard board=listed();
             List<String> best=new ArrayList<>();
-            for(Station s:board.top(limit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6)))best.add(s.name);
+            for(Station s:board.top(rowLimit()))best.add(s.name);
             if(resort || lastLoading || shown.isEmpty()){
                 changed|=!best.equals(shown);
                 shown=best;
@@ -197,7 +242,7 @@ final class OnoScreen extends Screen {
 
     /** Optional: once per drive, a fresh position starts navigation to the best pump by itself. */
     private void autoNavigate(OnoBoard board){
-        if(autoDone || shown.isEmpty() || !OnoLocator.fresh(fix) || fix.getAccuracy()>2000)return;
+        if(autoDone || trip.active() || shown.isEmpty() || !OnoLocator.fresh(fix) || fix.getAccuracy()>2000)return;
         if(!Library.prefs(getCarContext()).getBoolean("onoAutoNav",false))return;
         autoDone=true;
         // Only right after opening; a driver who is already browsing is not interrupted.
@@ -220,7 +265,7 @@ final class OnoScreen extends Screen {
             list.setTitle("TANK ONO").setLoading(true);
         }else{
             lastLoading=false;
-            OnoBoard board=board();
+            OnoBoard board=listed();
             list.setTitle(title(board)).setSingleList(items(board));
             map.show(pins(board),fix==null?null:new double[]{fix.getLatitude(),fix.getLongitude()},
                 fix!=null && fix.hasBearing() && fix.getSpeed()>2?fix.getBearing():Float.NaN);
@@ -254,7 +299,7 @@ final class OnoScreen extends Screen {
 
     private void pinTapped(int index){
         if(!ready())return;
-        List<OnoMapRenderer.Pin> pins=pins(board());
+        List<OnoMapRenderer.Pin> pins=pins(listed());
         if(index>=pins.size())return;
         OnoMapRenderer.Pin pin=pins.get(index);
         for(Station s:stations)if(s.lat==pin.lat && s.lon==pin.lon){
@@ -275,7 +320,7 @@ final class OnoScreen extends Screen {
             return template.setTitle("TANK ONO").setLoading(true).build();
         }
         lastLoading=false;
-        OnoBoard board=board();
+        OnoBoard board=listed();
         return template.setTitle(title(board)).setItemList(items(board)).build();
     }
 
@@ -283,6 +328,8 @@ final class OnoScreen extends Screen {
         // The car header is narrow: a short fuel name keeps the price and comparison visible.
         String text=board.summary(strings).replace(board.product+" "+board.board.common+" Kč/l",
             shortFuel(board.product)+" "+board.board.common);
+        // Mapy.com asks to be named next to its routes.
+        if(onRoute)text=strings.getString(R.string.ono_route_title,text);
         if(Double.isNaN(car.rangeKm))return car.low?text+" · "+strings.getString(R.string.ono_low):text;
         SpannableStringBuilder title=new SpannableStringBuilder(text).append(" · ")
             .append(strings.getString(car.low?R.string.ono_low:R.string.ono_range)).append(" ");
@@ -324,11 +371,54 @@ final class OnoScreen extends Screen {
         drawn.clear();
         for(String name:shown){
             Station s=board.find(name);
+            OnoBoard from=board;
+            // A passed pump of the route keeps its row until the list may change again.
+            if(s==null && onRoute){
+                from=board();
+                s=from.find(name);
+            }
             if(s==null)continue;
-            drawn.put(name,board.km(s));
-            list.addItem(pumpRow(strings,logo(getCarContext()),board,s,()->tap(s)));
+            Station pump=s;
+            drawn.put(name,from.km(pump));
+            list.addItem(pumpRow(strings,logo(getCarContext()),from,pump,()->tap(pump)));
         }
+        if(trip.active())list.addItem(new Row.Builder().setTitle(strings.getString(R.string.ono_trip_row))
+            .addText(tripText()).setBrowsable(true).setOnClickListener(()->push(new TripScreen())).build());
         return list.build();
+    }
+
+    /** One row is kept for the trip itself. */
+    private int rowLimit(){
+        int limit=limit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6);
+        return trip.active()?Math.max(1,limit-1):limit;
+    }
+
+    String tripText(){
+        int text=switch(trip.state()){
+            case NO_KEY -> R.string.ono_trip_no_key;
+            case BAD_KEY -> R.string.ono_trip_bad_key;
+            case LINK_WAITING -> R.string.ono_trip_link;
+            case FAILED -> R.string.ono_trip_failed;
+            case READY -> onRoute?R.string.ono_trip_ready:R.string.ono_trip_no_pump;
+            case WAITING_FOR_POSITION, NONE -> R.string.ono_no_fix;
+            case LOADING -> R.string.ono_trip_loading;
+        };
+        return trip.state()==OnoTrip.State.READY && onRoute?strings.getString(text,Math.round(trip.left())):strings.getString(text);
+    }
+
+    /** What the trip is doing, and the way to drop it. */
+    private final class TripScreen extends Screen {
+        TripScreen(){super(OnoScreen.this.getCarContext());}
+        @SuppressWarnings("deprecation")
+        @Override public Template onGetTemplate(){
+            return new MessageTemplate.Builder(tripText()).setTitle(strings.getString(R.string.ono_trip_row))
+                .setHeaderAction(Action.BACK)
+                .addAction(new Action.Builder().setTitle(strings.getString(R.string.ono_trip_cancel)).setOnClickListener(()->{
+                    OnoTrip.clear(getCarContext());
+                    tripMoved();
+                    getScreenManager().pop();
+                }).build()).build();
+        }
     }
 
     /** A pump with its marker on the map, distance, exceptions and a direct tap action. */
@@ -409,6 +499,7 @@ final class OnoScreen extends Screen {
     void driverRefresh(){
         autoDone=true;
         resort=true;
+        trip.retry();
         locator.refresh();
         if(prices==null || System.currentTimeMillis()-prices.fetched>TimeUnit.MINUTES.toMillis(2))refreshPrices(true);
         update(true);
