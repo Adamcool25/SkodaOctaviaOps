@@ -6,10 +6,10 @@
 
 Osobná skúšobná verzia pre Android 8 a novší, cieľové API 35. Verzia 0.16.0 ešte čaká na test na Galaxy S24 Ultra a v Octavii IV. Bez rootu, úprav auta a OpenAI API. Neoficiálny projekt.
 
-## ONO v autě (Android Auto) · 0.19.2
+## ONO v autě (Android Auto) · 0.20.0
 Aplikácia pre pumpy TANK ONO (balík sk.cockpit.ono, zobrazovaný názov „ONO v autě“) je samostatná vedľa hudby. Verzie 0.17.x až 0.19.0 sú zatiaľ iba lokálne.
 1. Pred cestou otvorte v telefóne **ONO v autě** (žltá ikona s červeným ONO). Hore je dnešná cena vášho paliva, rozdiel proti týždennému priemeru ČR (ČSÚ) a úspora na plnú nádrž. Povoľte presnú polohu a, ak to Android ponúkne, údaje o palive a dojazde z auta. Zvoľte palivo, objem nádrže, čo musí pumpa mať (nafta, Natural 95, 98, LPG, AdBlue, CNG, umyváreň), obľúbené stanice, jazyk a prípadne automatickú navigáciu. Vzhľad sa riadi denným a nočným režimom telefónu.
-2. V Android Auto otvorte **ONO v autě**. Mapa ukazuje vašu polohu a stanice (červené značky, v noci žlté, obľúbené žlté), najlepšia stanica je hore. V nadpise je spoločná cena, rozdiel proti priemeru ČR a pri staršom cenníku „uložená cena z …“. Pri jazde majú prednosť stanice pred vami a pri stanici je „po cestě“ alebo odhad zajížďky v minútach. Ak auto posiela dojazd, stanice mimo dojazdu sú na konci.
+2. V Android Auto otvorte **ONO v autě**. Mapa ukazuje vašu polohu a stanice (logo ONO; obľúbené majú v zozname ★), najlepšia stanica je hore. Ozubené koliesko otvorí nastavenia. V nadpise je spoločná cena, rozdiel proti priemeru ČR a pri staršom cenníku „uložená cena z …“. Pri jazde majú prednosť stanice pred vami a pri stanici je „po cestě“ alebo odhad zajížďky v minútach. Ak auto posiela dojazd, stanice mimo dojazdu sú na konci.
 3. **Klepnutie na stanicu otvorí detail s veľkým tlačidlom Navigovať**, ktoré odovzdá cieľ navigačnej aplikácii vybranej Android Auto (napr. Mapy.com, ak ju v aute používate). Počas jazdy sa poradie nemení, kým sa nezmení najlepšia stanica, a najviac dvakrát za zobrazenie.
 4. Tlačidlá na mape: palivo, ★ Obľúbené a Všetky (A–Z, detail s cenami, porovnaním a úsporou, Navigovať, ★ a Natankované). Natankované pripočíta úsporu jednej plnej nádrže k mesiacu a roku, súčty sú v telefóne. Novšie Android Auto obnoví polohu a ceny potiahnutím zoznamu, staršie tlačidlom Obnoviť.
 5. Bez signálu aplikácia použije posledný uložený cenník a priemer, zoznam staníc je v APK. Bez polohy sa zobrazí riadok Povoliť polohu, obľúbené stanice a zoznam A–Z.

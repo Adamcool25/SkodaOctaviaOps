@@ -76,13 +76,11 @@ final class OnoPages {
             OnoBoard board=home.board();
             ItemList.Builder list=new ItemList.Builder().setNoItemsMessage(strings.getString(R.string.ono_no_stars));
             int max=limit(getCarContext(),ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6);
-            boolean first=true;
-            for(Station s:board.favorites()){
+                        for(Station s:board.favorites()){
                 if(max--<=0)break;
                 if(board.here==null)list.addItem(new Row.Builder().setTitle("★ "+s.name).setBrowsable(true)
                     .setOnClickListener(()->home.detail(s)).build());
-                else list.addItem(OnoScreen.pumpRow(strings,board,s,first,()->home.tap(s)));
-                first=false;
+                else list.addItem(OnoScreen.pumpRow(strings,OnoScreen.logo(getCarContext()),board,s,()->home.tap(s)));
             }
             return new PlaceListMapTemplate.Builder().setHeaderAction(Action.BACK).setTitle(strings.getString(R.string.ono_stars))
                 .setCurrentLocationEnabled(board.here!=null).setItemList(list.build()).build();
