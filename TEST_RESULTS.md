@@ -1,3 +1,37 @@
+# 0.19.1
+
+- JVM lokálne: `gradle testDebugUnitTest lintDebug assembleRelease` úspešné, 145 testov, 0 zlyhaní (nový test: klepnutie na pumpu otvorí detail, navigácia ACTION_NAVIGATE s geo: až po tlačidle Navigovať, bez cielenia na konkrétnu aplikáciu). Lint 0 chýb (ONO 8, hudba 24 upozornení).
+- ONO-v-aute-0.19.1.apk 4 312 465 bajtov, SHA-256 `4a5e04bc7cebffb3d9baec4bc520158cfe0e2d09d4f89f0a2694177c6ef9c60e`, rovnaký certifikát. `adb install -r` na S24 Ultra prešlo, hash nainštalovaného base.apk zhodný.
+- Mapy.com 26.12.0 v telefóne deklaruje CarAppService kategórie NAVIGATION a prijíma androidx.car.app.action.NAVIGATE so schémou geo (dumpsys package). V telefóne sú aj Google Mapy a Waze. Ktorú navigáciu Android Auto otvorí, zatiaľ neoverené v DHU 0.19.1 (server hlavnej jednotky nebežal). V teste 16. 12. (0.16.0) DHU odovzdalo cieľ do Mapy.com.
+
+# 0.19.0
+
+- JVM lokálne na Windows (JDK 21, Gradle 8.11.1, SDK 35): `gradle testDebugUnitTest lintDebug assembleRelease` úspešné. 144 testov prešlo, 0 zlyhaní, 0 vynechaných: 117 v hudobnom module (OnoScreenTest upravený na nový názov), 14 OnoDriverTest a 13 nových OnoFeaturesTest. Nové testy overili názov „ONO v autě“ bez slova Škoda, farby TANK ONO a ikonu, farbu značiek na mape, filter podľa paliva z cenníka („---“), CNG a umyváreň z OpenStreetMap, hlásenie pri prázdnom filtri, offline cenník starý 10 dní s časom v nadpise a bez nekonečného načítania, spracovanie CSV ČSÚ (najnovší týždeň, nemiešanie týždňov, chybný súbor, offline záloha), porovnanie v nadpise a detaile, odhad zachádzky, úsporu na nádrž, Natankované v aute aj vrátenie, štatistiku iba so súhlasom a export CSV, obrazovku telefónu cez deň a v noci (snímky docs/demo/ono-phone-*.png). Lint bez chýb: ONO 8, hudba 24 upozornení (staré typy).
+- Zdroj priemeru overený 17. 12. 2026: https://data.csu.gov.cz/opendata/sady/CENPHMT/distribuce/csv, týždeň 2026-W50: Natural 95 37,59, nafta 41,78, LPG 25,32 Kč/l. Cenník tank-ono.cz platný od 16. 12. 2026: Natural 95 35,90, nafta 37,50 Kč/l.
+- Podpísané rovnakým kľúčom ako 0.18.0 (cert SHA-256 8d150072…1762), zipalign a apksigner verify v poriadku: ONO-v-aute-0.19.0.apk 4 312 465 bajtov, SHA-256 `5eab8292520c478407da4ec84329a2d17be3156c11b5959513fee8136c07fcee`. Hudobné APK sa nemenilo (0.18.0).
+- Hardvér: `adb install -r` na Galaxy S24 Ultra cez Wi-Fi prešlo, versionName 0.19.0, hash nainštalovaného base.apk zhodný. Telefón bol zamknutý, obrazovka v telefóne overená len snímkami z Robolectric.
+- DHU a Octavia: zatiaľ neoverené (server hlavnej jednotky na telefóne nebežal).
+- `node scripts/site/decisions.cjs`: nespustené, chýba GitHub CLI. Funkcie vybral majiteľ priamo v chate 17. 12. 2026.
+# 0.18.0
+
+- JVM lokálne na Windows (JDK 21, Gradle 8.11.1, SDK 35): `gradle testDebugUnitTest lintDebug assembleRelease` úspešné. 131 testov prešlo, 0 zlyhaní, 0 vynechaných: 117 v hudobnom module a 14 v novom OnoDriverTest (Robolectric API 35, čeština, androidx.car.app app-testing 1.8.0). OnoDriverTest overil vytvorenie relácie, najbližšiu stanicu pri státí, prednosť staníc pred autom pri jazde, presun staníc mimo dojazdu, abecedné poradie bez polohy, spoločnú cenu a farebné výnimky vrátane uloženej ceny, zápis vzdialeností, výber paliva podľa auta, spustenie navigácie ACTION_NAVIGATE jedným klepnutím, stabilné poradie počas jazdy, prístup ku všetkým staniciam bez polohy, dojazd a Málo paliva v nadpise, výber paliva v aute a detail s navigáciou a hviezdičkou. Lint bez chýb, ONO 10 a hudba 24 upozornení, všetky typov z predchádzajúcich verzií.
+- Podpísané rovnakým kľúčom ako 0.17.x, zipalign overený: Cockpit-0.18.0.apk 4 164 370 bajtov, SHA-256 `37c98fd210ec944c792471b38ad6db116774a813618422df6d6f406efd3e843b`. Cockpit-ONO-0.18.0.apk 4 275 311 bajtov, SHA-256 `63fcb63e61cc5e9393e06e3722efdc4c715bf10636889fccbaec8a5ee14f3d61`.
+- Hardvér: aktualizácia oboch aplikácií cez `adb install -r` na Galaxy S24 Ultra prešla. Cockpit ONO má povolenú polohu a šablóny mapy, oprávnenie údajov o palive auta ešte nie je udelené.
+- DHU: neoverené. Server hlavnej jednotky na telefóne nebol spustený (port 5277 odmietol spojenie), Android Auto sa do DHU nepremietlo. Octavia: neoverené.
+- Web: `python3 scripts/site/build.py` a `--check` úspešné (na Windows s PYTHONUTF8=1), `node scripts/site/decisions.test.cjs` úspešné. `node scripts/site/decisions.cjs` sa nespustil, na PC chýba GitHub CLI. Práca je priame zadanie majiteľa, nie nový návrh.
+
+# 0.17.1
+
+- Lokálne na Windows: `gradle testDebugUnitTest lintDebug assembleRelease` úspešné pre oba balíky. 120 testov prešlo, 0 zlyhaní, 0 vynechaných. Nové testy: Obľúbené ako druhá položka koreňa katalógu, skladba so značkami `<unknown>` bez interpreta a albumu aj so skupinou „Neuvedené“, hlasové vyhľadanie albumu a interpreta, prázdny dopyt obnoví poslednú skladbu a pozíciu, prvá obrazovka ONO s obľúbenou stanicou a potom najbližšími bez opakovania.
+- Podpísané novým kľúčom: Cockpit-0.17.1.apk 4 168 466 bajtov, SHA-256 `26e9bd54c93fd8bb94aff6735fc525e509af0f66803e52a474330f06a36500b8`. Cockpit-ONO-0.17.1.apk 4 168 522 bajtov, SHA-256 `e824a97aaf06ab878583875d43df8cc65e71fc7d1795b1645ca196b12c003e16`. Aktualizácia cez `adb install -r` z 0.17.0 na Galaxy S24 Ultra prešla bez straty údajov.
+- DHU: po opätovnom pripojení Android Auto samo pokračovalo v hudbe Škoda AI Cockpit na uloženej pozícii (Android Auto 18.1; voľba „Pokračovať po návrate projekcie“ bola vypnutá, obnovu spustil hostiteľ). Hlasový príkaz vložený ako zvuk do mikrofónu DHU sa nerozpoznal, hlas ostáva overiť v aute. Potom sa bezdrôtové ADB odpojilo, záložka Obľúbené a nová obrazovka ONO v DHU zatiaľ nie sú vizuálne overené.
+
+# 0.17.0
+
+- Lokálne na Windows (JDK 21, Gradle 8.11.1, SDK 35): `gradle testDebugUnitTest lintDebug assembleRelease` úspešné pre oba balíky. 118 testov prešlo, 0 zlyhaní, 0 vynechaných. Test twoSeparatePackages overil, že hudobný balík nemá CarAppService, MediaBrowserService patrí službe Music a manifest Cockpit ONO má jedinú exportovanú službu OnoService s kategóriou POI a balík sk.cockpit.ono. Lint bez chýb.
+- APK podpísané novým kľúčom (CN=Skoda AI Cockpit, SHA-256 certifikátu `8d150072ab38eb35415331c5c21f39cd7a706945db2dcee5bedf8ee99f3c1762`): Cockpit-0.17.0.apk 4 168 466 bajtov, Cockpit-ONO-0.17.0.apk s priečinkom assets.
+- DHU 2.1 na Windows s Galaxy S24 Ultra (Android Auto 18.1) po odinštalovaní 0.16.0 a inštalácii 0.17.0: Android Auto eviduje Škoda AI Cockpit ako MEDIA (Music) a Cockpit ONO ako samostatnú aplikáciu. Katalóg hudby, prehrávač s obalom, ovládanie a karta médií vedľa mapy fungovali. Cockpit ONO zobrazil Nafta 37,50 Kč/l a stanice podľa vzdialenosti (najbližšia ČS Sukorady u Mladé Boleslavi 9,6 km vzdušne). Test DHU, nie Octavia.
+- Overený a zamietnutý návrh jednej aplikácie (CarAppService kategórie MEDIA, Car App Library 1.8.0 aj 1.9.0-alpha04, MediaPlaybackTemplate, zapnuté Enable CAL Beta Features): domovská obrazovka s hudbou a staniciami fungovala, obrazovka Práve hrá aj karta médií sa v DHU nenačítali.
 # 0.16.0
 
 - Majiteľ potvrdil inštaláciu a predložil snímky živého DHU na Windows s prehrávačom a katalógom MBS popri mape. Ide o skoršiu verziu bez potvrdeného čísla. Viditeľnosť novej služby Cockpit ONO a odovzdanie cieľa do navigácie treba overiť v DHU aj v Octavii.

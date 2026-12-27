@@ -59,7 +59,7 @@ for status,title,body,*action in data['tasks']:
     line=f'**{title}** · {status}\n\n{body}'
     if action: line+=f' [{action[1]}]({raw}{action[0]})'
     rows.append(line)
-rows.extend([f'Verze {data["tested"]} prošla {data["tests"]} místními testy a instalací na emulátorech Androidu 8, 13 a 15.',
+rows.extend([f'Verze {data["tested"]} prošla {data["tests"]} místními testy. Zkoušky na telefonu, v DHU a v autě jsou ve výsledcích testů.',
              '## Historie verzí'])
 for i,(v,day,name,*notes) in enumerate(data['releases']):
     rows.extend(['<details'+(' open' if not i else '')+f'><summary><b>{v} · {name}</b>  —  {stamp(day)}</summary>',

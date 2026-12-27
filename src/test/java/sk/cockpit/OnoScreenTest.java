@@ -2,84 +2,41 @@ package sk.cockpit;
 
 import android.content.Context;
 import android.content.Intent;
-import android.location.Location;
 import androidx.car.app.CarAppService;
-import androidx.car.app.CarContext;
-import androidx.car.app.model.*;
-import org.json.JSONObject;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.robolectric.*;
 import org.robolectric.annotation.Config;
-import java.io.IOException;
-import java.util.*;
+import org.w3c.dom.Element;
 import static org.junit.Assert.*;
 
+/** The music package keeps no car app; Cockpit ONO lives in its own package (tests in ono/src/test). */
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk=35,qualifiers="cs")
+@Config(sdk=35)
 public class OnoScreenTest {
-    private Context c;
-    private List<Station> points;
-    @Before public void setup() throws Exception {
-        c=RuntimeEnvironment.getApplication();
-        points=Station.bundled(c,0,0).stations.subList(0,5);
-    }
-    @Test public void twoSeparateServices(){
+    @Test public void twoSeparatePackages() throws Exception {
+        // Android Auto shows one entry per package, so a car app here would hide the music entry.
+        Context c=RuntimeEnvironment.getApplication();
         var pm=c.getPackageManager();
-        var poi=pm.resolveService(new Intent("androidx.car.app.CarAppService")
-            .addCategory(CarAppService.CATEGORY_POI_APP).setPackage(c.getPackageName()),0);
-        assertEquals(OnoService.class.getName(),poi.serviceInfo.name);
-        assertTrue(poi.serviceInfo.exported);
-        assertEquals("Cockpit ONO",poi.serviceInfo.loadLabel(pm).toString());
+        assertTrue(pm.queryIntentServices(new Intent("androidx.car.app.CarAppService").setPackage(c.getPackageName()),0).isEmpty());
         assertEquals(Music.class.getName(),pm.resolveService(new Intent("android.media.browse.MediaBrowserService")
             .setPackage(c.getPackageName()),0).serviceInfo.name);
-        var controller=Robolectric.buildService(OnoService.class).create();
-        try{
-            assertNotNull(controller.get().createHostValidator());
-            assertNotNull(controller.get().onCreateSession());
-        }finally{controller.destroy();}
-    }
-    @Test public void closestAndFavoriteUseDifferentOrder(){
-        Station near=points.get(3),star=points.get(0);
-        Location location=new Location("test");
-        location.setLatitude(near.lat);
-        location.setLongitude(near.lon);
-        var board=new OnoScreen.Board(c,points,location,"Nafta",Set.of(star.name),null);
-        var list=board.list(false,2,s->{}).getSingleList().getItems();
-        assertEquals(2,list.size());
-        var first=(Row)list.get(0);
-        assertEquals(near.name,first.getTitle().toString());
-        assertTrue(first.getTexts().get(0).toString().contains("km"));
-        var favorites=board.list(true,5,s->{}).getSingleList().getItems();
-        assertEquals(1,favorites.size());
-        assertEquals(star.name,((Row)favorites.get(0)).getTitle().toString());
-    }
-    @Test public void offlineNoLocationStillNavigable(){
-        var board=new OnoScreen.Board(c,points,null,"Nafta",Set.of(),null);
-        var rows=board.list(false,5,s->{}).getSingleList().getItems();
-        for(Item item:rows)assertFalse(((Row)item).getTexts().get(0).toString().contains("km"));
-        Station s=board.all.get(0);
-        assertEquals(1,board.detail(s,()->{}).getPane().getActions().size());
-        Intent nav=OnoScreen.navigate(s);
-        assertEquals(CarContext.ACTION_NAVIGATE,nav.getAction());
-        assertEquals("geo:"+s.coordinates(),nav.getDataString());
-        assertNull(nav.getComponent());
-    }
-    @Test public void staleCommonPriceWithExceptionAndMissingFuel() throws Exception {
-        JSONObject data=new JSONObject();
-        for(int i=0;i<4;i++)data.put(points.get(i).name,new JSONObject().put("Nafta",i==3?"36,90":"35,50"));
-        c.getSharedPreferences("fuel-prices",0).edit().putString("stations",data.toString()).putLong("time",1000).commit();
-        FuelPrices saved=FuelPrices.load(c,2000,url->{throw new IOException();});
-        var board=new OnoScreen.Board(c,points,null,"Nafta",Set.of(),saved);
-        assertTrue(board.summary().contains("35,50"));
-        assertTrue(board.summary().contains("uložená"));
-        var rows=board.list(false,5,s->{}).getSingleList().getItems();
-        for(Item item:rows){
-            var row=(Row)item;
-            if(row.getTitle().toString().equals(points.get(3).name))assertTrue(row.getTexts().toString().contains("36,90"));
-            else if(row.getTitle().toString().equals(points.get(4).name))assertTrue(row.getTexts().toString().contains("nezjištěna"));
-            else assertTrue(row.getTexts().isEmpty());
-        }
-        assertFalse(board.detail(points.get(4),()->{}).getPane().getRows().get(0).getTitle().toString().contains("35,50"));
+        var ono=javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(new java.io.File("ono/src/main/AndroidManifest.xml"));
+        var services=ono.getElementsByTagName("service");
+        assertEquals(1,services.getLength());
+        var service=(Element)services.item(0);
+        assertEquals(".OnoService",service.getAttribute("android:name"));
+        assertEquals("true",service.getAttribute("android:exported"));
+        assertEquals(CarAppService.CATEGORY_POI_APP,((Element)service.getElementsByTagName("category").item(0)).getAttribute("android:name"));
+        // 0.19.0: the visible name "ONO v autě" comes from a string; the package id stays for updates.
+        assertEquals("@string/ono_app_name",((Element)ono.getElementsByTagName("application").item(0)).getAttribute("android:label"));
+        var permissions=new java.util.HashSet<String>();
+        var uses=ono.getElementsByTagName("uses-permission");
+        for(int i=0;i<uses.getLength();i++)permissions.add(((Element)uses.item(i)).getAttribute("android:name"));
+        assertTrue("The host draws the map only with this permission",permissions.contains("androidx.car.app.MAP_TEMPLATES"));
+        assertTrue(permissions.contains("android.permission.ACCESS_FINE_LOCATION"));
+        var gradle=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("ono/build.gradle")));
+        assertTrue(gradle.contains("applicationId \"sk.cockpit.ono\""));
     }
 }

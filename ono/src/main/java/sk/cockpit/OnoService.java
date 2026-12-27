@@ -14,8 +14,9 @@ public final class OnoService extends CarAppService {
 
     @Override public Session onCreateSession(){
         return new Session(){
+            // The session is visible while Cockpit ONO is on the car screen; the position follows that.
             @Override public Screen onCreateScreen(Intent intent){
-                return new OnoScreen(getCarContext());
+                return new OnoScreen(getCarContext(),getLifecycle());
             }
         };
     }

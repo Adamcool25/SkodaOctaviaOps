@@ -1,0 +1,5 @@
+<!-- Flat icon for the phone header and the car: red ONO on a yellow rounded square. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="108" android:viewportHeight="108">
+ <path android:fillColor="#F7D600" android:pathData="M24,0H84A24,24 0 0 1 108,24V84A24,24 0 0 1 84,108H24A24,24 0 0 1 0,84V24A24,24 0 0 1 24,0Z"/>
+ <path android:fillColor="#AD2931" android:fillType="evenOdd" android:pathData="M33,41a9,9 0 0 1 9,9v8a9,9 0 0 1 -9,9a9,9 0 0 1 -9,-9v-8a9,9 0 0 1 9,-9z M33,46a4,4 0 0 0 -4,4v8a4,4 0 0 0 4,4a4,4 0 0 0 4,-4v-8a4,4 0 0 0 -4,-4z M46,67V41H51L57,55V41H62V67H57L51,53V67Z M75,41a9,9 0 0 1 9,9v8a9,9 0 0 1 -9,9a9,9 0 0 1 -9,-9v-8a9,9 0 0 1 9,-9z M75,46a4,4 0 0 0 -4,4v8a4,4 0 0 0 4,4a4,4 0 0 0 4,-4v-8a4,4 0 0 0 -4,-4z"/>
+</vector>

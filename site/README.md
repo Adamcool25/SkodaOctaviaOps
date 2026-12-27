@@ -1,10 +1,10 @@
-# Škoda AI Cockpit · 0.16.0
+# Škoda AI Cockpit · 0.19.1
 
-Cockpit ONO pro Android Auto
+Nejdřív detail, pak Navigovat
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.16.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.19.1.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
@@ -12,22 +12,22 @@ Cockpit ONO pro Android Auto
 
 ### 1.0.0 · Ověření v Octavii IV (Čeká na test)
 
-Hudba v Octavii hrála. Další zkoušky proběhnou se zaparkovaným autem.
+Hlavní je teď aplikace ONO v autě. Hudební přehrávač se dál nerozvíjí, v Octavii už hrál.
 
-- Prověřit ovládání z volantu a hlasitost při přerušení.
-- Změřit výdrž a ověřit návrat k hudbě po odpojení.
+- V zaparkovaném autě ověřit mapu s pumpami a navigaci na jedno klepnutí.
+- Zjistit, jestli Octavia posílá do Android Auto palivo a dojezd.
 
 Výsledky z emulátoru doplnit měřením na skutečném zařízení.
 
-Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Hudba v autě hrála. Zbývá ověřit ovládání z volantu, návrat hudby po připojení a výdrž baterie. Pořadí i obsah verzí se mohou změnit.
+Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octavii IV. Pořadí i obsah verzí se mohou změnit.
 
 ## Na čem pracuji
 
-Stav k 16. 12. 2026
+Stav k 17. 12. 2026
 
-**Cockpit ONO v Android Auto** · Čeká na test
+**ONO v autě 0.19.1** · Čeká na test
 
-V DHU na Windows už funguje hudební katalog vedle mapy. Teď v nabídce aplikací zkontroluj samostatnou položku Cockpit ONO a předání cíle do navigace.
+Klepnutí na pumpu nejdřív ukáže detail s tlačítkem Navigovat. Nový název a žluto-červený vzhled TANK ONO, filtr podle paliva, ceník i bez signálu, srovnání s průměrem ČR od ČSÚ, odhad zajížďky, úspora na nádrž a místní statistika navigací. 144 testů prošlo a aplikace je v telefonu. Čeká se na zkoušku v DHU a v Octavii. Průměr cen v okolí zatím chybí, protože neexistuje legální otevřený zdroj cen jednotlivých pump.
 
 **Průvodce pro Windows** · Čeká na test
 
@@ -61,11 +61,56 @@ Na webu najdeš plán dalších verzí, historii změn, aktuální úkoly a post
 
 Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha.
 
-Verze 0.16.0 prošla 118 místními testy a instalací na emulátorech Androidu 8, 13 a 15.
+Verze 0.19.1 prošla 145 místními testy. Zkoušky na telefonu, v DHU a v autě jsou ve výsledcích testů.
 
 ## Historie verzí
 
-<details open><summary><b>0.16.0 · Cockpit ONO pro Android Auto</b>  —  16. 12. 2026</summary>
+<details open><summary><b>0.19.1 · Nejdřív detail, pak Navigovat</b>  —  19. 12. 2026</summary>
+
+- Klepnutí na pumpu v Android Auto otevře detail s cenou, srovnáním s průměrem ČR, vzdáleností a zajížďkou. Navigace se spustí až velkým tlačítkem Navigovat.
+- Navigaci otevře Android Auto v aplikaci, kterou v autě používáš, například Mapy.com. Aplikace ONO si konkrétní navigaci vybrat nemůže. Zatím ověřeno testy, ne v DHU ani v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.19.1.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.19.1.zip)
+
+</details>
+
+<details><summary><b>0.19.0 · ONO v autě</b>  —  17. 12. 2026</summary>
+
+- Aplikace pro pumpy se teď jmenuje ONO v autě a má barvy TANK ONO. U ceny vidíš, o kolik je levnější než týdenní průměr ČR od ČSÚ, a kolik ušetříš na plné nádrži.
+- V telefonu vybereš, co musí pumpa mít (nafta, Natural 95, 98, LPG, AdBlue, CNG, myčka). Ceník funguje i bez signálu s časem poslední aktualizace. Za jízdy uvidíš odhad zajížďky v minutách. Klepnutí Natankováno sčítá úsporu za měsíc a rok. Statistika navigací zůstává jen v telefonu. Zatím ověřeno testy, ne v DHU ani v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.19.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.19.0.zip)
+
+</details>
+
+<details><summary><b>0.18.0 · Pumpa na jedno klepnutí</b>  —  17. 12. 2026</summary>
+
+- Cockpit ONO v Android Auto ukáže mapu s tvou polohou a pumpami TANK ONO. Nejlepší pumpa je nahoře a jedno klepnutí spustí navigaci v aplikaci, kterou vybere Android Auto.
+- Při jízdě mají přednost pumpy před tebou a seznam se zbytečně nepřeskládá. Pokud auto posílá dojezd, uvidíš ho v nadpisu a pumpy mimo dosah půjdou na konec. V autě změníš palivo, otevřeš oblíbené i všechny pumpy. Zatím ověřeno testy, ne v DHU ani v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.18.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.18.0.zip)
+
+</details>
+
+<details><summary><b>0.17.1 · Oblíbené na první pohled</b>  —  17. 12. 2026</summary>
+
+- V katalogu Android Auto je hned za Skladbami záložka Oblíbené. Cockpit ONO ukáže nahoře oblíbené pumpy a pod nimi nejbližší.
+- Skladby bez interpreta už neukazují „<unknown>“. Hlasem můžeš pustit celé album nebo interpreta. Zatím ověřeno testy a částečně v DHU, ne v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.17.1.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.17.1.zip)
+
+</details>
+
+<details><summary><b>0.17.0 · Hudba a Cockpit ONO zvlášť</b>  —  17. 12. 2026</summary>
+
+- V Android Auto najdeš dvě položky: Škoda AI Cockpit pro hudbu a Cockpit ONO pro stanice. Karta hudby vedle mapy opět funguje.
+- Verze má nový podpis. Před instalací odinstaluj starší Cockpit, nastavení se smaže. V telefonu přibude ikona Cockpit ONO pro palivo, oblíbené stanice a polohu. Zatím ověřeno v DHU, ne v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.17.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.17.0.zip)
+
+</details>
+
+<details><summary><b>0.16.0 · Cockpit ONO pro Android Auto</b>  —  16. 12. 2026</summary>
 
 - V nabídce aplikací Android Auto hledej Cockpit ONO. Vyber stanici a klepni na Navigovat. Palivo a oblíbené stanice nastav předem na telefonu.
 - Bez polohy se stanice řadí abecedně. Uložené ceny jsou označené. Android Auto může službu z APK mimo Google Play skrýt. Zobrazení ONO v DHU a autě čeká na ověření.

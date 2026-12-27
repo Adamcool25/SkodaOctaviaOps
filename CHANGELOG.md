@@ -1,3 +1,20 @@
+# 0.19.2
+Jasnejší text úspory v detaile pumpy („na 45 l ušetříte 58 Kč“, pri drahšej pumpe „připlatíte“). Palivo a objem nádrže sú spolu v časti „Moje auto“ v telefóne.
+
+# 0.19.1
+Klepnutie na pumpu v zozname v Android Auto (najbližšie, obľúbené aj všetky) už nespúšťa navigáciu hneď. Najprv sa otvorí detail s cenou, porovnaním s priemerom ČR, vzdialenosťou, zachádzkou a veľkým tlačidlom Navigovať, ktoré odovzdá pumpu navigácii vybranej Android Auto (napr. Mapy.com). V telefóne je krátke vysvetlenie, ako zvoliť Mapy.com.
+
+# 0.19.0
+Aplikácia ONO sa volá „ONO v autě“ (telefón aj Android Auto) a má novú ikonu: červený textový znak ONO na žltej. Telefón používa farby TANK ONO (žltá, tmavočervená, biela, grafit), veľkú kondenzovanú cenu a čitateľný nočný režim podľa systému. Na mape v aute sú značky púmp v červenej (cez deň) a žltej (v noci). V telefóne vyberiete, čo musí pumpa mať (nafta, Natural 95, 98, LPG, AdBlue, CNG, umyváreň) a auto ukáže len tie pumpy. Posledný cenník ostáva v telefóne bez časového limitu, pri starších cenách sa ukáže čas načítania. Cena sa porovná s týždenným priemerom ČR od ČSÚ, detail pumpy ukáže úsporu na plnú nádrž a tlačidlo Natankované sčíta úsporu za mesiac a rok. Za jazdy pumpy ukazujú odhad zachádzky v minútach podľa smeru jazdy. Voliteľná štatistika navigácií je len v telefóne s exportom do súboru. Balík sk.cockpit.ono a podpis ostali, aktualizácia nevyžaduje preinštalovanie. Hudobná aplikácia sa nemení.
+# 0.18.0
+Cockpit ONO je prerobený pre vodiča. Prvá obrazovka v Android Auto ukazuje mapu hostiteľa s vašou polohou, značkami staníc a najlepšou stanicou navrchu. Jedno klepnutie na stanicu spustí navigáciu v navigačnej aplikácii Android Auto. Poloha sa sleduje priebežne, pri jazde majú prednosť stanice pred vami a zoznam sa počas jazdy zbytočne nepreskladá. Ak auto posiela údaje o palive, v nadpise je dojazd alebo upozornenie Málo paliva, stanice mimo dojazdu idú na koniec a palivo sa môže zvoliť podľa auta. V aute pribudli tlačidlá na zmenu paliva, obľúbené stanice a zoznam A–Z s detailom. Voliteľná automatická navigácia na najlepšiu stanicu sa zapína v telefóne. Aplikácia ONO má vlastnú obrazovku nastavení v telefóne a používa Car App Library 1.8.0. Hudobná aplikácia sa funkčne nemení.
+
+# 0.17.1
+V katalógu Android Auto sú hneď za Skladbami Obľúbené. Cockpit ONO ukazuje na prvej obrazovke obľúbené stanice a pod nimi najbližšie, bez ďalšieho klepnutia. Skladby bez značky interpreta alebo albumu už nezobrazujú „<unknown>“. Hlasový príkaz s názvom albumu alebo interpreta prehrá celý album alebo interpreta, príkaz bez názvu pokračuje v poslednej skladbe.
+
+# 0.17.0
+Cockpit ONO je samostatná aplikácia vedľa hudby. Verzia 0.16.0 mala službu ONO v hudobnom balíku a Android Auto preto skrylo hudobnú položku Škoda AI Cockpit. Teraz Android Auto zobrazí obe položky a karta hudby vedľa mapy opäť funguje. Telefón dostane druhú ikonu Cockpit ONO na výber paliva, obľúbených staníc a povolenie polohy. Verzia je podpísaná novým kľúčom, preto pred inštaláciou odinštalujte starší Cockpit.
+
 # 0.16.0
 Cockpit ONO je samostatná služba pre body záujmu v Android Auto. Používa vybrané palivo a obľúbené stanice z telefónu. Zobrazí spoločnú cenu, výnimky a vzdialenosť vzdušnou čiarou. Bez polohy zoradí stanice podľa názvu. Detail odovzdá súradnice navigácii. Dostupnosť služby závisí od hostiteľa a zdroja inštalácie.
 

@@ -1,0 +1,9 @@
+<resources>
+    <style name="OnoTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/ono_yellow</item>
+        <item name="android:colorAccent">@color/ono_yellow</item>
+        <item name="android:statusBarColor">@color/ono_graphite</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/ono_graphite</item>
+    </style>
+</resources>

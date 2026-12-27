@@ -114,7 +114,7 @@ public final class Dashboard extends ComponentActivity {
         String[] names=new String[count],ids=new String[count];
         for(int i=0;i<count;i++){
             MediaItem item=player.getMediaItemAt(i);
-            names[i]=item.mediaMetadata.title+" · "+item.mediaMetadata.artist;
+            names[i]=Library.label(item.mediaMetadata," · ");
             ids[i]=item.mediaId;
         }
         MediaItem current=player.getCurrentMediaItem();
@@ -314,7 +314,7 @@ public final class Dashboard extends ComponentActivity {
         if(!ui.quiet()) badge+="   /   "+(player.getCurrentMediaItemIndex()+1)+" · "+player.getMediaItemCount();
         ui.caption.setText(badge);
         ui.title.setText(t.mediaMetadata.title);
-        ui.detail.setText(getString(R.string.byline,t.mediaMetadata.artist,t.mediaMetadata.albumTitle));
+        ui.detail.setText(Library.byline(this,t.mediaMetadata));
         if(!ui.quiet()){
             int next=player.getNextMediaItemIndex();
             ui.nextUp.setText(next>=0?getString(R.string.next_up,player.getMediaItemAt(next).mediaMetadata.title):getString(R.string.queue_title));
@@ -344,7 +344,7 @@ public final class Dashboard extends ComponentActivity {
         String[] names=new String[list.size()];
         for(int i=0;i<names.length;i++){
             MediaMetadata m=list.get(i).mediaMetadata;
-            names[i]=m.title+(Boolean.TRUE.equals(m.isPlayable)?" • "+m.artist:"");
+            names[i]=Boolean.TRUE.equals(m.isPlayable)?Library.label(m," • "):String.valueOf(m.title);
         }
         dialog().setTitle(getString(R.string.catalog)).setItems(names,(d,i)->{
             MediaItem item=list.get(i);
@@ -358,11 +358,11 @@ public final class Dashboard extends ComponentActivity {
     }
     private void search(String q,boolean direct){
         List<MediaItem> matches=new ArrayList<>();
-        for(MediaItem t:tracks) if(Rules.clean(t.mediaMetadata.title+" "+t.mediaMetadata.artist).contains(Rules.clean(q))) matches.add(t);
+        for(MediaItem t:tracks) if(Rules.clean(t.mediaMetadata.title+" "+Library.artist(t.mediaMetadata)).contains(Rules.clean(q))) matches.add(t);
         if(matches.isEmpty()){ notice(getString(R.string.no_match)); return; }
         if(direct){ play(matches.get(0),"all"); return; }
         String[] names=new String[matches.size()];
-        for(int i=0;i<names.length;i++) names[i]=matches.get(i).mediaMetadata.title+" • "+matches.get(i).mediaMetadata.artist;
+        for(int i=0;i<names.length;i++) names[i]=Library.label(matches.get(i).mediaMetadata," • ");
         dialog().setItems(names,(d,i)->play(matches.get(i),"all")).show();
     }
     private void lists(){
@@ -407,7 +407,7 @@ public final class Dashboard extends ComponentActivity {
         List<String> ids=PlaylistStore.ids(this,key,tracks);
         if(ids.isEmpty()){ notice(getString(R.string.no_match)); return; }
         Map<String,String> titles=new HashMap<>();
-        for(MediaItem t:tracks) titles.put(t.mediaId,t.mediaMetadata.title+" · "+t.mediaMetadata.artist);
+        for(MediaItem t:tracks) titles.put(t.mediaId,Library.label(t.mediaMetadata," · "));
         String[] labels=new String[ids.size()];
         for(int i=0;i<ids.size();i++) labels[i]=(i+1)+". "+titles.getOrDefault(ids.get(i),getString(R.string.offline_track));
         dialog().setTitle(R.string.order).setItems(labels,(d,from)->

@@ -109,7 +109,7 @@ function render(data){
  el('milestone').innerHTML='<strong>Cíl pro 1.0</strong> · '+esc(data.milestone)+' Pořadí i obsah verzí se mohou změnit.';
  el('hero').innerHTML='<div class="meta"><span class="label">Nejnovější verze</span> · <time>'+date(d)+'</time></div><h1>Cockpit <span>'+esc(v)+'</span></h1><p>'+esc(title)+'</p><div class="row"><a class="button" href="'+link(v)+'">'+download+' Stáhnout APK</a><small>Android 8+</small></div>';
  el('tasks').innerHTML=data.tasks.map(([status,name,info,file,cta])=>'<article class="task"><span class="status '+(status==='Hotovo'?'done':status==='Pracuji na tom'?'progress':'')+'">'+esc(status)+'</span><h3>'+esc(name)+'</h3><p>'+esc(info)+'</p>'+(file?'<a href="'+raw+encodeURIComponent(file)+'">'+esc(cta)+arrow+'</a>':'')+'</article>').join('');
- el('checks').innerHTML='<h3>'+icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7')+esc(data.tests)+' úspěšných testů</h3><p>Verze '+esc(data.tested)+' prošla místními testy i instalací na emulátorech Androidu 8, 13 a 15.</p><a href="'+repo+'/blob/main/TEST_RESULTS.md">Výsledky testů'+arrow+'</a>';
+ el('checks').innerHTML='<h3>'+icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7')+esc(data.tests)+' úspěšných testů</h3><p>Verze '+esc(data.tested)+' prošla místními testy. Zkoušky na telefonu, v DHU a v autě jsou ve výsledcích testů.</p><a href="'+repo+'/blob/main/TEST_RESULTS.md">Výsledky testů'+arrow+'</a>';
  const filter=el('filter'), series=v=>v.split('.').slice(0,2).join('.');
  filter.replaceChildren(new Option('Všechny',''));
  for(const group of new Set(data.releases.map(r=>series(r[0]))))filter.add(new Option('Řada '+group,group));

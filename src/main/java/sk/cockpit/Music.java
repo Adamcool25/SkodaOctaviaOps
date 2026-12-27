@@ -198,6 +198,17 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
     }
     private MediaItemsWithStartPosition queue(String id,String query,long position){
         List<MediaItem> all=Library.scan(this);
+        if(query!=null){
+            // "Play music" without a name continues where the driver stopped.
+            if(Rules.clean(query).isBlank()){
+                id=prefs.getString("last","");
+                position=prefs.getLong("position",0);
+                query=null;
+            }else{
+                MediaItemsWithStartPosition named=search(all,Rules.clean(query));
+                if(named!=null) return named;
+            }
+        }
         String group=prefs.getString("queue","all");
         if(id.startsWith("group|")){
             String[] parts=id.split("[|]",3);
@@ -211,7 +222,7 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
         for(int pass=0;pass<2;pass++){
             for(int i=0;i<songs.size();i++){
                 MediaItem t=songs.get(i);
-                if(query!=null ? Rules.clean(t.mediaMetadata.title+" "+t.mediaMetadata.artist).contains(Rules.clean(query)) :
+                if(query!=null ? Rules.clean(t.mediaMetadata.title+" "+Library.artist(t.mediaMetadata)+" "+Objects.toString(t.mediaMetadata.albumTitle,"")).contains(Rules.clean(query)) :
                         id.isEmpty() || id.equals(t.mediaId)){
                     prefs.edit().putString("queue",songs==all?"all":group).apply();
                     return new MediaItemsWithStartPosition(songs,i,books.start(t.mediaId,position));
@@ -220,6 +231,25 @@ public final class Music extends MediaLibraryService implements MediaLibraryServ
             songs=all;
         }
         throw new IllegalArgumentException("Nedostupná skladba");
+    }
+    /** A spoken album or artist plays that whole group; otherwise the matching song plays within all songs. */
+    MediaItemsWithStartPosition search(List<MediaItem> all,String q){
+        for(String type:new String[]{"album","artist"}){
+            for(MediaItem folder:Library.children(this,all,type)){
+                if(!Rules.clean(String.valueOf(folder.mediaMetadata.title)).equals(q)) continue;
+                List<MediaItem> songs=Library.children(this,all,folder.mediaId);
+                prefs.edit().putString("queue",folder.mediaId).apply();
+                return new MediaItemsWithStartPosition(songs,0,books.start(songs.get(0).mediaId,0));
+            }
+        }
+        for(int i=0;i<all.size();i++){
+            MediaMetadata m=all.get(i).mediaMetadata;
+            if(Rules.clean(String.valueOf(m.title)).equals(q)){
+                prefs.edit().putString("queue","all").apply();
+                return new MediaItemsWithStartPosition(all,i,books.start(all.get(i).mediaId,0));
+            }
+        }
+        return null;
     }
     @Override public ListenableFuture<MediaItemsWithStartPosition> onSetMediaItems(MediaSession s,ControllerInfo c,List<MediaItem> items,int index,long pos){
         if(items.isEmpty()) return immediateFuture(new MediaItemsWithStartPosition(items,index,pos));

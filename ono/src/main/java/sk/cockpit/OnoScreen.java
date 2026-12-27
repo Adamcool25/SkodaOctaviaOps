@@ -1,0 +1,376 @@
+package sk.cockpit;
+
+import android.Manifest;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.location.Location;
+import android.os.*;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import androidx.car.app.*;
+import androidx.car.app.constraints.ConstraintManager;
+import androidx.car.app.model.*;
+import androidx.car.app.versioning.CarAppApiLevels;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.lifecycle.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+/**
+ * The Cockpit ONO home screen: a map drawn by Android Auto with the driver's position and the
+ * best TANK ONO pumps. The first row is the nearest pump ahead; tapping any pump row starts
+ * navigation at once. The list follows the car while the screen is open.
+ */
+final class OnoScreen extends Screen {
+    static final long PRICES_FRESH=TimeUnit.MINUTES.toMillis(20);
+    /** How long the screen waits for a position and prices before it shows what it has. */
+    static final long WAIT=3500;
+    /** Automatic reorders per visit; each one counts against the host's template limit. */
+    static final int REORDERS=2;
+    static final CarColor ONO_MARKER=CarColor.createCustom(0xFFAD2931,0xFFF7D600);
+
+    private final ExecutorService io=Executors.newSingleThreadExecutor();
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private final Context strings;
+    private final OnoLocator locator;
+    final OnoCar car=new OnoCar();
+    private final boolean load;
+    List<Station> stations;
+    FuelPrices prices;
+    OnoAverage average=OnoAverage.BUNDLED;
+    OnoFilter.Services services=OnoFilter.Services.NONE;
+    Location fix;
+    private boolean waited,fetching,lastLoading=true,resort=true,autoDone;
+    private long visibleSince;
+    private int reorders=REORDERS;
+    private List<String> shown=Collections.emptyList();
+    private final Map<String,Double> drawn=new HashMap<>();
+
+    OnoScreen(CarContext car,Lifecycle visibility){this(car,visibility,true);}
+
+    /** load=false keeps the screen from reading files and the network, for tests. */
+    OnoScreen(CarContext car,Lifecycle visibility,boolean load){
+        super(car);
+        this.load=load;
+        strings=Language.context(car);
+        locator=new OnoLocator(car,main,this::located);
+        getLifecycle().addObserver(new DefaultLifecycleObserver(){
+            @Override public void onCreate(LifecycleOwner owner){if(load)loadData();}
+            @Override public void onDestroy(LifecycleOwner owner){
+                locator.stop();
+                OnoScreen.this.car.stop();
+                main.removeCallbacksAndMessages(null);
+                io.shutdownNow();
+            }
+        });
+        // Position and car data follow the whole app on the car screen, not only this screen.
+        (visibility==null?getLifecycle():visibility).addObserver(new DefaultLifecycleObserver(){
+            @Override public void onStart(LifecycleOwner owner){visible();}
+            @Override public void onStop(LifecycleOwner owner){
+                locator.stop();
+                OnoScreen.this.car.stop();
+            }
+        });
+    }
+
+    private void loadData(){
+        Context app=getCarContext().getApplicationContext();
+        io.execute(()->{
+            List<Station> points=Collections.emptyList();
+            try{points=Station.bundled(app,0,0).stations;}catch(java.io.IOException ignored){}
+            long now=System.currentTimeMillis();
+            // Offline the last price list stays usable whatever its age; the title shows its time.
+            FuelPrices saved=FuelPrices.saved(app,now,PRICES_FRESH,Long.MAX_VALUE);
+            OnoAverage known=OnoAverage.saved(app,now);
+            OnoFilter.Services extras=OnoFilter.Services.read(app);
+            List<Station> directory=points;
+            main.post(()->{
+                stations=directory;
+                services=extras;
+                average=known;
+                if(prices==null)prices=saved;
+                // Start the download first, so the list waits for prices instead of changing its title later.
+                refreshPrices(false);
+                update(true);
+            });
+        });
+    }
+
+    private void visible(){
+        visibleSince=SystemClock.elapsedRealtime();
+        reorders=REORDERS;
+        resort=true;
+        if(!load)return;
+        locator.start();
+        car.start(getCarContext(),main::post,()->update(true));
+        if(stations!=null)refreshPrices(false);
+        main.postDelayed(()->{waited=true;update(true);},WAIT);
+    }
+
+    private void refreshPrices(boolean force){
+        if(fetching || !load)return;
+        if(!force && prices!=null && !prices.stale)return;
+        fetching=true;
+        Context app=getCarContext().getApplicationContext();
+        io.execute(()->{
+            FuelPrices fresh=null;
+            try{fresh=FuelPrices.load(app,System.currentTimeMillis(),FuelPrices::download);}
+            catch(Exception unavailable){ /* The stations and saved prices still work offline. */ }
+            FuelPrices result=fresh;
+            OnoAverage national=OnoAverage.load(app,System.currentTimeMillis(),OnoAverage::download);
+            main.post(()->{
+                fetching=false;
+                if(result!=null)prices=result;
+                average=national;
+                update(true);
+            });
+        });
+    }
+
+    void located(Location next){
+        fix=next;
+        update(false);
+    }
+
+    boolean ready(){
+        return stations!=null && (fix!=null || waited || !locator.permitted()) && (prices!=null || waited || !fetching);
+    }
+
+    private int api(){return api(getCarContext());}
+    static int api(CarContext car){
+        try{return car.getCarAppApiLevel();}catch(RuntimeException early){return CarAppApiLevels.LEVEL_1;}
+    }
+    private int limit(int type,int fallback){
+        try{return Math.max(1,getCarContext().getCarService(ConstraintManager.class).getContentLimit(type));}
+        catch(RuntimeException unavailable){return fallback;}
+    }
+
+    String product(){
+        return Library.prefs(getCarContext()).getString("onoProduct",car.fuel==null?"Nafta":car.fuel);
+    }
+    Set<String> stars(){
+        return new HashSet<>(Library.prefs(getCarContext()).getStringSet("onoStars",Collections.emptySet()));
+    }
+    OnoBoard board(){
+        java.text.Collator collator=java.text.Collator.getInstance(strings.getResources().getConfiguration().getLocales().get(0));
+        OnoFilter filter=new OnoFilter(OnoFilter.needs(getCarContext()),services,prices);
+        OnoBoard board=new OnoBoard(stations==null?Collections.emptyList():stations,OnoBoard.Here.of(fix),stars(),product(),prices,car.rangeKm,collator::compare,filter);
+        board.average=average;
+        return board;
+    }
+
+    /**
+     * Decides the order of the pump rows. A new order counts against the host's template limit,
+     * so it changes freely only after loading, on a new visit or on the driver's refresh, and
+     * otherwise a few times when another pump becomes the best one. Distances always update.
+     */
+    void update(boolean content){
+        if(!ready()){invalidate();return;}
+        boolean changed=content;
+        if(fix!=null){
+            OnoBoard board=board();
+            List<String> best=new ArrayList<>();
+            for(Station s:board.top(limit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6)))best.add(s.name);
+            if(resort || lastLoading || shown.isEmpty()){
+                changed|=!best.equals(shown);
+                shown=best;
+                resort=false;
+            }else if(!best.isEmpty() && !best.get(0).equals(shown.get(0)) && reorders>0){
+                reorders--;
+                shown=best;
+                changed=true;
+            }
+            for(String name:shown){
+                Station s=board.find(name);
+                Double before=drawn.get(name);
+                if(s!=null && (before==null || Math.abs(before-board.km(s))>=0.05))changed=true;
+            }
+            autoNavigate(board);
+        }
+        if(changed || lastLoading)invalidate();
+    }
+
+    /** Optional: once per drive, a fresh position starts navigation to the best pump by itself. */
+    private void autoNavigate(OnoBoard board){
+        if(autoDone || shown.isEmpty() || !OnoLocator.fresh(fix) || fix.getAccuracy()>2000)return;
+        if(!Library.prefs(getCarContext()).getBoolean("onoAutoNav",false))return;
+        autoDone=true;
+        // Only right after opening; a driver who is already browsing is not interrupted.
+        if(SystemClock.elapsedRealtime()-visibleSince>20000)return;
+        Station s=board.find(shown.get(0));
+        if(s!=null)navigate(s,true);
+    }
+
+    @Override public Template onGetTemplate(){
+        PlaceListMapTemplate.Builder template=new PlaceListMapTemplate.Builder().setHeaderAction(Action.APP_ICON)
+            .setCurrentLocationEnabled(locator.permitted()).setActionStrip(actions());
+        if(api()>=CarAppApiLevels.LEVEL_5)template.setOnContentRefreshListener(this::driverRefresh);
+        if(!ready()){
+            lastLoading=true;
+            return template.setTitle("TANK ONO").setLoading(true).build();
+        }
+        lastLoading=false;
+        OnoBoard board=board();
+        return template.setTitle(title(board)).setItemList(items(board)).build();
+    }
+
+    CharSequence title(OnoBoard board){
+        String text=board.summary(strings);
+        if(Double.isNaN(car.rangeKm))return car.low?text+" · "+strings.getString(R.string.ono_low):text;
+        SpannableStringBuilder title=new SpannableStringBuilder(text).append(" · ")
+            .append(strings.getString(car.low?R.string.ono_low:R.string.ono_range)).append(" ");
+        int start=title.length();
+        title.append("km");
+        title.setSpan(DistanceSpan.create(distance(car.rangeKm)),start,title.length(),Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+        return title;
+    }
+
+    private ItemList items(OnoBoard board){
+        ItemList.Builder list=new ItemList.Builder().setNoItemsMessage(board.filter!=null && board.filter.active() && board.all.isEmpty()
+            && stations!=null && !stations.isEmpty()?strings.getString(R.string.ono_filter_empty,board.filter.label()):strings.getString(R.string.ono_missing));
+        int limit=limit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6);
+        if(!locator.permitted()){
+            list.addItem(new Row.Builder().setTitle(strings.getString(R.string.ono_allow))
+                .addText(strings.getString(R.string.ono_allow_text)).setBrowsable(true)
+                .setOnClickListener(ParkedOnlyOnClickListener.create(this::askLocation)).build());
+        }
+        if(fix==null){
+            if(locator.permitted())list.addItem(new Row.Builder().setTitle(strings.getString(R.string.ono_no_fix))
+                .addText(strings.getString(R.string.ono_no_fix_text)).setBrowsable(true).setOnClickListener(this::driverRefresh).build());
+            // Without a position the rows cannot show a distance, so they open the station detail.
+            int room=Math.max(0,limit-3);
+            for(Station s:board.favorites()){
+                if(room--<=0)break;
+                list.addItem(new Row.Builder().setTitle("★ "+s.name).setBrowsable(true).setOnClickListener(()->detail(s)).build());
+            }
+            list.addItem(new Row.Builder().setTitle(strings.getString(R.string.ono_alpha)).setBrowsable(true)
+                .setOnClickListener(this::all).build());
+            drawn.clear();
+            return list.build();
+        }
+        drawn.clear();
+        boolean first=true;
+        for(String name:shown){
+            Station s=board.find(name);
+            if(s==null)continue;
+            drawn.put(name,board.km(s));
+            list.addItem(pumpRow(strings,board,s,first,()->tap(s)));
+            first=false;
+        }
+        return list.build();
+    }
+
+    /** A pump with its marker on the map, distance, exceptions and a direct tap action. */
+    /**
+     * A pump row tap opens the detail with price, distance, detour and a large Navigate button;
+     * navigation starts only from there (the owner's choice in 0.19.1).
+     */
+    void tap(Station s){detail(s);}
+
+    static Row pumpRow(Context strings,OnoBoard board,Station s,boolean first,OnClickListener tap){
+        boolean star=board.starred(s);
+        Row.Builder row=new Row.Builder().setTitle((star?"★ ":"")+s.name).addText(line(strings,board,s));
+        if(first)row.addText(strings.getString(R.string.ono_tap_offer));
+        // The row opens another screen, so it is browsable.
+        row.setBrowsable(true);
+        // TANK ONO red on a light map, ONO yellow on a dark one; favourites stay yellow.
+        PlaceMarker.Builder marker=new PlaceMarker.Builder().setColor(star?CarColor.YELLOW:ONO_MARKER);
+        row.setMetadata(new Metadata.Builder().setPlace(new Place.Builder(CarLocation.create(s.lat,s.lon))
+            .setMarker(marker.build()).build()).build());
+        return row.setOnClickListener(tap).build();
+    }
+
+    /** Distance, then only what the driver should notice: a different price, behind, out of range. */
+    static CharSequence line(Context strings,OnoBoard board,Station s){
+        SpannableStringBuilder text=new SpannableStringBuilder();
+        if(!Double.isNaN(board.km(s))){
+            text.append("km");
+            text.setSpan(DistanceSpan.create(distance(board.km(s))),0,text.length(),Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+        }
+        String price=board.exception(s);
+        if(price!=null)append(text,price+" Kč/l",board.compareToCommon(s)<0?CarColor.GREEN:board.compareToCommon(s)>0?CarColor.RED:null);
+        else if(board.price(s)==null && !board.board.prices.isEmpty())append(text,strings.getString(R.string.ono_no_price),null);
+        if(board.behind(s))append(text,strings.getString(R.string.ono_behind),null);
+        else if(board.onTheWay(s))append(text,strings.getString(R.string.ono_on_way),CarColor.GREEN);
+        else if(board.detourMinutes(s)>0)append(text,strings.getString(R.string.ono_detour,board.detourMinutes(s)),null);
+        if(board.far(s))append(text,strings.getString(R.string.ono_far),CarColor.RED);
+        if(text.length()==0)text.append(board.price(s)==null?strings.getString(R.string.ono_no_price):board.price(s)+" Kč/l");
+        return text;
+    }
+    private static void append(SpannableStringBuilder text,String part,CarColor color){
+        if(text.length()>0)text.append(" · ");
+        int start=text.length();
+        text.append(part);
+        if(color!=null)text.setSpan(ForegroundCarColorSpan.create(color),start,text.length(),Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+    }
+
+    /** Metres below one kilometre, one decimal below ten, whole kilometres above. */
+    static Distance distance(double km){
+        if(km<1)return Distance.create(Math.max(10,Math.round(km*100)*10),Distance.UNIT_METERS);
+        if(km<10)return Distance.create(Math.round(km*10)/10.0,Distance.UNIT_KILOMETERS_P1);
+        return Distance.create(Math.round(km),Distance.UNIT_KILOMETERS);
+    }
+
+    private ActionStrip actions(){
+        ActionStrip.Builder strip=new ActionStrip.Builder()
+            .addAction(action(product(),R.drawable.ic_fuel,()->push(new OnoPages.Fuel(getCarContext(),strings,prices,product()))))
+            .addAction(action(strings.getString(R.string.ono_stars),R.drawable.ono_star,()->push(new OnoPages.Favorites(getCarContext(),strings,this))))
+            .addAction(action(strings.getString(R.string.ono_all),R.drawable.ono_list,this::all));
+        if(api()<CarAppApiLevels.LEVEL_5)strip.addAction(new Action.Builder().setTitle(strings.getString(R.string.ono_refresh))
+            .setOnClickListener(this::driverRefresh).build());
+        return strip.build();
+    }
+    private Action action(String title,int icon,OnClickListener click){
+        return new Action.Builder().setTitle(title).setIcon(new CarIcon.Builder(IconCompat.createWithResource(getCarContext(),icon))
+            .setTint(CarColor.DEFAULT).build()).setOnClickListener(click).build();
+    }
+    private void push(Screen screen){
+        autoDone=true;
+        getScreenManager().push(screen);
+    }
+    private void all(){push(new OnoPages.All(getCarContext(),strings,this));}
+    void detail(Station s){push(new OnoPages.Detail(getCarContext(),strings,this,s));}
+
+    /** The driver's refresh does not count against the template limit, so the order may change. */
+    void driverRefresh(){
+        autoDone=true;
+        resort=true;
+        locator.refresh();
+        if(prices==null || System.currentTimeMillis()-prices.fetched>TimeUnit.MINUTES.toMillis(2))refreshPrices(true);
+        update(true);
+    }
+
+    private void askLocation(){
+        autoDone=true;
+        CarToast.makeText(getCarContext(),strings.getString(R.string.ono_look_phone),CarToast.LENGTH_LONG).show();
+        try{
+            getCarContext().requestPermissions(Arrays.asList(Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION),(granted,rejected)->{
+                    resort=true;
+                    locator.start();
+                    update(true);
+                });
+        }catch(RuntimeException unavailable){
+            CarToast.makeText(getCarContext(),strings.getString(R.string.ono_perm_denied),CarToast.LENGTH_LONG).show();
+        }
+    }
+
+    void navigate(Station s,boolean automatic){
+        autoDone=true;
+        try{
+            getCarContext().startCarApp(OnoBoard.navigation(s));
+            OnoStats.navigated(getCarContext(),s.name);
+            if(automatic)CarToast.makeText(getCarContext(),strings.getString(R.string.ono_auto_started,s.name),CarToast.LENGTH_LONG).show();
+        }catch(RuntimeException ex){
+            CarToast.makeText(getCarContext(),strings.getString(R.string.ono_nav_error),CarToast.LENGTH_LONG).show();
+        }
+    }
+
+    void toggleStar(Station s){
+        SharedPreferences prefs=Library.prefs(getCarContext());
+        Set<String> stars=stars();
+        if(!stars.remove(s.name))stars.add(s.name);
+        prefs.edit().putStringSet("onoStars",stars).apply();
+        update(true);
+    }
+}

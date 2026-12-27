@@ -208,6 +208,42 @@ public class DashboardTest {
         assertEquals("B",Library.children(context,tracks,"dir:USB/").get(0).mediaMetadata.title);
         Library.prefs(context).edit().putStringSet("star",java.util.Collections.singleton(tracks.get(0).mediaId)).commit();
         assertEquals(1,Library.children(context,tracks,"star").size());
+        assertEquals("star",Library.children(context,tracks,"root").get(1).mediaId);
+    }
+    @Test public void spokenAlbumArtistOrNothing() throws Exception {
+        songs();
+        var music=service.get();
+        var all=Library.scan(music);
+        // "Ok Google, play Red": the album plays as a whole.
+        var album=music.search(all,Rules.clean("Red"));
+        assertEquals(1,album.mediaItems.size());
+        assertEquals("B",album.mediaItems.get(0).mediaMetadata.title);
+        var artist=music.search(all,Rules.clean("BAND"));
+        assertEquals(2,artist.mediaItems.size());
+        assertNull(music.search(all,"nic takoveho"));
+        Library.prefs(music).edit().putString("last","content://media/external/audio/media/2").putLong("position",900).commit();
+        songs();
+        var resume=music.onSetMediaItems(null,null,java.util.List.of(new androidx.media3.common.MediaItem.Builder()
+            .setRequestMetadata(new androidx.media3.common.MediaItem.RequestMetadata.Builder().setSearchQuery("").build()).build()),0,0)
+            .get(5,java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(1,resume.startIndex);
+        assertEquals(900,resume.startPositionMs);
+    }
+    @Test public void missingTagsStayHidden(){
+        var cursor=new org.robolectric.fakes.RoboCursor();
+        cursor.setResults(new Object[][]{{3L,"Demo","<unknown>","<unknown>","Music/"}});
+        Shadows.shadowOf(service.get().getContentResolver()).setCursor(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,cursor);
+        var context=service.get();
+        var tracks=Library.scan(context);
+        var m=tracks.get(0).mediaMetadata;
+        assertNull(m.artist);
+        assertNull(m.albumTitle);
+        assertEquals("Demo",Library.label(m," · "));
+        assertEquals("",Library.byline(context,m));
+        var artists=Library.children(context,tracks,"artist");
+        assertEquals(1,artists.size());
+        assertFalse(artists.get(0).mediaMetadata.title.toString().contains("unknown"));
+        assertFalse(artists.get(0).mediaMetadata.title.toString().equals("null"));
     }
     @Test public void restoreQueue() throws Exception {
         songs();

@@ -1,18 +1,18 @@
 {
-  "updated":"2026-12-16",
-  "tests":118,
-  "tested":"0.16.0",
+  "updated":"2026-12-17",
+  "tests":145,
+  "tested":"0.19.1",
   "roadmap":[
     {
       "version":"1.0.0","stage":"Čeká na test","title":"Ověření v Octavii IV",
-      "summary":"Hudba v Octavii hrála. Další zkoušky proběhnou se zaparkovaným autem.",
-      "features":["Prověřit ovládání z volantu a hlasitost při přerušení.","Změřit výdrž a ověřit návrat k hudbě po odpojení."],
+      "summary":"Hlavní je teď aplikace ONO v autě. Hudební přehrávač se dál nerozvíjí, v Octavii už hrál.",
+      "features":["V zaparkovaném autě ověřit mapu s pumpami a navigaci na jedno klepnutí.","Zjistit, jestli Octavia posílá do Android Auto palivo a dojezd."],
       "check":"Výsledky z emulátoru doplnit měřením na skutečném zařízení."
     }
   ],
-  "milestone":"Verze 1.0 počká na zkoušku s Galaxy S24 Ultra a skutečnou Octavií IV. Hudba v autě hrála. Zbývá ověřit ovládání z volantu, návrat hudby po připojení a výdrž baterie.",
+  "milestone":"Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octavii IV.",
   "tasks":[
-    ["Čeká na test","Cockpit ONO v Android Auto","V DHU na Windows už funguje hudební katalog vedle mapy. Teď v nabídce aplikací zkontroluj samostatnou položku Cockpit ONO a předání cíle do navigace."],
+    ["Čeká na test","ONO v autě 0.19.1","Klepnutí na pumpu nejdřív ukáže detail s tlačítkem Navigovat. Nový název a žluto-červený vzhled TANK ONO, filtr podle paliva, ceník i bez signálu, srovnání s průměrem ČR od ČSÚ, odhad zajížďky, úspora na nádrž a místní statistika navigací. 144 testů prošlo a aplikace je v telefonu. Čeká se na zkoušku v DHU a v Octavii. Průměr cen v okolí zatím chybí, protože neexistuje legální otevřený zdroj cen jednotlivých pump."],
     ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.16.0.zip","Stáhnout průvodce Wi-Fi a USB"],
     ["Hotovo","24 původně schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
     ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalaci na Galaxy už majitel potvrdil. Verze 0.16.0 čeká na vyzkoušení. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.16.0.zip","Stáhnout pro Galaxy S24 Ultra"],
@@ -23,6 +23,11 @@
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha."]
   ],
   "releases":[
+    ["0.19.1","2026-12-19","Nejdřív detail, pak Navigovat","Klepnutí na pumpu v Android Auto otevře detail s cenou, srovnáním s průměrem ČR, vzdáleností a zajížďkou. Navigace se spustí až velkým tlačítkem Navigovat.","Navigaci otevře Android Auto v aplikaci, kterou v autě používáš, například Mapy.com. Aplikace ONO si konkrétní navigaci vybrat nemůže. Zatím ověřeno testy, ne v DHU ani v autě."],
+    ["0.19.0","2026-12-17","ONO v autě","Aplikace pro pumpy se teď jmenuje ONO v autě a má barvy TANK ONO. U ceny vidíš, o kolik je levnější než týdenní průměr ČR od ČSÚ, a kolik ušetříš na plné nádrži.","V telefonu vybereš, co musí pumpa mít (nafta, Natural 95, 98, LPG, AdBlue, CNG, myčka). Ceník funguje i bez signálu s časem poslední aktualizace. Za jízdy uvidíš odhad zajížďky v minutách. Klepnutí Natankováno sčítá úsporu za měsíc a rok. Statistika navigací zůstává jen v telefonu. Zatím ověřeno testy, ne v DHU ani v autě."],
+    ["0.18.0","2026-12-17","Pumpa na jedno klepnutí","Cockpit ONO v Android Auto ukáže mapu s tvou polohou a pumpami TANK ONO. Nejlepší pumpa je nahoře a jedno klepnutí spustí navigaci v aplikaci, kterou vybere Android Auto.","Při jízdě mají přednost pumpy před tebou a seznam se zbytečně nepřeskládá. Pokud auto posílá dojezd, uvidíš ho v nadpisu a pumpy mimo dosah půjdou na konec. V autě změníš palivo, otevřeš oblíbené i všechny pumpy. Zatím ověřeno testy, ne v DHU ani v autě."],
+    ["0.17.1","2026-12-17","Oblíbené na první pohled","V katalogu Android Auto je hned za Skladbami záložka Oblíbené. Cockpit ONO ukáže nahoře oblíbené pumpy a pod nimi nejbližší.","Skladby bez interpreta už neukazují „<unknown>“. Hlasem můžeš pustit celé album nebo interpreta. Zatím ověřeno testy a částečně v DHU, ne v autě."],
+    ["0.17.0","2026-12-17","Hudba a Cockpit ONO zvlášť","V Android Auto najdeš dvě položky: Škoda AI Cockpit pro hudbu a Cockpit ONO pro stanice. Karta hudby vedle mapy opět funguje.","Verze má nový podpis. Před instalací odinstaluj starší Cockpit, nastavení se smaže. V telefonu přibude ikona Cockpit ONO pro palivo, oblíbené stanice a polohu. Zatím ověřeno v DHU, ne v autě."],
     ["0.16.0","2026-12-16","Cockpit ONO pro Android Auto","V nabídce aplikací Android Auto hledej Cockpit ONO. Vyber stanici a klepni na Navigovat. Palivo a oblíbené stanice nastav předem na telefonu.","Bez polohy se stanice řadí abecedně. Uložené ceny jsou označené. Android Auto může službu z APK mimo Google Play skrýt. Zobrazení ONO v DHU a autě čeká na ověření."],
     ["0.15.0","2026-12-16","Cena tankování, audioknihy a karty","V TANK ONO načti ceny a zadej počet litrů. Při ceně 35 Kč/l například za 40 litrů zaplatíš přibližně 1 400 Kč.","Ve frontě označ nahrávku jako audioknihu. Přehrávač si zapamatuje pozici a nabídne návrat o 15 sekund. V Nastavení → Další → Karty panelu upravíš pořadí a viditelnost karet telefonu. Android Auto dál zobrazuje hudební katalog."],
     ["0.14.0","2026-12-16","Příprava na cestu a instalace","V Nastavení → Další otevři Před připojením nebo Záloha předvoleb. Ověříš hudbu a přehrávač nebo přeneseš nastavení bez adres.","Průvodce pro Windows pomůže s párováním přes Wi-Fi i kontrolou USB. Před instalací ověří soubory a nechá tě potvrdit model zařízení."],
