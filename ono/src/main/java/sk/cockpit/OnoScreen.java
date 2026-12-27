@@ -9,6 +9,8 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import androidx.car.app.*;
 import androidx.car.app.constraints.ConstraintManager;
+import androidx.car.app.navigation.model.MapController;
+import androidx.car.app.navigation.model.MapWithContentTemplate;
 import androidx.car.app.model.*;
 import androidx.car.app.versioning.CarAppApiLevels;
 import androidx.core.graphics.drawable.IconCompat;
@@ -43,6 +45,9 @@ final class OnoScreen extends Screen {
     private long visibleSince;
     private int reorders=REORDERS;
     private List<String> shown=Collections.emptyList();
+    /** Switch of the trial OpenStreetMap view, off unless the driver turns it on. */
+    static final String OSM="onoOsmMap";
+    private OnoCarMap map;
     private final Map<String,Double> drawn=new HashMap<>();
 
     OnoScreen(CarContext car,Lifecycle visibility){this(car,visibility,true);}
@@ -58,6 +63,7 @@ final class OnoScreen extends Screen {
             @Override public void onDestroy(LifecycleOwner owner){
                 locator.stop();
                 OnoScreen.this.car.stop();
+                if(map!=null)map.use(false);
                 main.removeCallbacksAndMessages(null);
                 io.shutdownNow();
             }
@@ -200,8 +206,67 @@ final class OnoScreen extends Screen {
         if(s!=null)navigate(s,true);
     }
 
+    /** The trial map needs a host with Car API 7; older ones keep the host's own map. */
+    boolean osm(){
+        return api()>=CarAppApiLevels.LEVEL_7 && Library.prefs(getCarContext()).getBoolean(OSM,false);
+    }
+
+    private Template osmTemplate(){
+        if(map==null)map=new OnoCarMap(getCarContext(),main,this::pinTapped);
+        map.use(true);
+        ListTemplate.Builder list=new ListTemplate.Builder().setHeaderAction(Action.APP_ICON);
+        if(!ready()){
+            lastLoading=true;
+            list.setTitle("TANK ONO").setLoading(true);
+        }else{
+            lastLoading=false;
+            OnoBoard board=board();
+            list.setTitle(title(board)).setSingleList(items(board));
+            map.show(pins(board),fix==null?null:new double[]{fix.getLatitude(),fix.getLongitude()},
+                fix!=null && fix.hasBearing() && fix.getSpeed()>2?fix.getBearing():Float.NaN);
+        }
+        ActionStrip controls=new ActionStrip.Builder().addAction(Action.PAN)
+            .addAction(action(R.drawable.ono_zoom_in,()->map.zoom(1)))
+            .addAction(action(R.drawable.ono_zoom_out,()->map.zoom(-1)))
+            .addAction(action(R.drawable.ono_recenter,()->{map.recenter();driverRefresh();})).build();
+        return new MapWithContentTemplate.Builder().setContentTemplate(list.build())
+            .setMapController(new MapController.Builder().setMapActionStrip(controls).build())
+            .setActionStrip(actions()).build();
+    }
+
+    /** The listed pumps in row order; the lowest price among different ones is marked. */
+    List<OnoMapRenderer.Pin> pins(OnoBoard board){
+        List<Station> listed=new ArrayList<>();
+        for(String name:shown){
+            Station s=board.find(name);
+            if(s!=null)listed.add(s);
+        }
+        double low=Double.MAX_VALUE,high=-Double.MAX_VALUE;
+        for(Station s:listed)if(board.price(s)!=null){
+            low=Math.min(low,OnoBoard.value(board.price(s)));
+            high=Math.max(high,OnoBoard.value(board.price(s)));
+        }
+        List<OnoMapRenderer.Pin> pins=new ArrayList<>();
+        for(Station s:listed)pins.add(new OnoMapRenderer.Pin(s.lat,s.lon,board.price(s),s.name.replace("ČS ",""),
+            board.starred(s),board.price(s)!=null && low<high && OnoBoard.value(board.price(s))==low));
+        return pins;
+    }
+
+    private void pinTapped(int index){
+        if(!ready())return;
+        List<OnoMapRenderer.Pin> pins=pins(board());
+        if(index>=pins.size())return;
+        OnoMapRenderer.Pin pin=pins.get(index);
+        for(Station s:stations)if(s.lat==pin.lat && s.lon==pin.lon){
+            detail(s);
+            return;
+        }
+    }
+
     @Override public Template onGetTemplate(){
         strings=Language.context(getCarContext()); // the language can change in the settings
+        if(osm())return osmTemplate();
+        if(map!=null)map.use(false);
         PlaceListMapTemplate.Builder template=new PlaceListMapTemplate.Builder().setHeaderAction(Action.APP_ICON)
             .setCurrentLocationEnabled(locator.permitted()).setActionStrip(actions());
         if(api()>=CarAppApiLevels.LEVEL_5)template.setOnContentRefreshListener(this::driverRefresh);

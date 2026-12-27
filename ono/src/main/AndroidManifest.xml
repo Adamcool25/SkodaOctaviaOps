@@ -4,6 +4,8 @@
  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
  <!-- The host draws the map with the station pins and the driver's position. -->
  <uses-permission android:name="androidx.car.app.MAP_TEMPLATES"/>
+ <!-- The trial OpenStreetMap view draws on the car's surface. -->
+ <uses-permission android:name="androidx.car.app.ACCESS_SURFACE"/>
  <!-- Fuel level and range from the car, only when the car sends them and the driver allows it. -->
  <uses-permission android:name="com.google.android.gms.permission.CAR_FUEL"/>
  <uses-feature android:name="android.hardware.location" android:required="false"/>

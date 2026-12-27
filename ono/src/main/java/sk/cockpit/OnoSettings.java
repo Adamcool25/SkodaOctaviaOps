@@ -8,6 +8,7 @@ import androidx.car.app.CarToast;
 import androidx.car.app.Screen;
 import androidx.car.app.constraints.ConstraintManager;
 import androidx.car.app.model.*;
+import androidx.car.app.versioning.CarAppApiLevels;
 import java.util.*;
 
 /**
@@ -71,6 +72,8 @@ final class OnoSettings extends Screen {
                 rows.add(open(strings.getString(R.string.ono_language_title),
                     languageName(strings,prefs.getString("language","system")),Page.LANGUAGE));
                 rows.add(toggle(strings.getString(R.string.ono_stats_switch),OnoStats.allowed(c),on->OnoStats.consent(c,on)));
+                if(OnoScreen.api(getCarContext())>=CarAppApiLevels.LEVEL_7)rows.add(toggle(strings.getString(R.string.ono_osm_switch),
+                    prefs.getBoolean(OnoScreen.OSM,false),on->prefs.edit().putBoolean(OnoScreen.OSM,on).apply()));
                 String month=OnoSavings.month(java.time.LocalDate.now());
                 if(OnoSavings.fills(c,month)>0)rows.add(new Row.Builder().setTitle(strings.getString(R.string.ono_undo))
                     .setOnClickListener(()->{OnoSavings.undo(c);invalidate();}).build());

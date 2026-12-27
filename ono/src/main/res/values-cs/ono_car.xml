@@ -80,4 +80,5 @@
     <string name="ono_needs_title">Pumpa musí mít</string>
     <string name="ono_language_title">Jazyk</string>
     <string name="ono_auto_nav_short">Hned navigovat k nejbližší</string>
+    <string name="ono_osm_switch">Mapa OpenStreetMap (zkušební)</string>
 </resources>
