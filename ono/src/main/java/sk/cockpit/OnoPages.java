@@ -144,7 +144,7 @@ final class OnoPages {
             if(!Double.isNaN(board.km(station))){
                 SpannableStringBuilder distance=new SpannableStringBuilder("km");
                 distance.setSpan(DistanceSpan.create(OnoScreen.distance(board.km(station))),0,distance.length(),Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-                Row.Builder far=new Row.Builder().setTitle(strings.getString(R.string.ono_distance)).addText(distance);
+                Row.Builder far=new Row.Builder().setTitle(strings.getString(board.alongRoute()?R.string.ono_distance_route:R.string.ono_distance)).addText(distance);
                 if(board.behind(station))far.addText(strings.getString(R.string.ono_behind));
                 else if(board.onTheWay(station))far.addText(strings.getString(R.string.ono_on_way));
                 else if(board.detourMinutes(station)>0)far.addText(strings.getString(R.string.ono_detour,board.detourMinutes(station)));

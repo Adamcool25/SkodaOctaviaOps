@@ -136,6 +136,11 @@ public class OnoTripTest {
         assertEquals(3,list.getItems().size());
         assertEquals(14.3,screen.listed().km(screen.listed().top(6).get(0)),0.2);
         assertEquals("Trasa z Mapy.com",((Row)list.getItems().get(2)).getTitle().toString());
+        Station nearest=screen.listed().top(6).get(0);
+        Pane pane=((PaneTemplate)new OnoPages.Detail(TestCarContext.createCarContext(RuntimeEnvironment.getApplication()),
+            RuntimeEnvironment.getApplication(),screen,nearest).onGetTemplate()).getPane();
+        assertEquals(RuntimeEnvironment.getApplication().getString(R.string.ono_distance_route),
+            pane.getRows().get(1).getTitle().toString());
         screen.fix=at(50,14.3);
         screen.trip.update(screen.fix);
         for(int i=0;i<4;i++)screen.update(false);
