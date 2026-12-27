@@ -1,3 +1,6 @@
+# 0.21.1
+V detaile pumpy na trase z Mapy.com je pri kilometroch „Vzdialenosť po trase“ namiesto „vzdušnou čiarou“.
+
 # 0.21.0
 Z Mapy.com sa dá cez Zdieľať poslať cieľ do „ONO v autě“. Auto potom ukáže TANK ONO po trase s kilometrami po ceste. Treba vlastný bezplatný kľúč Mapy.com, vkladá sa v telefóne a ostáva len v ňom. Bez kľúča, internetu alebo pumpy na trase ostáva doterajší zoznam. S odkazmi z aplikácie Mapy.com v telefóne a so živým kľúčom ešte neoverené.
 

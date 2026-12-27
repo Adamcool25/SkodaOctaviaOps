@@ -31,4 +31,5 @@
     <string name="ono_share_no_key">Cieľ uložený, ale v ONO chýba kľúč Mapy.com.</string>
     <string name="ono_share_offline">Bez internetu. Odkaz si nechám a otvorím ho neskôr.</string>
     <string name="ono_share_unknown">Z tohto odkazu neviem prečítať cieľ.</string>
+    <string name="ono_distance_route">Vzdialenosť po trase</string>
 </resources>

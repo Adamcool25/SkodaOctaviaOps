@@ -69,6 +69,8 @@ final class OnoBoard {
     }
 
     private boolean alongRoute;
+    /** Kilometres are road kilometres of the shared route. */
+    boolean alongRoute(){return alongRoute;}
 
     /** Keeps only the pumps ahead on the route, nearest first, with road kilometres. */
     void alongRoute(Map<String,Double> ahead){
