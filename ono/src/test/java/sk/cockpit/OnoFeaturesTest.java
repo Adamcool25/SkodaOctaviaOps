@@ -78,16 +78,16 @@ public class OnoFeaturesTest {
         assertNotNull(app.getDrawable(R.drawable.ono_mark));
     }
 
-    @Test public void pumpMarkersInOnoColours(){
+    @Test public void pumpMarkersShowTheOnoLogo(){
         shadowOf(app).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION);
         TestCarContext car=TestCarContext.createCarContext(app);
         OnoScreen screen=new OnoScreen(car,null,false);
         screen.stations=points;
         screen.located(at(points.get(5).lat,points.get(5).lon));
         Row first=(Row)((PlaceListMapTemplate)screen.onGetTemplate()).getItemList().getItems().get(0);
-        CarColor color=first.getMetadata().getPlace().getMarker().getColor();
-        assertEquals(0xFFAD2931,color.getColor());
-        assertEquals(0xFFF7D600,color.getColorDark());
+        PlaceMarker marker=first.getMetadata().getPlace().getMarker();
+        assertEquals(PlaceMarker.TYPE_IMAGE,marker.getIconType());
+        assertNotNull(marker.getIcon());
     }
 
     @Test public void fuelFilterKeepsOnlyPumpsThatSellIt() throws Exception {
@@ -268,6 +268,26 @@ public class OnoFeaturesTest {
         assertEquals(0,app.getApplicationInfo().flags&ApplicationInfo.FLAG_ALLOW_BACKUP);
     }
 
+    @Test public void settingsInTheCarShareThePhonePreferences() throws Exception {
+        TestCarContext car=TestCarContext.createCarContext(app);
+        OnoScreen home=new OnoScreen(car,null,false);
+        home.stations=points;
+        home.prices=prices(1000);
+        var main=(ListTemplate)new OnoSettings(car,home).onGetTemplate();
+        assertTrue(main.getSingleList().getItems().size()>=2);
+        var tank=new OnoSettings(car,home,OnoSettings.Page.TANK,0);
+        tank.onGetTemplate();
+        tank.rows(app).get(1).getOnClickDelegate().sendClick(done);
+        assertEquals(45,OnoSavings.tank(app));
+        var needs=new OnoSettings(car,home,OnoSettings.Page.NEEDS,0);
+        needs.rows(app).get(0).getToggle().getOnCheckedChangeDelegate().sendCheckedChange(true,done);
+        assertEquals(Set.of("Nafta"),OnoFilter.needs(app));
+        var fuel=new OnoSettings(car,home,OnoSettings.Page.FUEL,0);
+        fuel.rows(app).get(3).getOnClickDelegate().sendClick(done);
+        assertEquals("Natural 95",home.product());
+        assertEquals("N95+",OnoScreen.shortFuel("Natural 95 Plus"));
+    }
+
     @Test public void phoneScreenDrawsInDayAndNight(){
         var activity=Robolectric.buildActivity(OnoActivity.class).setup().get();
         assertNotNull(activity.palette);
@@ -317,7 +337,7 @@ public class OnoFeaturesTest {
         Row first=(Row)((PlaceListMapTemplate)home.onGetTemplate()).getItemList().getItems().get(0);
         assertEquals(near.name,first.getTitle().toString());
         assertTrue(first.isBrowsable());
-        assertTrue(first.getTexts().get(1).toString().contains("nabídnete navigaci"));
+        assertEquals("One line per pump keeps the list short",1,first.getTexts().size());
         first.getOnClickDelegate().sendClick(done);
         assertTrue("Nothing starts before the driver chooses",car.getStartCarAppIntents().isEmpty());
         assertTrue(screens.getTop() instanceof OnoPages.Detail);

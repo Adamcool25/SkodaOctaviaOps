@@ -154,7 +154,7 @@ public class OnoDriverTest {
         assertFalse(rows.isEmpty());
         Row first=(Row)rows.get(0);
         assertEquals(near.name,first.getTitle().toString());
-        assertTrue(first.getTexts().get(1).toString().contains("navigaci"));
+        assertEquals("One line per pump keeps the list short",1,first.getTexts().size());
         assertNotNull(first.getMetadata().getPlace());
         // 0.19.1: the tap offers navigation in the detail; one more tap on Navigovat starts it.
         assertTrue(first.isBrowsable());

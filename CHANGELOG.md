@@ -1,3 +1,6 @@
+# 0.20.0
+V Android Auto je ozubené kolečko s nastavením: palivo, objem nádrže, co musí pumpa mít, navigace po otevření, jazyk, statistika a vrácení posledního tankování. Kratší nadpis s cenou, nižší první řádek seznamu a opravený úvodní text.
+
 # 0.19.2
 Jasnejší text úspory v detaile pumpy („na 45 l ušetříte 58 Kč“, pri drahšej pumpe „připlatíte“). Palivo a objem nádrže sú spolu v časti „Moje auto“ v telefóne.
 

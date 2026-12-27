@@ -14,12 +14,12 @@
     <string name="ono_fuel_title">Moje palivo</string>
     <string name="ono_star_add">Pridať ★</string>
     <string name="ono_star_remove">Odobrať ★</string>
-    <string name="ono_no_stars">Obľúbené stanice vyberiete v telefóne v aplikácii ONO v autě.</string>
+    <string name="ono_no_stars">Obľúbenú stanicu pridáte v jej detaile.</string>
     <string name="ono_navigating">Navigácia: %1$s</string>
     <string name="ono_auto_started">Automaticky k najbližšej: %1$s</string>
     <string name="ono_other_prices">Ďalšie palivá</string>
     <string name="ono_distance">Vzdialenosť vzdušnou čiarou</string>
-    <string name="ono_phone_intro">V Android Auto otvorte ONO v autě. Hore je najbližšia pumpa pred vami. Ťuknutím na ňu hneď spustíte navigáciu.</string>
+    <string name="ono_phone_intro">V Android Auto otvorte ONO v autě. Hore je najbližšia pumpa pred vami. Klepnutím na ňu uvidíte cenu a tlačidlo Navigovať. Nastavenia nájdete pod ozubeným kolieskom.</string>
     <string name="ono_perm_location">Povoliť polohu</string>
     <string name="ono_perm_fine">Poloha: presná ✓</string>
     <string name="ono_perm_coarse">Poloha: približná · povoliť presnú</string>
@@ -38,7 +38,7 @@
     <string name="ono_app_name">ONO v autě</string>
     <string name="ono_cached_at">uložená cena z %1$s</string>
     <string name="ono_vs_cz_short">ČR %1$s</string>
-    <string name="ono_filter_empty">Žiadna pumpa nemá: %1$s. Výber zmeníte v telefóne.</string>
+    <string name="ono_filter_empty">Žiadna pumpa nemá: %1$s. Výber zmeníte v nastaveniach.</string>
     <string name="ono_on_way">po ceste</string>
     <string name="ono_detour">zachádzka ~%1$d min</string>
     <string name="ono_filled">Natankované</string>
@@ -73,6 +73,11 @@
     <string name="ono_stats_export">Exportovať do súboru (CSV)</string>
     <string name="ono_stats_clear">Vymazať štatistiku</string>
     <string name="ono_stats_saved">Uložené</string>
-    <string name="ono_credit">Stanice © OpenStreetMap (ODbL) · priemer ČSÚ (CC BY 4.0) · ceny tank-ono.cz</string>    <string name="ono_tap_offer">Klepnutím ponúknete navigáciu</string>
+    <string name="ono_credit">Stanice © OpenStreetMap (ODbL) · priemer ČSÚ (CC BY 4.0) · ceny tank-ono.cz</string>
     <string name="ono_tap_navigation_text">V aute klepnutie na pumpu najprv ukáže cenu, vzdialenosť, zachádzku a veľké tlačidlo Navigovať. Trasu z vašej polohy otvorí Android Auto v navigácii, ktorú v aute používate (Mapy.com, Google Mapy, Waze). Pre Mapy.com otvorte v Android Auto raz Mapy.com a navigujte nimi, aplikácia ONO si konkrétnu navigáciu vynútiť nemôže.</string>
+    <string name="ono_more">Ďalšie</string>
+    <string name="ono_tank_title">Objem nádrže</string>
+    <string name="ono_needs_title">Pumpa musí mať</string>
+    <string name="ono_language_title">Jazyk</string>
+    <string name="ono_auto_nav_short">Hneď navigovať k najbližšej</string>
 </resources>

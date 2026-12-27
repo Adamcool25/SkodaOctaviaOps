@@ -27,11 +27,10 @@ final class OnoScreen extends Screen {
     static final long WAIT=3500;
     /** Automatic reorders per visit; each one counts against the host's template limit. */
     static final int REORDERS=2;
-    static final CarColor ONO_MARKER=CarColor.createCustom(0xFFAD2931,0xFFF7D600);
 
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
-    private final Context strings;
+    private Context strings;
     private final OnoLocator locator;
     final OnoCar car=new OnoCar();
     private final boolean load;
@@ -202,6 +201,7 @@ final class OnoScreen extends Screen {
     }
 
     @Override public Template onGetTemplate(){
+        strings=Language.context(getCarContext()); // the language can change in the settings
         PlaceListMapTemplate.Builder template=new PlaceListMapTemplate.Builder().setHeaderAction(Action.APP_ICON)
             .setCurrentLocationEnabled(locator.permitted()).setActionStrip(actions());
         if(api()>=CarAppApiLevels.LEVEL_5)template.setOnContentRefreshListener(this::driverRefresh);
@@ -215,7 +215,9 @@ final class OnoScreen extends Screen {
     }
 
     CharSequence title(OnoBoard board){
-        String text=board.summary(strings);
+        // The car header is narrow: a short fuel name keeps the price and comparison visible.
+        String text=board.summary(strings).replace(board.product+" "+board.board.common+" Kč/l",
+            shortFuel(board.product)+" "+board.board.common);
         if(Double.isNaN(car.rangeKm))return car.low?text+" · "+strings.getString(R.string.ono_low):text;
         SpannableStringBuilder title=new SpannableStringBuilder(text).append(" · ")
             .append(strings.getString(car.low?R.string.ono_low:R.string.ono_range)).append(" ");
@@ -224,6 +226,12 @@ final class OnoScreen extends Screen {
         title.setSpan(DistanceSpan.create(distance(car.rangeKm)),start,title.length(),Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
         return title;
     }
+
+    static CarIcon logo(CarContext car){
+        return new CarIcon.Builder(IconCompat.createWithResource(car,R.drawable.ono_mark)).build();
+    }
+
+    static String shortFuel(String fuel){return fuel.replace("Natural ","N").replace(" Plus","+");}
 
     private ItemList items(OnoBoard board){
         ItemList.Builder list=new ItemList.Builder().setNoItemsMessage(board.filter!=null && board.filter.active() && board.all.isEmpty()
@@ -249,13 +257,11 @@ final class OnoScreen extends Screen {
             return list.build();
         }
         drawn.clear();
-        boolean first=true;
         for(String name:shown){
             Station s=board.find(name);
             if(s==null)continue;
             drawn.put(name,board.km(s));
-            list.addItem(pumpRow(strings,board,s,first,()->tap(s)));
-            first=false;
+            list.addItem(pumpRow(strings,logo(getCarContext()),board,s,()->tap(s)));
         }
         return list.build();
     }
@@ -267,14 +273,13 @@ final class OnoScreen extends Screen {
      */
     void tap(Station s){detail(s);}
 
-    static Row pumpRow(Context strings,OnoBoard board,Station s,boolean first,OnClickListener tap){
+    static Row pumpRow(Context strings,CarIcon logo,OnoBoard board,Station s,OnClickListener tap){
         boolean star=board.starred(s);
         Row.Builder row=new Row.Builder().setTitle((star?"★ ":"")+s.name).addText(line(strings,board,s));
-        if(first)row.addText(strings.getString(R.string.ono_tap_offer));
         // The row opens another screen, so it is browsable.
         row.setBrowsable(true);
-        // TANK ONO red on a light map, ONO yellow on a dark one; favourites stay yellow.
-        PlaceMarker.Builder marker=new PlaceMarker.Builder().setColor(star?CarColor.YELLOW:ONO_MARKER);
+        // The ONO logo stands out on the map far better than the host's small numbers.
+        PlaceMarker.Builder marker=new PlaceMarker.Builder().setIcon(logo,PlaceMarker.TYPE_IMAGE);
         row.setMetadata(new Metadata.Builder().setPlace(new Place.Builder(CarLocation.create(s.lat,s.lon))
             .setMarker(marker.build()).build()).build());
         return row.setOnClickListener(tap).build();
@@ -312,16 +317,20 @@ final class OnoScreen extends Screen {
     }
 
     private ActionStrip actions(){
+        // Icons only, so that all four fit beside the list. Four is the host's maximum: on old hosts
+        // Refresh takes the place of the fuel shortcut, which is also in the settings.
         ActionStrip.Builder strip=new ActionStrip.Builder()
-            .addAction(action(product(),R.drawable.ic_fuel,()->push(new OnoPages.Fuel(getCarContext(),strings,prices,product()))))
-            .addAction(action(strings.getString(R.string.ono_stars),R.drawable.ono_star,()->push(new OnoPages.Favorites(getCarContext(),strings,this))))
-            .addAction(action(strings.getString(R.string.ono_all),R.drawable.ono_list,this::all));
+            .addAction(action(R.drawable.ono_gear,()->push(new OnoSettings(getCarContext(),this))));
+        if(api()>=CarAppApiLevels.LEVEL_5)
+            strip.addAction(action(R.drawable.ic_fuel,()->push(new OnoPages.Fuel(getCarContext(),strings,prices,product()))));
+        strip.addAction(action(R.drawable.ono_star,()->push(new OnoPages.Favorites(getCarContext(),strings,this))))
+            .addAction(action(R.drawable.ono_list,this::all));
         if(api()<CarAppApiLevels.LEVEL_5)strip.addAction(new Action.Builder().setTitle(strings.getString(R.string.ono_refresh))
             .setOnClickListener(this::driverRefresh).build());
         return strip.build();
     }
-    private Action action(String title,int icon,OnClickListener click){
-        return new Action.Builder().setTitle(title).setIcon(new CarIcon.Builder(IconCompat.createWithResource(getCarContext(),icon))
+    private Action action(int icon,OnClickListener click){
+        return new Action.Builder().setIcon(new CarIcon.Builder(IconCompat.createWithResource(getCarContext(),icon))
             .setTint(CarColor.DEFAULT).build()).setOnClickListener(click).build();
     }
     private void push(Screen screen){
@@ -364,6 +373,12 @@ final class OnoScreen extends Screen {
         }catch(RuntimeException ex){
             CarToast.makeText(getCarContext(),strings.getString(R.string.ono_nav_error),CarToast.LENGTH_LONG).show();
         }
+    }
+
+    /** Fuel, filters or language changed in the settings: the list is built anew. */
+    void settingsChanged(){
+        resort=true;
+        update(true);
     }
 
     void toggleStar(Station s){
