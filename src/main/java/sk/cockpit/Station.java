@@ -30,6 +30,12 @@ final class Station {
         return 12742*Math.asin(Math.sqrt(Math.min(1,h)));
     }
 
+    static List<Station> parsedForTest(double[][] points){
+        List<Station> list=new ArrayList<>();
+        for(double[] p:points)list.add(new Station(p[0],p[1],"ČS "+p[0]+" "+p[1]));
+        return list;
+    }
+
     String coordinates(){ return lat+","+lon; }
 
     static List<Station> parse(String json) throws JSONException {

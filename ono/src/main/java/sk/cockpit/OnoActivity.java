@@ -138,6 +138,7 @@ public final class OnoActivity extends Activity {
         hero();
         myCar();
         savings();
+        trip();
 
         section(getString(R.string.ono_settings));
         boolean fine=granted(Manifest.permission.ACCESS_FINE_LOCATION);
@@ -171,6 +172,43 @@ public final class OnoActivity extends Activity {
             try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.openstreetmap.org/copyright")));}
             catch(ActivityNotFoundException|SecurityException ignored){}
         });
+    }
+
+    /** The key for Mapy.com routing and the trip shared from there. */
+    private void trip(){
+        var prefs=Library.prefs(this);
+        section(getString(R.string.ono_trip_row));
+        label(getString(R.string.ono_trip_howto),14,palette.muted);
+        boolean stored=!OnoTrip.key(this).isEmpty();
+        EditText key=new EditText(this);
+        key.setSingleLine();
+        key.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setHint(stored?R.string.ono_key_stored:R.string.ono_key_hint);
+        key.setTextColor(palette.text);
+        key.setHintTextColor(palette.muted);
+        key.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
+        content.addView(key);
+        button(getString(R.string.ono_key_save),!stored,()->{
+            String text=key.getText().toString().trim();
+            if(text.isEmpty())return;
+            prefs.edit().putString(OnoTrip.KEY,text).apply();
+            build();
+        });
+        if(stored)button(getString(R.string.ono_key_remove),false,()->{
+            prefs.edit().remove(OnoTrip.KEY).apply();
+            build();
+        });
+        button(getString(R.string.ono_key_get),false,()->{
+            try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://developer.mapy.com/")));}
+            catch(ActivityNotFoundException|SecurityException ignored){}
+        });
+        if(prefs.contains(OnoTrip.LINK) || OnoTrip.saved(this,System.currentTimeMillis())!=null){
+            label(getString(R.string.ono_trip_stored),16,palette.text);
+            button(getString(R.string.ono_trip_cancel),false,()->{
+                OnoTrip.clear(this);
+                build();
+            });
+        }
     }
 
     private void header(){
