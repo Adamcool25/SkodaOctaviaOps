@@ -28,7 +28,7 @@ final class OnoTiles implements OnoMapRenderer.Tiles {
 
     OnoTiles(File cache,String version,Runnable loaded){
         folder=new File(cache,"osm-tiles");
-        agent="CockpitONO/"+version+" (sk.cockpit.ono; Android Auto)";
+        agent="CockpitONO/"+version+" (sk.cockpit.pumpy; Android Auto)";
         this.loaded=loaded;
     }
 
