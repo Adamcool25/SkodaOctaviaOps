@@ -1,10 +1,10 @@
-# Škoda AI Cockpit · 0.19.1
+# Škoda AI Cockpit · 0.23.0
 
-Nejdřív detail, pak Navigovat
+Výběr podkladové mapy
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.19.1.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.23.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
@@ -23,11 +23,11 @@ Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octav
 
 ## Na čem pracuji
 
-Stav k 17. 12. 2026
+Stav k 1. 1. 2027
 
-**ONO v autě 0.19.1** · Čeká na test
+**ONO v autě 0.23.0** · Čeká na test
 
-Klepnutí na pumpu nejdřív ukáže detail s tlačítkem Navigovat. Nový název a žluto-červený vzhled TANK ONO, filtr podle paliva, ceník i bez signálu, srovnání s průměrem ČR od ČSÚ, odhad zajížďky, úspora na nádrž a místní statistika navigací. 144 testů prošlo a aplikace je v telefonu. Čeká se na zkoušku v DHU a v Octavii. Průměr cen v okolí zatím chybí, protože neexistuje legální otevřený zdroj cen jednotlivých pump.
+Verze je vydaná v interním testu Google Play. Čeká na zkoušku v Octavii.
 
 **Průvodce pro Windows** · Čeká na test
 
@@ -65,7 +65,56 @@ Verze 0.19.1 prošla 145 místními testy. Zkoušky na telefonu, v DHU a v autě
 
 ## Historie verzí
 
-<details open><summary><b>0.19.1 · Nejdřív detail, pak Navigovat</b>  —  19. 12. 2026</summary>
+<details open><summary><b>0.23.0 · Výběr podkladové mapy</b>  —  1. 1. 2027</summary>
+
+- V nastavení v autě jde vybrat mapu Google, Mapy.com (základní, turistickou, leteckou) nebo OpenStreetMap.
+- Mapy.com potřebují vlastní klíč zadaný v telefonu.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.23.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.23.0.zip)
+
+</details>
+
+<details><summary><b>0.22.0 · Příprava pro Google Play</b>  —  31. 12. 2026</summary>
+
+- Cíl Android 16 a nový balíček sk.cockpit.pumpy pro interní test v Google Play.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.22.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.22.0.zip)
+
+</details>
+
+<details><summary><b>0.21.1 · Vzdálenost po trase</b>  —  27. 12. 2026</summary>
+
+- Detail pumpy na sdílené trase ukazuje vzdálenost po trase místo vzdušnou čarou.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.21.1.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.21.1.zip)
+
+</details>
+
+<details><summary><b>0.21.0 · Pumpy po trase z Mapy.com</b>  —  27. 12. 2026</summary>
+
+- Cíl sdílený z Mapy.com ukáže TANK ONO po trase s kilometry po silnici. Potřebuje vlastní klíč Mapy.com.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.21.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.21.0.zip)
+
+</details>
+
+<details><summary><b>0.20.0 · Nastavení v autě</b>  —  27. 12. 2026</summary>
+
+- Ozubené kolečko v Android Auto, kratší záhlaví a logo ONO na mapě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.20.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.20.0.zip)
+
+</details>
+
+<details><summary><b>0.19.2 · Srozumitelnější úspora</b>  —  27. 12. 2026</summary>
+
+- Detail pumpy jasně píše, kolik ušetříš nebo připlatíš. Palivo a objem nádrže jsou pohromadě v části Moje auto.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.19.2.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.19.2.zip)
+
+</details>
+
+<details><summary><b>0.19.1 · Nejdřív detail, pak Navigovat</b>  —  19. 12. 2026</summary>
 
 - Klepnutí na pumpu v Android Auto otevře detail s cenou, srovnáním s průměrem ČR, vzdáleností a zajížďkou. Navigace se spustí až velkým tlačítkem Navigovat.
 - Navigaci otevře Android Auto v aplikaci, kterou v autě používáš, například Mapy.com. Aplikace ONO si konkrétní navigaci vybrat nemůže. Zatím ověřeno testy, ne v DHU ani v autě.
