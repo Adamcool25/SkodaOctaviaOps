@@ -80,5 +80,11 @@
     <string name="ono_needs_title">Pumpa musí mať</string>
     <string name="ono_language_title">Jazyk</string>
     <string name="ono_auto_nav_short">Hneď navigovať k najbližšej</string>
-    <string name="ono_osm_switch">Mapa OpenStreetMap (skúšobná)</string>
+    <string name="ono_map_title">Podkladová mapa</string>
+    <string name="ono_map_google">Google (mapa Android Auto)</string>
+    <string name="ono_map_mapy">Mapy.com základná</string>
+    <string name="ono_map_outdoor">Mapy.com turistická</string>
+    <string name="ono_map_aerial">Mapy.com letecká</string>
+    <string name="ono_map_osm">OpenStreetMap</string>
+    <string name="ono_map_needs_key">V telefóne vložte kľúč Mapy.com</string>
 </resources>

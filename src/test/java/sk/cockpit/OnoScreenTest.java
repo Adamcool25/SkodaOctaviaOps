@@ -29,7 +29,7 @@ public class OnoScreenTest {
         assertEquals(".OnoService",service.getAttribute("android:name"));
         assertEquals("true",service.getAttribute("android:exported"));
         assertEquals(CarAppService.CATEGORY_POI_APP,((Element)service.getElementsByTagName("category").item(0)).getAttribute("android:name"));
-        // 0.19.0: the visible name "ONO v autě" comes from a string; the package id stays for updates.
+        // The visible name comes from a string; the Play package id (0.22.0) is permanent after the first upload.
         assertEquals("@string/ono_app_name",((Element)ono.getElementsByTagName("application").item(0)).getAttribute("android:label"));
         var permissions=new java.util.HashSet<String>();
         var uses=ono.getElementsByTagName("uses-permission");
@@ -37,6 +37,6 @@ public class OnoScreenTest {
         assertTrue("The host draws the map only with this permission",permissions.contains("androidx.car.app.MAP_TEMPLATES"));
         assertTrue(permissions.contains("android.permission.ACCESS_FINE_LOCATION"));
         var gradle=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("ono/build.gradle")));
-        assertTrue(gradle.contains("applicationId \"sk.cockpit.ono\""));
+        assertTrue(gradle.contains("applicationId \"sk.cockpit.pumpy\""));
     }
 }

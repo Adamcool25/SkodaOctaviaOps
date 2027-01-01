@@ -96,7 +96,7 @@ public final class FuelActivity extends Activity {
         action(content,getString(R.string.station_directory),false,()->open(SITE+"cz/index.php?page=pumpy"));
         action(content,getString(R.string.official),false,()->open(SITE));
         // The separate Cockpit ONO app has no music screen to return to.
-        if(!getPackageName().endsWith(".ono"))action(content,getString(R.string.back_music),false,this::finish);
+        if(!Language.pumpApp(this))action(content,getString(R.string.back_music),false,this::finish);
         TextView credit=label(content,"© OpenStreetMap contributors · ODbL 1.0 ↗",15);
         credit.setOnClickListener(v->open("https://www.openstreetmap.org/copyright"));
         setContentView(scroll);

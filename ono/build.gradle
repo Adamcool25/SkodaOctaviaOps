@@ -3,17 +3,17 @@ plugins { id "com.android.application" }
 // This second package carries only TANK ONO and shares the code and resources of the main app.
 android {
  namespace "sk.cockpit"
- compileSdk 35
+ compileSdk 36
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  buildFeatures { buildConfig true }
  bundle { language { enableSplit = false } }
  testOptions { unitTests.includeAndroidResources = true }
  defaultConfig {
-  applicationId "sk.cockpit.ono"
+  applicationId "sk.cockpit.pumpy"
   minSdk 26
-  targetSdk 35
-  versionCode 29
-  versionName "0.21.1"
+  targetSdk 36
+  versionCode 31
+  versionName "0.23.0"
  }
  sourceSets.main {
   java.srcDirs = ["../src/main/java", "src/main/java"]
