@@ -1,5 +1,5 @@
 {
-  "updated":"2026-12-17",
+  "updated":"2027-01-01",
   "tests":145,
   "tested":"0.19.1",
   "roadmap":[
@@ -12,7 +12,7 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octavii IV.",
   "tasks":[
-    ["Čeká na test","ONO v autě 0.19.1","Klepnutí na pumpu nejdřív ukáže detail s tlačítkem Navigovat. Nový název a žluto-červený vzhled TANK ONO, filtr podle paliva, ceník i bez signálu, srovnání s průměrem ČR od ČSÚ, odhad zajížďky, úspora na nádrž a místní statistika navigací. 144 testů prošlo a aplikace je v telefonu. Čeká se na zkoušku v DHU a v Octavii. Průměr cen v okolí zatím chybí, protože neexistuje legální otevřený zdroj cen jednotlivých pump."],
+    ["Čeká na test","ONO v autě 0.23.0","Verze je vydaná v interním testu Google Play. Čeká na zkoušku v Octavii."],
     ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.16.0.zip","Stáhnout průvodce Wi-Fi a USB"],
     ["Hotovo","24 původně schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
     ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalaci na Galaxy už majitel potvrdil. Verze 0.16.0 čeká na vyzkoušení. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.16.0.zip","Stáhnout pro Galaxy S24 Ultra"],
@@ -23,6 +23,12 @@
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha."]
   ],
   "releases":[
+    ["0.23.0","2027-01-01","Výběr podkladové mapy","V nastavení v autě jde vybrat mapu Google, Mapy.com (základní, turistickou, leteckou) nebo OpenStreetMap.","Mapy.com potřebují vlastní klíč zadaný v telefonu."],
+    ["0.22.0","2026-12-31","Příprava pro Google Play","Cíl Android 16 a nový balíček sk.cockpit.pumpy pro interní test v Google Play."],
+    ["0.21.1","2026-12-27","Vzdálenost po trase","Detail pumpy na sdílené trase ukazuje vzdálenost po trase místo vzdušnou čarou."],
+    ["0.21.0","2026-12-27","Pumpy po trase z Mapy.com","Cíl sdílený z Mapy.com ukáže TANK ONO po trase s kilometry po silnici. Potřebuje vlastní klíč Mapy.com."],
+    ["0.20.0","2026-12-27","Nastavení v autě","Ozubené kolečko v Android Auto, kratší záhlaví a logo ONO na mapě."],
+    ["0.19.2","2026-12-27","Srozumitelnější úspora","Detail pumpy jasně píše, kolik ušetříš nebo připlatíš. Palivo a objem nádrže jsou pohromadě v části Moje auto."],
     ["0.19.1","2026-12-19","Nejdřív detail, pak Navigovat","Klepnutí na pumpu v Android Auto otevře detail s cenou, srovnáním s průměrem ČR, vzdáleností a zajížďkou. Navigace se spustí až velkým tlačítkem Navigovat.","Navigaci otevře Android Auto v aplikaci, kterou v autě používáš, například Mapy.com. Aplikace ONO si konkrétní navigaci vybrat nemůže. Zatím ověřeno testy, ne v DHU ani v autě."],
     ["0.19.0","2026-12-17","ONO v autě","Aplikace pro pumpy se teď jmenuje ONO v autě a má barvy TANK ONO. U ceny vidíš, o kolik je levnější než týdenní průměr ČR od ČSÚ, a kolik ušetříš na plné nádrži.","V telefonu vybereš, co musí pumpa mít (nafta, Natural 95, 98, LPG, AdBlue, CNG, myčka). Ceník funguje i bez signálu s časem poslední aktualizace. Za jízdy uvidíš odhad zajížďky v minutách. Klepnutí Natankováno sčítá úsporu za měsíc a rok. Statistika navigací zůstává jen v telefonu. Zatím ověřeno testy, ne v DHU ani v autě."],
     ["0.18.0","2026-12-17","Pumpa na jedno klepnutí","Cockpit ONO v Android Auto ukáže mapu s tvou polohou a pumpami TANK ONO. Nejlepší pumpa je nahoře a jedno klepnutí spustí navigaci v aplikaci, kterou vybere Android Auto.","Při jízdě mají přednost pumpy před tebou a seznam se zbytečně nepřeskládá. Pokud auto posílá dojezd, uvidíš ho v nadpisu a pumpy mimo dosah půjdou na konec. V autě změníš palivo, otevřeš oblíbené i všechny pumpy. Zatím ověřeno testy, ne v DHU ani v autě."],
