@@ -53,6 +53,23 @@ public class OnoOsmMapTest {
         assertEquals(list.getSingleList().getItems().size(),screen.pins(screen.board()).size());
     }
 
+    @Test public void chosenBaseMapDecidesTheTemplateAndTheTiles(){
+        var app=RuntimeEnvironment.getApplication();
+        Library.prefs(app).edit().putString(OnoBaseMap.PREF,"mapy-aerial").commit();
+        assertEquals(OnoBaseMap.GOOGLE,OnoBaseMap.current(app)); // no key yet
+        Library.prefs(app).edit().putString(OnoTrip.KEY,"test-key").commit();
+        assertEquals(OnoBaseMap.MAPY_AERIAL,OnoBaseMap.current(app));
+        assertTrue(screen(CarAppApiLevels.LEVEL_7).onGetTemplate() instanceof MapWithContentTemplate);
+        var tiles=new OnoTiles(app.getCacheDir(),"test",()->{},OnoBaseMap.MAPY_AERIAL,"test-key");
+        assertEquals("https://api.mapy.com/v1/maptiles/aerial/256/9/275/173",tiles.url(9,275,173));
+        assertFalse(tiles.darkens());
+        assertTrue(tiles.credit().contains("Seznam.cz"));
+        tiles.close();
+        // The choice wins over the former trial switch.
+        Library.prefs(app).edit().putBoolean(OnoScreen.OSM,true).putString(OnoBaseMap.PREF,"google").commit();
+        assertTrue(screen(CarAppApiLevels.LEVEL_7).onGetTemplate() instanceof PlaceListMapTemplate);
+    }
+
     @Test public void framedPumpsStayInsideTheUncoveredArea(){
         OnoMapRenderer renderer=new OnoMapRenderer(160);
         Rect area=new Rect(400,0,1280,720);

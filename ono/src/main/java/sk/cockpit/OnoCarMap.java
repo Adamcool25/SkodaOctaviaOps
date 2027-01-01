@@ -11,7 +11,7 @@ import androidx.car.app.SurfaceContainer;
 import java.util.*;
 import java.util.function.IntConsumer;
 
-/** The trial map on the car's surface: it follows the list until the driver moves the map. */
+/** ONO's own map on the car's surface: it follows the list until the driver moves the map. */
 final class OnoCarMap implements SurfaceCallback {
     private final CarContext car;
     private final Handler main;
@@ -43,7 +43,6 @@ final class OnoCarMap implements SurfaceCallback {
             return;
         }
         active=on;
-        if(on && tiles==null)tiles=new OnoTiles(car.getCacheDir(),BuildConfig.VERSION_NAME,()->main.post(this::redraw));
         if(!on)close();
     }
 
@@ -55,6 +54,11 @@ final class OnoCarMap implements SurfaceCallback {
     }
 
     void show(List<OnoMapRenderer.Pin> next,double[] position,float course){
+        OnoBaseMap chosen=OnoBaseMap.current(car);
+        if(tiles==null || tiles.map()!=chosen){
+            if(tiles!=null)tiles.close();
+            tiles=new OnoTiles(car.getCacheDir(),BuildConfig.VERSION_NAME,()->main.post(this::redraw),chosen,OnoBaseMap.key(car));
+        }
         pins=next;
         here=position;
         heading=course;

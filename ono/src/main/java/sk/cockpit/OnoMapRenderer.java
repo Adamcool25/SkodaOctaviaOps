@@ -4,8 +4,8 @@ import android.graphics.*;
 import java.util.*;
 
 /**
- * Draws the trial OpenStreetMap view: tiles, price labels of the pumps, the driver and the
- * OpenStreetMap credit. Everything that matters stays inside the area the host leaves uncovered.
+ * Draws ONO's own map view: tiles, price labels of the pumps, the driver and the map's
+ * credit. Everything that matters stays inside the area the host leaves uncovered.
  */
 final class OnoMapRenderer {
     static final int TILE=256;
@@ -15,7 +15,13 @@ final class OnoMapRenderer {
     static final String CREDIT="© OpenStreetMap contributors";
 
     /** A loaded tile, or null while it is on the way. */
-    interface Tiles { Bitmap tile(int zoom,int x,int y); }
+    interface Tiles {
+        Bitmap tile(int zoom,int x,int y);
+        /** Whom the map has to name. */
+        default String credit(){return CREDIT;}
+        /** Whether a dark car screen gets the map inverted. */
+        default boolean darkens(){return true;}
+    }
 
     /** One pump on the map. */
     static final class Pin {
@@ -96,7 +102,7 @@ final class OnoMapRenderer {
         tiles(canvas,width,height,area,camera,tiles,dark);
         pins(canvas,area,camera,pins,dark);
         if(here!=null)driver(canvas,screen(here[0],here[1],camera,area),heading);
-        credit(canvas,area,dark);
+        credit(canvas,area,tiles.credit(),dark);
     }
 
     private void tiles(Canvas canvas,int width,int height,Rect area,Camera camera,Tiles tiles,boolean dark){
@@ -105,7 +111,7 @@ final class OnoMapRenderer {
         double left=worldX(camera.lon,level)/TILE*size-area.exactCenterX();
         double top=worldY(camera.lat,level)/TILE*size-area.exactCenterY();
         int count=1<<level;
-        paint.setColorFilter(dark?night():null);
+        paint.setColorFilter(dark && tiles.darkens()?night():null);
         for(int x=(int)Math.floor(left/size);x*size<left+width;x++){
             for(int y=(int)Math.floor(top/size);y*size<top+height;y++){
                 if(y<0 || y>=count)continue;
@@ -219,14 +225,14 @@ final class OnoMapRenderer {
         canvas.restore();
     }
 
-    /** OpenStreetMap asks for a visible credit on the map. */
-    private void credit(Canvas canvas,Rect area,boolean dark){
+    /** The map's owners ask for a visible credit on the map. */
+    private void credit(Canvas canvas,Rect area,String credit,boolean dark){
         text(11,false,0);
-        float wide=paint.measureText(CREDIT),pad=4*density;
+        float wide=paint.measureText(credit),pad=4*density;
         paint.setColor(dark?0xCC000000:0xCCFFFFFF);
         canvas.drawRect(area.right-wide-2*pad,area.bottom-18*density,area.right,area.bottom,paint);
         paint.setColor(dark?0xFFECECEC:0xFF222222);
-        canvas.drawText(CREDIT,area.right-wide-pad,area.bottom-5*density,paint);
+        canvas.drawText(credit,area.right-wide-pad,area.bottom-5*density,paint);
     }
 
     /** The pin under a tap, or -1. */

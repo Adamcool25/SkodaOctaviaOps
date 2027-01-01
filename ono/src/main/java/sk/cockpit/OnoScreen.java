@@ -45,7 +45,7 @@ final class OnoScreen extends Screen {
     private long visibleSince;
     private int reorders=REORDERS;
     private List<String> shown=Collections.emptyList();
-    /** Switch of the trial OpenStreetMap view, off unless the driver turns it on. */
+    /** The former switch of the OpenStreetMap trial, still read for drivers who turned it on. */
     static final String OSM="onoOsmMap";
     private OnoCarMap map;
     private final Map<String,Double> drawn=new HashMap<>();
@@ -251,9 +251,9 @@ final class OnoScreen extends Screen {
         if(s!=null)navigate(s,true);
     }
 
-    /** The trial map needs a host with Car API 7; older ones keep the host's own map. */
+    /** ONO's own map needs a host with Car API 7; older ones keep the host's own map. */
     boolean osm(){
-        return api()>=CarAppApiLevels.LEVEL_7 && Library.prefs(getCarContext()).getBoolean(OSM,false);
+        return api()>=CarAppApiLevels.LEVEL_7 && OnoBaseMap.current(getCarContext())!=OnoBaseMap.GOOGLE;
     }
 
     private Template osmTemplate(){

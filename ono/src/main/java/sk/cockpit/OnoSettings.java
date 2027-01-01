@@ -18,7 +18,7 @@ import java.util.*;
 final class OnoSettings extends Screen {
     static final String ROOT="settings";
     static final int[] TANKS={40,45,50,55,60,66,70,80};
-    enum Page { MAIN, FUEL, TANK, NEEDS, LANGUAGE }
+    enum Page { MAIN, FUEL, TANK, NEEDS, LANGUAGE, MAP }
 
     private final OnoScreen home;
     private final Page page;
@@ -48,6 +48,7 @@ final class OnoSettings extends Screen {
             case TANK -> R.string.ono_tank_title;
             case NEEDS -> R.string.ono_needs_title;
             case LANGUAGE -> R.string.ono_language_title;
+            case MAP -> R.string.ono_map_title;
         };
         return new ListTemplate.Builder().setTitle(strings.getString(title)).setHeaderAction(Action.BACK)
             .setSingleList(list.build()).build();
@@ -63,6 +64,8 @@ final class OnoSettings extends Screen {
             case MAIN -> {
                 rows.add(open(strings.getString(R.string.ono_fuel_title),
                     fuel==null?strings.getString(R.string.ono_fuel_auto):fuel,Page.FUEL));
+                if(OnoScreen.api(getCarContext())>=CarAppApiLevels.LEVEL_7)rows.add(open(strings.getString(R.string.ono_map_title),
+                    strings.getString(OnoBaseMap.current(c).title()),Page.MAP));
                 rows.add(open(strings.getString(R.string.ono_tank_title),OnoSavings.tank(c)+" l",Page.TANK));
                 Set<String> needs=OnoFilter.needs(c);
                 rows.add(open(strings.getString(R.string.ono_needs_title),
@@ -72,8 +75,6 @@ final class OnoSettings extends Screen {
                 rows.add(open(strings.getString(R.string.ono_language_title),
                     languageName(strings,prefs.getString("language","system")),Page.LANGUAGE));
                 rows.add(toggle(strings.getString(R.string.ono_stats_switch),OnoStats.allowed(c),on->OnoStats.consent(c,on)));
-                if(OnoScreen.api(getCarContext())>=CarAppApiLevels.LEVEL_7)rows.add(toggle(strings.getString(R.string.ono_osm_switch),
-                    prefs.getBoolean(OnoScreen.OSM,false),on->prefs.edit().putBoolean(OnoScreen.OSM,on).apply()));
                 String month=OnoSavings.month(java.time.LocalDate.now());
                 if(OnoSavings.fills(c,month)>0)rows.add(new Row.Builder().setTitle(strings.getString(R.string.ono_undo))
                     .setOnClickListener(()->{OnoSavings.undo(c);invalidate();}).build());
@@ -99,6 +100,18 @@ final class OnoSettings extends Screen {
                     if(on)chosen.add(need);else chosen.remove(need);
                     prefs.edit().putStringSet(OnoFilter.PREF,chosen).apply();
                 }));
+            }
+            case MAP -> {
+                boolean key=!OnoBaseMap.key(c).isEmpty();
+                for(OnoBaseMap map:OnoBaseMap.values()){
+                    String name=strings.getString(map.title());
+                    if(map.mapset!=null && !key)rows.add(new Row.Builder().setTitle(name)
+                        .addText(strings.getString(R.string.ono_map_needs_key))
+                        .setOnClickListener(()->CarToast.makeText(getCarContext(),
+                            strings.getString(R.string.ono_map_needs_key),CarToast.LENGTH_LONG).show()).build());
+                    else rows.add(choice(strings,name,null,map==OnoBaseMap.current(c),
+                        ()->prefs.edit().putString(OnoBaseMap.PREF,map.id).apply()));
+                }
             }
             case LANGUAGE -> {
                 for(String tag:new String[]{"system","cs","sk"})rows.add(choice(strings,languageName(strings,tag),null,

@@ -1,3 +1,6 @@
+# 0.23.0
+V ozubenom koliesku v aute pribudol výber podkladovej mapy ONO: Google (mapa Android Auto), Mapy.com základná, turistická a letecká, OpenStreetMap. Mapy.com používajú vlastný kľúč vodiča a dlaždice sa podľa podmienok neukladajú do telefónu. Namiesto loga Mapy.com je zatiaľ len text.
+
 # 0.22.0
 Príprava na interný test v Google Play, lebo auto neukáže Car App Library aplikáciu nainštalovanú mimo dôveryhodného zdroja: cieľ Android 16 a nové meno balíka `sk.cockpit.pumpy` (inštaluje sa ako samostatná aplikácia, kľúč Mapy.com treba zadať znova). Testy a lint prešli; v telefóne, DHU ani aute táto verzia ešte neoverená.
 
