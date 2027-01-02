@@ -1,3 +1,6 @@
+# 0.24.0
+Na mapách Mapy.com v aute je v ľavom dolnom rohu ich oficiálne logo, ako to žiadajú podmienky; autorské práva ostávajú textom vpravo dole.
+
 # 0.23.0
 V ozubenom koliesku v aute pribudol výber podkladovej mapy ONO: Google (mapa Android Auto), Mapy.com základná, turistická a letecká, OpenStreetMap. Mapy.com používajú vlastný kľúč vodiča a dlaždice sa podľa podmienok neukladajú do telefónu. Namiesto loga Mapy.com je zatiaľ len text.
 

@@ -1,5 +1,7 @@
 package sk.cockpit;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.os.Handler;
@@ -17,6 +19,7 @@ final class OnoCarMap implements SurfaceCallback {
     private final Handler main;
     private final IntConsumer tapped;
     private OnoTiles tiles;
+    private Bitmap mapyLogo;
     private Surface surface;
     private OnoMapRenderer renderer;
     private int width,height;
@@ -59,10 +62,18 @@ final class OnoCarMap implements SurfaceCallback {
             if(tiles!=null)tiles.close();
             tiles=new OnoTiles(car.getCacheDir(),BuildConfig.VERSION_NAME,()->main.post(this::redraw),chosen,OnoBaseMap.key(car));
         }
+        if(renderer!=null)renderer.logo=logo();
         pins=next;
         here=position;
         heading=course;
         redraw();
+    }
+
+    /** Only Mapy.com maps carry the Mapy.com logo. */
+    private Bitmap logo(){
+        if(tiles==null || tiles.map().mapset==null)return null;
+        if(mapyLogo==null)mapyLogo=BitmapFactory.decodeResource(car.getResources(),R.drawable.ono_mapy_logo);
+        return mapyLogo;
     }
 
     @Override public void onSurfaceAvailable(SurfaceContainer container){
@@ -70,6 +81,7 @@ final class OnoCarMap implements SurfaceCallback {
         width=container.getWidth();
         height=container.getHeight();
         renderer=new OnoMapRenderer(container.getDpi());
+        renderer.logo=logo();
         redraw();
     }
     @Override public void onVisibleAreaChanged(Rect area){

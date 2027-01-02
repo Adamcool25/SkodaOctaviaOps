@@ -70,6 +70,19 @@ public class OnoOsmMapTest {
         assertTrue(screen(CarAppApiLevels.LEVEL_7).onGetTemplate() instanceof PlaceListMapTemplate);
     }
 
+    @Test public void mapyLogoLiesInTheLowerLeftOfTheUncoveredArea(){
+        OnoMapRenderer renderer=new OnoMapRenderer(160);
+        renderer.logo=BitmapFactory.decodeResource(RuntimeEnvironment.getApplication().getResources(),R.drawable.ono_mapy_logo);
+        Rect area=new Rect(400,0,1190,480);
+        RectF box=renderer.logoBox(area);
+        assertEquals(30,box.height(),0.01f);
+        assertEquals(100,box.width(),0.01f);
+        assertTrue(new RectF(area).contains(box));
+        Bitmap picture=Bitmap.createBitmap(1190,480,Bitmap.Config.ARGB_8888);
+        renderer.draw(new Canvas(picture),1190,480,area,new OnoMapRenderer.Camera(50,15,10),(z,x,y)->null,List.of(),null,Float.NaN,true);
+        assertEquals(Color.WHITE,picture.getPixel((int)box.left+1,(int)box.top+1));
+    }
+
     @Test public void framedPumpsStayInsideTheUncoveredArea(){
         OnoMapRenderer renderer=new OnoMapRenderer(160);
         Rect area=new Rect(400,0,1280,720);
