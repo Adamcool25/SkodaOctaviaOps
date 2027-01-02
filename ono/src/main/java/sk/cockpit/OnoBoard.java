@@ -81,6 +81,12 @@ final class OnoBoard {
         all.sort(Comparator.comparingDouble(this::km));
     }
 
+    /** Road kilometres from this pump to the next one on the route, NaN after the last one. */
+    double nextAfter(Station s){
+        int at=all.indexOf(s);
+        return at<0 || at+1>=all.size()?Double.NaN:km(all.get(at+1))-km(s);
+    }
+
     double km(Station s){
         Double value=km.get(s.name);
         return value==null?Double.NaN:value;
@@ -191,6 +197,9 @@ final class OnoBoard {
     /** Hands the station to the navigation app the driver uses in Android Auto. */
     static Intent navigation(Station s){
         return new Intent(CarContext.ACTION_NAVIGATE,Uri.parse("geo:"+s.coordinates()));
+    }
+    static Intent navigation(double lat,double lon){
+        return new Intent(CarContext.ACTION_NAVIGATE,Uri.parse("geo:"+lat+","+lon));
     }
 
     /** The TANK ONO fuel that matches what the car reports, or null. */

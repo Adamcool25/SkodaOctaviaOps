@@ -1,3 +1,6 @@
+# 0.25.0
+Keď ONO naviguje k pumpe pri zdieľanej trase, v aute je navrchu „Pokračovať do cieľa“; zastávky trasy sa navigácii odovzdať nedajú. Pumpy na trase ukazujú, ako ďaleko je ďalšie ONO, alebo že je posledné. Ceny sa po výpadku signálu a počas dlhej jazdy skúšajú stiahnuť znova. Po zastavení si zoznam 3 minúty pamätá smer jazdy. Overené testami, v DHU ani v aute zatiaľ nie.
+
 # 0.24.0
 Na mapách Mapy.com v aute je v ľavom dolnom rohu ich oficiálne logo, ako to žiadajú podmienky; autorské práva ostávajú textom vpravo dole.
 

@@ -12,7 +12,7 @@
   ],
   "milestone":"Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octavii IV.",
   "tasks":[
-    ["Čeká na test","ONO v autě 0.24.0","Verze je vydaná v interním testu Google Play. Čeká na zkoušku v Octavii."],
+    ["Čeká na test","ONO v autě 0.25.0","Čtyři vylepšení za jízdy jsou hotová a otestovaná. V interním testu Google Play je zatím 0.24.0, která čeká na zkoušku v Octavii."],
     ["Čeká na test","Průvodce pro Windows","Rozbal ZIP a spusť Cockpit-Connect.cmd. W spustí připojení přes Wi-Fi, U zkontroluje USB. Na telefonu, který už je spárovaný, vyber po W možnost A.","Cockpit-Connect-0.16.0.zip","Stáhnout průvodce Wi-Fi a USB"],
     ["Hotovo","24 původně schválených funkcí v aplikaci a nástrojích","Nově můžeš přesouvat karty telefonu, počítat cenu tankování a ukládat záložky audioknih. Ověření na telefonu a v autě pokračuje."],
     ["Čeká na test","Aktualizace na Galaxy S24 Ultra","Instalaci na Galaxy už majitel potvrdil. Verze 0.16.0 čeká na vyzkoušení. Návod pro Wi-Fi najdeš níže.","Cockpit-S24-USB-0.16.0.zip","Stáhnout pro Galaxy S24 Ultra"],
@@ -23,6 +23,7 @@
     ["Hotovo","Hudba po odpojení","Otevření ChatGPT z Cockpitu zruší čekající obnovení přehrávání. V simulaci se zvukový výstup Bluetooth připojil o tři sekundy později. Přehrávač pokračoval na uloženém místě. Po ručním spuštění a pauze nebo dalším odpojení zůstal zticha."]
   ],
   "releases":[
+    ["0.25.0","2027-01-02","Za jízdy","Po navigaci k pumpě jedno klepnutí na Pokračovat do cíle.","Na trase je vidět, za kolik km je další ONO. Ceny se po výpadku signálu zkusí znovu a na semaforu se neztratí směr jízdy. Zatím ověřeno testy, ne v DHU ani v autě."],
     ["0.24.0","2027-01-02","Logo Mapy.com","Mapy Mapy.com v autě ukazují jejich oficiální logo, jak to vyžadují podmínky."],
     ["0.23.0","2027-01-01","Výběr podkladové mapy","V nastavení v autě jde vybrat mapu Google, Mapy.com (základní, turistickou, leteckou) nebo OpenStreetMap.","Mapy.com potřebují vlastní klíč zadaný v telefonu."],
     ["0.22.0","2026-12-31","Příprava pro Google Play","Cíl Android 16 a nový balíček sk.cockpit.pumpy pro interní test v Google Play."],

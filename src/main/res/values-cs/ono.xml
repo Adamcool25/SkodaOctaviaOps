@@ -32,4 +32,8 @@
     <string name="ono_share_offline">Bez internetu. Odkaz si nechám a otevřu ho později.</string>
     <string name="ono_share_unknown">Z tohoto odkazu neumím přečíst cíl.</string>
     <string name="ono_distance_route">Vzdálenost po trase</string>
+    <string name="ono_drive_on">Pokračovat do cíle</string>
+    <string name="ono_drive_on_text">Zpět na trasu z Mapy.com</string>
+    <string name="ono_next_pump">další ONO za %1$d km</string>
+    <string name="ono_last_pump">poslední ONO na trase</string>
 </resources>

@@ -27,8 +27,15 @@ final class OnoScreen extends Screen {
     static final long PRICES_FRESH=TimeUnit.MINUTES.toMillis(20);
     /** How long the screen waits for a position and prices before it shows what it has. */
     static final long WAIT=3500;
+    /** While the screen is open: how often it looks whether prices are due, and how old they may grow. */
+    static final long PRICES_CHECK=TimeUnit.MINUTES.toMillis(1),PRICES_AGAIN=TimeUnit.MINUTES.toMillis(30);
     /** Automatic reorders per visit; each one counts against the host's template limit. */
     static final int REORDERS=2;
+    /** A stopped car keeps its direction this long and this near to where it last moved. */
+    static final long HEADING_KEEP=TimeUnit.MINUTES.toMillis(3);
+    static final double HEADING_KEEP_KM=0.3;
+    /** The last position with a direction. */
+    private Location moving;
 
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -36,6 +43,12 @@ final class OnoScreen extends Screen {
     private final OnoLocator locator;
     final OnoCar car=new OnoCar();
     private final boolean load;
+    private final Runnable priceCheck=new Runnable(){
+        @Override public void run(){
+            if(stations!=null && pricesDue(prices,System.currentTimeMillis()))refreshPrices(true);
+            main.postDelayed(this,PRICES_CHECK);
+        }
+    };
     List<Station> stations;
     FuelPrices prices;
     OnoAverage average=OnoAverage.BUNDLED;
@@ -89,6 +102,7 @@ final class OnoScreen extends Screen {
             @Override public void onStop(LifecycleOwner owner){
                 locator.stop();
                 OnoScreen.this.car.stop();
+                main.removeCallbacks(priceCheck);
             }
         });
     }
@@ -126,6 +140,8 @@ final class OnoScreen extends Screen {
         car.start(getCarContext(),main::post,()->update(true));
         if(stations!=null)refreshPrices(false);
         main.postDelayed(()->{waited=true;update(true);},WAIT);
+        main.removeCallbacks(priceCheck);
+        main.postDelayed(priceCheck,PRICES_CHECK);
     }
 
     private void refreshPrices(boolean force){
@@ -141,11 +157,20 @@ final class OnoScreen extends Screen {
             OnoAverage national=OnoAverage.load(app,System.currentTimeMillis(),OnoAverage::download);
             main.post(()->{
                 fetching=false;
-                if(result!=null)prices=result;
                 average=national;
-                update(true);
+                pricesArrived(result);
             });
         });
+    }
+
+    static boolean pricesDue(FuelPrices prices,long now){
+        return prices==null || prices.stale || now-prices.fetched>PRICES_AGAIN;
+    }
+
+    /** A failed download gives null or the saved list: neither replaces prices already shown. */
+    void pricesArrived(FuelPrices result){
+        if(result!=null && (prices==null || !result.stale))prices=result;
+        update(true);
     }
 
     private void tripMoved(){
@@ -157,6 +182,8 @@ final class OnoScreen extends Screen {
 
     void located(Location next){
         fix=next;
+        OnoBoard.Here here=OnoBoard.Here.of(next);
+        if(here!=null && !Float.isNaN(here.heading))moving=next;
         if(load && !io.isShutdown())trip.update(next);
         update(false);
     }
@@ -180,10 +207,18 @@ final class OnoScreen extends Screen {
     Set<String> stars(){
         return new HashSet<>(Library.prefs(getCarContext()).getStringSet("onoStars",Collections.emptySet()));
     }
+    private OnoBoard.Here here(){
+        OnoBoard.Here here=OnoBoard.Here.of(fix);
+        if(here==null || !Float.isNaN(here.heading) || moving==null)return here;
+        long stopped=TimeUnit.NANOSECONDS.toMillis(fix.getElapsedRealtimeNanos()-moving.getElapsedRealtimeNanos());
+        if(stopped>HEADING_KEEP || fix.distanceTo(moving)>HEADING_KEEP_KM*1000)return here;
+        return new OnoBoard.Here(here.lat,here.lon,moving.getBearing());
+    }
+
     OnoBoard board(){
         java.text.Collator collator=java.text.Collator.getInstance(strings.getResources().getConfiguration().getLocales().get(0));
         OnoFilter filter=new OnoFilter(OnoFilter.needs(getCarContext()),services,prices);
-        OnoBoard board=new OnoBoard(stations==null?Collections.emptyList():stations,OnoBoard.Here.of(fix),stars(),product(),prices,car.rangeKm,collator::compare,filter);
+        OnoBoard board=new OnoBoard(stations==null?Collections.emptyList():stations,here(),stars(),product(),prices,car.rangeKm,collator::compare,filter);
         board.average=average;
         return board;
     }
@@ -369,6 +404,8 @@ final class OnoScreen extends Screen {
             return list.build();
         }
         drawn.clear();
+        if(showOnward())list.addItem(new Row.Builder().setTitle(strings.getString(R.string.ono_drive_on))
+            .addText(strings.getString(R.string.ono_drive_on_text)).setBrowsable(true).setOnClickListener(this::driveOn).build());
         for(String name:shown){
             Station s=board.find(name);
             OnoBoard from=board;
@@ -387,10 +424,12 @@ final class OnoScreen extends Screen {
         return list.build();
     }
 
-    /** One row is kept for the trip itself. */
+    /** Rows are kept for the trip itself and for driving on. */
     private int rowLimit(){
         int limit=limit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST,6);
-        return trip.active()?Math.max(1,limit-1):limit;
+        if(trip.active())limit--;
+        if(showOnward())limit--;
+        return Math.max(1,limit);
     }
 
     String tripText(){
@@ -454,8 +493,17 @@ final class OnoScreen extends Screen {
         else if(board.onTheWay(s))append(text,strings.getString(R.string.ono_on_way),CarColor.GREEN);
         else if(board.detourMinutes(s)>0)append(text,strings.getString(R.string.ono_detour,board.detourMinutes(s)),null);
         if(board.far(s))append(text,strings.getString(R.string.ono_far),CarColor.RED);
+        String next=next(strings,board,s);
+        if(next!=null)append(text,next,null);
         if(text.length()==0)text.append(board.price(s)==null?strings.getString(R.string.ono_no_price):board.price(s)+" Kč/l");
         return text;
+    }
+    /** On a shared route: how far the following pump is, so the driver knows whether to fill up now. */
+    static String next(Context strings,OnoBoard board,Station s){
+        if(!board.alongRoute() || board.find(s.name)==null)return null;
+        double km=board.nextAfter(s);
+        return Double.isNaN(km)?strings.getString(R.string.ono_last_pump)
+            :strings.getString(R.string.ono_next_pump,Math.max(1,Math.round(km)));
     }
     private static void append(SpannableStringBuilder text,String part,CarColor color){
         if(text.length()>0)text.append(" · ");
@@ -525,11 +573,36 @@ final class OnoScreen extends Screen {
         try{
             getCarContext().startCarApp(OnoBoard.navigation(s));
             OnoStats.navigated(getCarContext(),s.name);
+            if(trip.active()){
+                OnoTrip.stopped(getCarContext(),true);
+                settingsChanged();
+            }
             if(automatic)CarToast.makeText(getCarContext(),strings.getString(R.string.ono_auto_started,s.name),CarToast.LENGTH_LONG).show();
         }catch(RuntimeException ex){
             CarToast.makeText(getCarContext(),strings.getString(R.string.ono_nav_error),CarToast.LENGTH_LONG).show();
         }
     }
+
+    /** The shared destination to lead to again after a pump, or null. */
+    private OnoShare.Destination onward(){
+        return OnoTrip.saved(getCarContext(),System.currentTimeMillis());
+    }
+
+    /** Navigation to the destination again; stops of the shared route cannot be handed over. */
+    private void driveOn(){
+        autoDone=true;
+        OnoShare.Destination to=onward();
+        if(to==null)return;
+        try{
+            getCarContext().startCarApp(OnoBoard.navigation(to.lat,to.lon));
+            OnoTrip.stopped(getCarContext(),false);
+            settingsChanged();
+        }catch(RuntimeException ex){
+            CarToast.makeText(getCarContext(),strings.getString(R.string.ono_nav_error),CarToast.LENGTH_LONG).show();
+        }
+    }
+
+    private boolean showOnward(){return OnoTrip.stopped(getCarContext()) && onward()!=null;}
 
     /** Fuel, filters or language changed in the settings: the list is built anew. */
     void settingsChanged(){
