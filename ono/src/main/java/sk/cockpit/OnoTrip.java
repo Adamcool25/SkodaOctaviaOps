@@ -13,7 +13,7 @@ import org.json.*;
  * because the routing service does not allow keeping its results.
  */
 final class OnoTrip {
-    static final String KEY="onoMapyKey",DESTINATION="onoTrip",LINK="onoTripLink";
+    static final String KEY="onoMapyKey",DESTINATION="onoTrip",LINK="onoTripLink",STOP="onoTripStop";
     static final long KEEP=12*60*60*1000L;
     /** At most one routing request in this time. */
     static final long RETRY=60_000;
@@ -38,7 +38,7 @@ final class OnoTrip {
         try{
             JSONArray via=new JSONArray();
             for(double[] p:d.via)via.put(new JSONArray().put(p[0]).put(p[1]));
-            Library.prefs(c).edit().remove(LINK).putString(DESTINATION,new JSONObject().put("lat",d.lat)
+            Library.prefs(c).edit().remove(LINK).remove(STOP).putString(DESTINATION,new JSONObject().put("lat",d.lat)
                 .put("lon",d.lon).put("type",d.routeType).put("via",via).put("at",now).toString()).apply();
         }catch(JSONException impossible){throw new IllegalStateException(impossible);}
     }
@@ -59,12 +59,16 @@ final class OnoTrip {
 
     /** A shared link that could not be opened yet, for example without internet. */
     static void saveLink(Context c,String link){
-        Library.prefs(c).edit().remove(DESTINATION).putString(LINK,link).apply();
+        Library.prefs(c).edit().remove(DESTINATION).remove(STOP).putString(LINK,link).apply();
     }
 
     static void clear(Context c){
-        Library.prefs(c).edit().remove(DESTINATION).remove(LINK).apply();
+        Library.prefs(c).edit().remove(DESTINATION).remove(LINK).remove(STOP).apply();
     }
+
+    /** The driver left for a pump, so the navigation app no longer leads to the destination. */
+    static boolean stopped(Context c){return Library.prefs(c).getBoolean(STOP,false);}
+    static void stopped(Context c,boolean on){Library.prefs(c).edit().putBoolean(STOP,on).apply();}
 
     private final Context context;
     private final Executor io,main;

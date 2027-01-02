@@ -148,6 +148,8 @@ final class OnoPages {
                 if(board.behind(station))far.addText(strings.getString(R.string.ono_behind));
                 else if(board.onTheWay(station))far.addText(strings.getString(R.string.ono_on_way));
                 else if(board.detourMinutes(station)>0)far.addText(strings.getString(R.string.ono_detour,board.detourMinutes(station)));
+                String next=OnoScreen.next(strings,board,station);
+                if(next!=null)far.addText(next);
                 pane.addRow(far.build());
             }
             Map<String,String> all=board.prices==null?null:board.prices.stations.get(station.name);

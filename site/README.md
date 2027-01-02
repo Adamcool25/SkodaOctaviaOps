@@ -1,10 +1,10 @@
-# Škoda AI Cockpit · 0.24.0
+# Škoda AI Cockpit · 0.25.0
 
-Logo Mapy.com
+Za jízdy
 
 [Otevřít web](https://adamcool25.github.io/SkodaOctaviaOps/) · [Jak spustit Cockpit v autě](https://adamcool25.github.io/SkodaOctaviaOps/#auto)
 
-[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.24.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
+[**Stáhnout APK**](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.25.0.apk)　·　[Interaktivní web ke stažení](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/main/site/index.html)　·　[Výsledky testů](../TEST_RESULTS.md)
 
 [Schválit funkce a doplnit poznámky](https://adamcool25.github.io/SkodaOctaviaOps/#review)
 
@@ -25,9 +25,9 @@ Verze 1.0 počká na zkoušku Cockpit ONO s Galaxy S24 Ultra ve skutečné Octav
 
 Stav k 2. 1. 2027
 
-**ONO v autě 0.24.0** · Čeká na test
+**ONO v autě 0.25.0** · Čeká na test
 
-Verze je vydaná v interním testu Google Play. Čeká na zkoušku v Octavii.
+Čtyři vylepšení za jízdy jsou hotová a otestovaná. V interním testu Google Play je zatím 0.24.0, která čeká na zkoušku v Octavii.
 
 **Průvodce pro Windows** · Čeká na test
 
@@ -65,7 +65,16 @@ Verze 0.19.1 prošla 145 místními testy. Zkoušky na telefonu, v DHU a v autě
 
 ## Historie verzí
 
-<details open><summary><b>0.24.0 · Logo Mapy.com</b>  —  2. 1. 2027</summary>
+<details open><summary><b>0.25.0 · Za jízdy</b>  —  2. 1. 2027</summary>
+
+- Po navigaci k pumpě jedno klepnutí na Pokračovat do cíle.
+- Na trase je vidět, za kolik km je další ONO. Ceny se po výpadku signálu zkusí znovu a na semaforu se neztratí směr jízdy. Zatím ověřeno testy, ne v DHU ani v autě.
+
+[APK](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-0.25.0.apk) · [Zdrojový kód](https://github.com/Adamcool25/SkodaOctaviaOps/raw/refs/heads/builds/Cockpit-source-0.25.0.zip)
+
+</details>
+
+<details><summary><b>0.24.0 · Logo Mapy.com</b>  —  2. 1. 2027</summary>
 
 - Mapy Mapy.com v autě ukazují jejich oficiální logo, jak to vyžadují podmínky.
 

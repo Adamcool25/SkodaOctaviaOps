@@ -12,8 +12,8 @@ android {
   applicationId "sk.cockpit.pumpy"
   minSdk 26
   targetSdk 36
-  versionCode 32
-  versionName "0.24.0"
+  versionCode 33
+  versionName "0.25.0"
  }
  sourceSets.main {
   java.srcDirs = ["../src/main/java", "src/main/java"]
