@@ -17,7 +17,7 @@ import java.util.concurrent.*;
 final class OnoTiles implements OnoMapRenderer.Tiles {
     static final String URL_PATTERN="https://tile.openstreetmap.org/%d/%d/%d.png";
     static final String MAPY_URL="https://api.mapy.com/v1/maptiles/%s/256/%d/%d/%d";
-    static final String MAPY_CREDIT="Mapy.com · © Seznam.cz a.s. a další";
+    static final String MAPY_CREDIT="© Seznam.cz a.s. a další";
     static final long KEEP=TimeUnit.DAYS.toMillis(7);
     private static final long RETRY=TimeUnit.SECONDS.toMillis(30);
 

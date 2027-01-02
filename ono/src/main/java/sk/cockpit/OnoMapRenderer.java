@@ -51,6 +51,8 @@ final class OnoMapRenderer {
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     /** Screen pixels per map pixel, so that the map's own names stay readable on dense screens. */
     private final float density;
+    /** The map owner's logo, drawn in the lower left corner, or null. */
+    Bitmap logo;
     /** Where the labels were drawn last, for taps. The index matches the pin list. */
     private final Map<Integer,RectF> touch=new HashMap<>();
 
@@ -103,6 +105,13 @@ final class OnoMapRenderer {
         pins(canvas,area,camera,pins,dark);
         if(here!=null)driver(canvas,screen(here[0],here[1],camera,area),heading);
         credit(canvas,area,tiles.credit(),dark);
+        if(logo!=null){
+            RectF at=logoBox(area),plate=new RectF(at);
+            plate.inset(-4*density,-2*density);
+            paint.setColor(Color.WHITE);
+            canvas.drawRoundRect(plate,6*density,6*density,paint);
+            canvas.drawBitmap(logo,null,at,paint);
+        }
     }
 
     private void tiles(Canvas canvas,int width,int height,Rect area,Camera camera,Tiles tiles,boolean dark){
@@ -233,6 +242,15 @@ final class OnoMapRenderer {
         canvas.drawRect(area.right-wide-2*pad,area.bottom-18*density,area.right,area.bottom,paint);
         paint.setColor(dark?0xFFECECEC:0xFF222222);
         canvas.drawText(credit,area.right-wide-pad,area.bottom-5*density,paint);
+    }
+
+    /**
+     * Mapy.com asks for its logo, at least 30 pixels high, visibly above its maps. It is dark,
+     * so it lies on a white plate that also keeps it readable on aerial and night maps.
+     */
+    RectF logoBox(Rect area){
+        float tall=30*density,wide=tall*logo.getWidth()/logo.getHeight(),gap=6*density;
+        return new RectF(area.left+gap,area.bottom-gap-tall,area.left+gap+wide,area.bottom-gap);
     }
 
     /** The pin under a tap, or -1. */
